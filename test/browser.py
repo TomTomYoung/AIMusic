@@ -1,0 +1,150 @@
+"""Real HTTP + Chromium integration tests. No mocked audio, Worker or storage."""
+import functools
+import http.server
+import io
+import json
+import os
+from pathlib import Path
+import threading
+import time
+import unittest
+import wave
+import mido
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'artifacts' / 'browser'
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        return super().translate_path(path.removeprefix('/AIMusic'))
+    def log_message(self, *args):
+        pass
+
+def wait(page, expression, timeout=15):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        value = page.evaluate(expression)
+        if value:
+            return value
+        page.wait_for_timeout(60)
+    raise AssertionError(f'Timed out: {expression}')
+
+class BrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        OUT.mkdir(parents=True, exist_ok=True)
+        cls.server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(ROOT)))
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.pw = sync_playwright().start()
+        options = {'headless': True}
+        if os.environ.get('AIMUSIC_CHROMIUM'):
+            options['executable_path'] = os.environ['AIMUSIC_CHROMIUM']
+        cls.browser = cls.pw.chromium.launch(**options)
+        cls.url = f'http://127.0.0.1:{cls.server.server_port}/AIMusic/'
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close(); cls.pw.stop(); cls.server.shutdown()
+    def setUp(self):
+        self.ctx = self.browser.new_context(viewport={'width': 1500, 'height': 1050}, accept_downloads=True)
+        self.page = self.ctx.new_page(); self.errors = []
+        self.page.on('pageerror', lambda e: self.errors.append(str(e)))
+        self.page.on('dialog', lambda d: d.accept())
+        self.page.goto(self.url)
+        wait(self.page, '() => !!window.musicAgent')
+    def tearDown(self):
+        self.ctx.close()
+    def state(self):
+        return self.page.evaluate('() => musicAgent.getState()')
+    def new(self):
+        self.page.locator('#newSong').click()
+        wait(self.page, '() => musicAgent.getState().notes === 0')
+    def click_note(self):
+        self.page.locator('#pianoRoll').click(position={'x': 85, 'y': 310})
+    def test_01_boot_subpath_and_screenshot(self):
+        self.assertGreater(self.state()['notes'], 100)
+        self.assertEqual(self.page.locator('.track').count(), 6)
+        self.assertEqual(self.errors, [])
+        self.page.screenshot(path=str(OUT/'desktop.png'), full_page=True)
+    def test_02_pointer_draw_undo_redo(self):
+        self.new(); self.click_note(); wait(self.page, '() => musicAgent.getState().notes === 1')
+        self.page.locator('#undo').click(); wait(self.page, '() => musicAgent.getState().notes === 0')
+        self.page.locator('#redo').click(); wait(self.page, '() => musicAgent.getState().notes === 1')
+    def test_03_move_and_resize(self):
+        self.new(); self.click_note()
+        box = self.page.locator('#pianoRoll').bounding_box()
+        x, y = box['x'], box['y']
+        self.page.mouse.move(x+70, y+310); self.page.mouse.down(); self.page.mouse.move(x+135,y+298); self.page.mouse.up()
+        n = self.page.evaluate('() => musicAgent.getProject().tracks[0].notes[0]')
+        self.assertGreater(n['start'], 0)
+        self.page.locator('#duration').fill('1'); self.page.locator('#applyNote').click()
+        wait(self.page, '() => musicAgent.getProject().tracks[0].notes[0].duration === 480')
+    def test_04_delete(self):
+        self.new(); self.click_note(); self.page.locator('#deleteNote').click()
+        wait(self.page, '() => musicAgent.getState().notes === 0')
+    def test_05_invalid_batch_preserves_score(self):
+        result = self.page.evaluate('''() => { const s=musicAgent.getState(),before=JSON.stringify(musicAgent.getProject());let code;
+        try {musicAgent.applyBatch({projectId:s.projectId,expectedRevision:s.revision,operationId:'bad',commands:[{type:'project.update',changes:{title:'bad'}},{type:'track.remove',trackId:'missing'}]});}catch(e){code=e.code;}
+        return {code,same:before===JSON.stringify(musicAgent.getProject())};}''')
+        self.assertEqual(result, {'code': 'TRACK_NOT_FOUND', 'same': True})
+    def test_06_json_console_transaction(self):
+        self.page.locator('#showBatch').click(); self.page.locator('#runJson').click()
+        wait(self.page, '() => musicAgent.getState().revision === 1')
+        self.assertIn('replayed', self.page.locator('#agentResult').inner_text())
+    def test_07_project_download(self):
+        with self.page.expect_download() as got:
+            self.page.locator('#saveProject').click()
+        data=json.loads(Path(got.value.path()).read_text())
+        self.assertEqual(data['format'],'aimusic-project'); self.assertEqual(len(data['tracks']),6)
+    def test_08_worker_wav_download(self):
+        self.page.locator('#genBars').select_option('4'); self.page.locator('#generate').click()
+        with self.page.expect_download(timeout=30000) as got:
+            self.page.locator('#saveWav').click()
+        with wave.open(str(got.value.path()),'rb') as f:
+            self.assertEqual(f.getnchannels(),2);self.assertEqual(f.getsampwidth(),2);self.assertEqual(f.getframerate(),44100)
+            self.assertGreater(f.getnframes(),300000)
+        self.assertIn('peak',self.page.locator('#audioReport').inner_text())
+    def test_09_midi_download_independent_decoder(self):
+        with self.page.expect_download() as got:
+            self.page.locator('#saveMidi').click()
+        midi=mido.MidiFile(got.value.path(),charset='utf8')
+        self.assertEqual(midi.type,1);self.assertEqual(midi.ticks_per_beat,480)
+        notes=sum(m.type=='note_on' and m.velocity>0 for t in midi.tracks for m in t)
+        self.assertEqual(notes,self.state()['notes'])
+    def test_10_audio_context_play_and_stop(self):
+        self.page.locator('#play').click()
+        wait(self.page, "() => document.querySelector('#play').textContent.includes('再生中')",30)
+        self.assertNotIn('SUSPENDED',self.page.locator('#status').inner_text())
+        self.page.locator('#stop').click()
+        self.assertEqual(self.page.locator('#play').inner_text(),'▶ 再生')
+    def test_11_storage_reload(self):
+        self.page.locator('#title').fill('保存確認');self.page.locator('#applyScore').click();self.page.reload()
+        wait(self.page,"() => window.musicAgent?.getProject().title === '保存確認'")
+    def test_12_invalid_import_preserves_score(self):
+        before=self.state()['projectId']
+        self.page.locator('#openProject').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"version":999}'})
+        wait(self.page,"() => document.querySelector('#status').classList.contains('error')")
+        self.assertEqual(self.state()['projectId'],before)
+    def test_13_mute_zero_audio(self):
+        result=self.page.evaluate('''async () => {const s=musicAgent.getState();musicAgent.applyBatch({projectId:s.projectId,expectedRevision:s.revision,operationId:'silence',commands:[{type:'project.update',changes:{master:0}}]});return await musicAgent.analyze({mode:'loop'});}''')
+        self.assertTrue(result['silent'])
+    def test_14_mobile_no_page_overflow(self):
+        self.page.set_viewport_size({'width':430,'height':900})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth + 1'))
+        self.page.screenshot(path=str(OUT/'mobile.png'),full_page=True)
+    def test_15_corrupt_storage_is_not_overwritten(self):
+        self.page.evaluate("() => localStorage.setItem('aimusic.project.v1','broken-json')")
+        self.page.reload();wait(self.page,'() => !!window.musicAgent')
+        self.assertFalse(self.page.locator('#autosave').is_checked())
+        self.assertEqual(self.page.evaluate("() => localStorage.getItem('aimusic.project.v1')"),'broken-json')
+    def test_16_all_themes_generate(self):
+        for theme in ['town','battle','field']:
+            self.page.locator('#theme').select_option(theme); self.page.locator('#generate').click()
+            self.assertIn(theme,self.state()['projectId'])
+        self.assertEqual(self.errors,[])
+
+if __name__=='__main__':
+    result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
+    OUT.mkdir(parents=True,exist_ok=True)
+    (OUT/'result.json').write_text(json.dumps({'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'success':result.wasSuccessful()},indent=2))
+    raise SystemExit(0 if result.wasSuccessful() else 1)

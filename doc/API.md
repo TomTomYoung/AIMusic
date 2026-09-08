@@ -1,0 +1,95 @@
+# AI操作API / music-agent 1
+
+## 1. AIが使う経路
+
+ブラウザの `window.musicAgent` は、画面と同じMusicCoreを操作します。ただし、この名前のオブジェクトを置いただけでは任意のチャットから自動的に呼べません。対応するブラウザ実行機能がある環境で呼ぶか、Node.js経由で同じモジュールを実行してください。初版ではWebMCPを登録していません。
+
+ブラウザを使えない環境でも、AIがJSON原稿またはジョブを作り、CLIで音声化し、原稿・音声を確認して修正する流れを実行できます。公開Pagesをマウスで操作したこととは区別します。
+
+## 2. 最小の呼び出し
+
+```javascript
+const state = musicAgent.getState();
+const score = musicAgent.getProject();
+const result = musicAgent.applyBatch({
+  projectId: state.projectId,
+  expectedRevision: state.revision,
+  operationId: 'tempo-change-001',
+  commands: [{ type: 'project.update', changes: { tempo: 120 } }]
+});
+```
+
+返却状態はversion、projectId、revision、title、tracks、notes、seconds、canUndo、canRedo、githubStoredを含みます。getProjectは分離されたコピーなので、そのコピーを直接変更してもアプリには反映されません。applyBatchで確定してください。
+
+## 3. 操作の正確な形
+
+```javascript
+{ type: 'project.update', changes: { title: '曲名', tempo: 120, bars: 8, beatsPerBar: 4, master: 0.65 } }
+{ type: 'track.add', track: { id: 'melody', name: '旋律', instrument: 'flute', volume: 0.6, pan: 0, mute: false, solo: false, notes: [] } }
+{ type: 'track.update', trackId: 'melody', changes: { volume: 0.5, pan: -0.2 } }
+{ type: 'track.remove', trackId: 'melody' }
+{ type: 'notes.add', trackId: 'melody', notes: [{ id: 'n1', pitch: 60, start: 0, duration: 480, velocity: 100 }] }
+{ type: 'note.update', trackId: 'melody', noteId: 'n1', changes: { duration: 240 } }
+{ type: 'notes.remove', trackId: 'melody', noteIds: ['n1'] }
+{ type: 'notes.transform', trackId: 'melody', noteIds: ['n1'], transpose: 2, shift: 480 }
+```
+
+各行は独立した構造の例で、一連の操作としてそのまま実行する例ではありません。changesには変更する項目だけを渡せます。notes.transformのtranspose/shiftは省略時0です。未知のコマンド・項目、範囲外の値、重複IDを拒否します。track.addは全フィールドを渡してください。
+
+同じoperationIdの完全な再送は、元のrevisionから進んだ後でも再適用しません。再送は同一ペイロードに限定します。別の編集は必ず新しいoperationIdと最新revisionを使います。Undo後の古い再送でも音符を再挿入しません。
+
+## 4. 原稿の置き換えと作曲
+
+```javascript
+const s = musicAgent.getState();
+musicAgent.replaceProject({ projectId: s.projectId, expectedRevision: s.revision, replace: true, project: newProject });
+```
+
+置き換えも全体の妥当性を確認してから行います。UIでは確認ダイアログを出しますが、APIのreplace:trueは呼び出し側が置き換えを明示したことを表すため、ダイアログを出しません。呼び出し側がユーザーの未保存データを保護してください。
+
+```javascript
+const s = musicAgent.getState();
+musicAgent.compose({ projectId:s.projectId, expectedRevision:s.revision, replace:true,
+  settings:{theme:'field',seed:7,bars:8,root:60} });
+```
+
+themeはfield/town/battle、生成長は4/8/16小節、rootは48〜71のMIDI音高です。既定値はfield・seed7・8小節・root60です。テンプレートではなく任意の曲を作る場合、音符を直接組み立ててください。
+
+## 5. 音を作る
+
+```javascript
+const pcm = await musicAgent.render({ sampleRate:44100, mode:'loop' });
+const wav = await musicAgent.exportWAV({ sampleRate:44100, mode:'tail' });
+const midi = musicAgent.exportMIDI();
+const report = await musicAgent.analyze({ sampleRate:22050, mode:'loop' });
+```
+
+renderはFloat32Arrayのleft/right、sampleRate、report、projectId、revisionを返します。exportWAV/exportMIDIはUint8ArrayのbytesとmimeTypeを返します。これらを画面のダウンロードまたはツール固有のファイル転送へ渡してください。会話本文へ大きなBase64を貼る設計ではありません。
+
+レンダー開始後に原稿が変わるとSTALE_RENDERになります。画面側は変更時にWorkerを中止します。既に鳴っていた古い音声は停止します。
+
+## 6. ジョブとCLI
+
+```json
+{
+  "format":"aimusic-job",
+  "version":1,
+  "project":{},
+  "batches":[],
+  "render":{"sampleRate":44100,"mode":"loop"}
+}
+```
+
+上のproject:{}は説明用の差し込み箇所で、そのままでは不正です。実行可能な完全な例は [first-phrase.job.json](../examples/first-phrase.job.json) です。projectに完全な原稿を渡し、batchesにapplyBatchと同じ形の命令を順に入れます。最初のrevisionは0、成功するたびに1増えます。batchesは32件までです。
+
+```bash
+node scripts/render.mjs examples/first-phrase.job.json output-001
+```
+
+CLIはJSONが2MB以下か確認し、検証と音声生成を終えてから新しい出力フォルダを作ります。既存フォルダへの上書きを拒否します。ファイル書き込み中にディスク障害が起きた場合、部分フォルダが残ることはあります。report.jsonがあり、ハッシュも一致していることを確認してから保存成功と判断してください。
+
+## 7. エラー
+
+MusicErrorのcodeとmessageを確認します。REVISION_CONFLICTは状態を読み直す、NOTE_OVERLAPは同音の重複を解消する、OUT_OF_BOUNDSはノート長または曲長を直す、RESOURCE_LIMITは長さ・ノート数・重なり・サンプルレートを下げる、MIDI_OVERLAPは打楽器の重複を整理する、PUBLISH_UNAVAILABLEは別のGitHub連携へ成果物を渡す、という切り分けです。
+
+失敗時に自動で制限を外したり、不正ノートを無断削除して成功扱いにしたりしません。

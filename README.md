@@ -1,5 +1,47 @@
 # AIMusic
 
-人間とAIが同じ音楽データを編集できる、HTML + JavaScriptの作曲ツールです。
+人間とAIが同じ原稿を編集する、HTML + JavaScriptの作曲室です。ピアノロール、複数トラック、内蔵シンセ、WAV・MIDI・原稿JSONの出力を備えています。外部AIサービスやサンプル音源の契約は不要です。
 
-初期実装を準備中です。実装・テスト・操作ガイドは、このリポジトリの `doc/` に記録します。現在のこの初期コミットは、動作するアプリの完成報告ではありません。
+## まず使う
+
+リポジトリのルートで、次を実行します。Pythonは開発時の静的HTTP配信に使うだけで、アプリのバックエンドではありません。
+
+```bash
+python -m http.server 8000
+```
+
+ブラウザで `http://localhost:8000/` を開き、再生を押してください。HTMLのダブルクリック（file://）はES ModulesとWorkerの読み込みを保証しないため対象外です。
+
+画面内の「作曲の出発点」で、草原・港町・戦闘の3テーマを生成できます。生成はルール式であり、内蔵された大規模生成AIモデルではありません。生成後の音符はすべて編集できます。
+
+## AIから使う
+
+ブラウザには `window.musicAgent`、Node.jsには同じ `src/core.mjs` と `src/agent.mjs` を公開しています。AIが原稿JSONや操作ジョブを作り、同じシンセで音声を出せます。人間はその原稿を画面で開いて続きを編集できます。
+
+```bash
+node scripts/render.mjs examples/first-phrase.job.json output-first-phrase
+node scripts/make-demo.mjs artifacts/scores
+node scripts/render.mjs artifacts/scores/field.job.json artifacts/field
+```
+
+出力ディレクトリには `song.wav`、`song.mid`、`project.music.json`、SHA-256付き `report.json` を作ります。既存の出力フォルダは上書きしません。必要な場合は別名を使います。
+
+## 調べる
+
+[docの入口](doc/README.md)から、人間用の操作ガイド、仕様、AI用API、構成、検証、引き継ぎへ進めます。最新の検証実績は [doc/STATUS.md](doc/STATUS.md) を確認してください。
+
+## 検査
+
+```bash
+npm run check
+npm test
+python -m pip install -r test/requirements.txt
+python -m playwright install chromium
+python test/browser.py
+```
+
+GitHub Actionsはpush・main宛てPR・手動実行で検査します。自動マージやGitHubへの音声保存は行いません。
+
+## 現行範囲
+
+初版は最大8トラック、32小節、180秒、4096ノートです。4/4・3/4、固定テンポ、9音色に対応します。生録音、歌声生成、VST、音声ファイル・MIDIの読み込み、途中のテンポ変更、WebMCP登録、別リポジトリへの自動保存は未対応です。MIDIは内蔵シンセの音そのものを保存する形式ではありません。

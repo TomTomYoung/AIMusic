@@ -1,0 +1,1 @@
+{"name":"aimusic","version":"0.1.0","private":true,"type":"module","description":"A shared music workstation for humans and AI","scripts":{"test":"node --test test/*.test.mjs","check":"node scripts/check.mjs","render":"node scripts/render.mjs"},"engines":{"node":">=22"}}

@@ -1,0 +1,21 @@
+{
+  "format": "aimusic-job",
+  "version": 1,
+  "project": {
+    "format": "aimusic-project", "version": 1, "id": "first-phrase", "title": "はじめのフレーズ",
+    "tempo": 112, "beatsPerBar": 4, "bars": 2, "master": 0.65,
+    "tracks": [{
+      "id": "melody", "name": "旋律", "instrument": "pluck", "volume": 0.6, "pan": 0, "mute": false, "solo": false,
+      "notes": [
+        {"id":"n1","pitch":60,"start":0,"duration":360,"velocity":100},
+        {"id":"n2","pitch":64,"start":480,"duration":360,"velocity":90},
+        {"id":"n3","pitch":67,"start":960,"duration":720,"velocity":96},
+        {"id":"n4","pitch":69,"start":1920,"duration":360,"velocity":90},
+        {"id":"n5","pitch":67,"start":2400,"duration":360,"velocity":85},
+        {"id":"n6","pitch":64,"start":2880,"duration":840,"velocity":88}
+      ]
+    }]
+  },
+  "batches": [],
+  "render": {"sampleRate":44100,"mode":"tail"}
+}
