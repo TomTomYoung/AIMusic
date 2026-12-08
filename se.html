@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>戦闘効果音室 | AIMusic</title>
+  <link rel="stylesheet" href="./src/style.css"><link rel="stylesheet" href="./src/se.css">
+</head>
+<body>
+  <header><div class="brand"><span class="mark" aria-hidden="true">♫</span><h1>AIMusic <small>戦闘効果音室</small></h1></div><nav><a href="./index.html">作曲室に戻る</a></nav></header>
+  <main class="se-room">
+    <section class="panel se-score">
+      <h2>会心「ズバババ！ドンッ！」</h2>
+      <p>下段の「四打目の終わり」と「ドンッ」を左右にドラッグすると、音の切れ目と着弾の時刻を変えられます。</p>
+      <canvas id="timeline" aria-label="編集版の音声波形。時刻は下の数値欄でも変更できます。"></canvas>
+      <fieldset id="editControls" disabled>
+        <legend>編集版 B</legend>
+        <label>四打目の長さ（ms）<input id="fourthDurationMs" type="number" min="8" max="48" step="1"></label>
+        <label>ドンッの開始（ms）<input id="impactAtMs" type="number" min="195" max="600" step="1"></label>
+        <label>胴鳴り・低域（dB）<input id="bodyDb" type="number" min="-18" max="9" step="1"></label>
+        <label>輪郭・高域（dB）<input id="edgeDb" type="number" min="-18" max="9" step="1"></label>
+      </fieldset>
+      <output id="metrics" aria-live="polite"></output>
+      <p>帯域調整は最後の重打だけにかかります。境目は420 Hzです。</p>
+    </section>
+    <section class="panel">
+      <h2>旧版と聴き比べる</h2>
+      <fieldset id="listenControls" disabled>
+        <legend>試聴</legend>
+        <label class="inline"><input id="withBgm" type="checkbox">ADVの戦闘BGMを重ねる</label>
+        <label>試聴音量<input id="level" type="range" min="0" max="100" value="70"></label>
+        <div class="actions"><button id="listenA">旧版 A</button><button id="listenB">編集版 B</button><button class="primary" id="compare">A → B を比較</button><button id="stop">停止</button></div>
+      </fieldset>
+      <p id="baseline"></p>
+    </section>
+    <section class="panel">
+      <h2>原稿とWAV</h2>
+      <fieldset id="fileControls" disabled>
+        <legend>保存と読込</legend>
+        <div class="actions"><button id="saveJson">編集原稿JSONを保存</button><button id="saveWav">編集版WAVを保存</button></div>
+        <label>Bに編集原稿を開く<input id="openB" type="file" accept=".json,application/json"></label>
+        <label>Aに比較用の旧原稿を開く<input id="openA" type="file" accept=".json,application/json"></label>
+        <button id="resetA">Aを採用第4版に戻す</button>
+      </fieldset>
+    </section>
+    <output id="message" role="status">会心の基準音を読み込んでいます。</output>
+  </main>
+  <script type="module" src="./src/se-editor.mjs"></script>
+</body></html>

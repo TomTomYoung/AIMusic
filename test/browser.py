@@ -1,6 +1,7 @@
 """Real HTTP + Chromium integration tests. No mocked audio, Worker or storage."""
 import functools
 import http.server
+import hashlib
 import io
 import json
 import os
@@ -141,6 +142,44 @@ class BrowserTests(unittest.TestCase):
         for theme in ['town','battle','field']:
             self.page.locator('#theme').select_option(theme); self.page.locator('#generate').click()
             self.assertIn(theme,self.state()['projectId'])
+        self.assertEqual(self.errors,[])
+
+    def test_17_se_editor_compare_and_roundtrip(self):
+        self.page.get_by_role('link', name='戦闘効果音室').click()
+        self.page.locator('#saveJson:enabled').wait_for()
+        self.assertIn('63 ms', self.page.locator('#metrics').inner_text())
+        def download(button):
+            with self.page.expect_download() as result:
+                self.page.locator(button).click()
+            return Path(result.value.path()).read_bytes()
+        self.assertEqual(hashlib.sha256(download('#saveWav')).hexdigest(),
+                         '3e2e9cfa20c01a6fd077db7955efe50f95ecb0100274ddb78d0e969b25444d03')
+        self.page.locator('#fourthDurationMs').fill('28')
+        self.page.locator('#impactAtMs').fill('310')
+        self.page.locator('#bodyDb').fill('2')
+        self.assertIn('110 ms', self.page.locator('#metrics').inner_text())
+        recipe=download('#saveJson')
+        wav=download('#saveWav')
+        self.assertEqual(json.loads(recipe)['impactAtMs'],310)
+        self.page.locator('#withBgm').check()
+        self.page.locator('#compare').click()
+        self.page.wait_for_function("document.querySelector('#message').textContent.includes('旧版 A を試聴中')")
+        self.page.wait_for_function("document.querySelector('#message').textContent.includes('編集版 B を試聴中')")
+        self.page.locator('#stop').click()
+        self.assertEqual(self.page.locator('#message').inner_text(),'停止しました。')
+        self.assertEqual(wav, download('#saveWav'))
+        self.page.reload()
+        self.page.locator('#saveJson:enabled').wait_for()
+        for target in ['B','A']:
+            self.page.locator('#open'+target).set_input_files(
+                {'name':'v5.se.json','mimeType':'application/json','buffer':recipe})
+            self.page.wait_for_function("t => document.querySelector('#message').textContent.includes(t+' に原稿を開きました')",arg=target)
+        self.assertEqual(wav,download('#saveWav'))
+        self.assertIn('v5.se.json',self.page.locator('#baseline').inner_text())
+        self.page.locator('#resetA').click()
+        self.assertIn('第4版',self.page.locator('#baseline').inner_text())
+        self.page.set_viewport_size({'width':390,'height':800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         self.assertEqual(self.errors,[])
 
 if __name__=='__main__':
