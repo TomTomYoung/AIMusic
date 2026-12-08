@@ -34,7 +34,15 @@ python test/browser.py
 
 基準音は [ADVの固定リビジョン](https://github.com/TomTomYoung/adv/tree/f71803a0230ed96c011fe508b859abf6d1f9a0ce) の `assets/audio/auditions/history/critical-3e2e9cfa20c0.wav` と `assets/audio/battle-v2.ogg` です。無編集WAVのSHA-256は `3e2e9cfa20c01a6fd077db7955efe50f95ecb0100274ddb78d0e969b25444d03`。旧原稿の再現用にこの素材と `aimusic-se` v1の動作を保持します。回帰試験は `test/se.test.mjs` と `test/browser.py` の戦闘効果音室の項目です。
 
-次の段階は武器・奏法・相手の材質・高さの組み合わせ、壁接触・盾割り・氷の崩壊の原稿、ADV素材リストの使用先や版履歴への受け渡しです。
+### 武器楽器と三つのADV素材
+
+[武器楽器・接触音工房](../se-lab.html) に6武器×5奏法×3材質×8音を実装しました。武器側は音高に追随する共鳴、相手側は材質ごとに固定した共鳴です。三連打の打点は0、117、248 msです。奏法や材質の追加は `src/se-instruments.mjs` から行います。
+
+ADV原音の開始から壁への接触は0 ms、盾割りの破断は278 ms、氷の崩壊の破砕は282 msです。最後の打撃と胴鳴りを一緒に移動します。使用先と履歴はADVの音源台帳、盾と氷の時刻は同じリビジョンの `tools/assets/battle_phrase_scores.py` で照合しました。採用音3件と旧音4件の取得元・ハッシュは [固定音源一覧](../examples/se/contacts/sources.json) にあります。壁の新旧OGGは22,050 Hz・ステレオのPCM16にデコードし、元OGGの再生時間に合わせました。盾と氷および対応する旧版は元のモノラルWAVをそのまま収録しています。
+
+原稿型は `aimusic-se-lab` v1です。以前の会心用 `aimusic-se` v1は会心編集画面で開けます。工房の採用音、合成モデル、編集処理は旧原稿の再現に必要です。変更時には版を増やしてください。AではADV旧音も選べます。自作履歴はブラウザ内に原稿単位で残し、JSONを書き出して他端末でも再現できます。使用先からADV素材リストの該当履歴に移動できます。
+
+次は工房で採用した原稿とWAVをADV側で一緒に登録し、素材リストからも編集原稿を取得できるようにする段階です。今回の編集候補はゲーム本体に未採用です。
 
 ## 次の実装候補
 

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>武器楽器・接触音工房 | AIMusic</title>
+  <link rel="stylesheet" href="./src/style.css"><link rel="stylesheet" href="./src/se.css">
+</head>
+<body>
+  <header><div class="brand"><h1>AIMusic <small>効果音工房</small></h1></div><nav><a href="./se.html">会心の編集</a><a href="./index.html">作曲室</a></nav></header>
+  <main class="se-room">
+    <section class="panel se-score">
+      <h2>武器楽器・接触音工房</h2>
+      <label>編集する素材<select id="source" disabled>
+        <option value="instrument">武器楽器</option><option value="wall">壁への接触</option>
+        <option value="shield">盾割り</option><option value="ice">氷の崩壊</option>
+      </select></label>
+      <fieldset id="instrumentControls" disabled><legend>武器と鳴らし方</legend>
+        <label>武器<select id="weapon"></select></label><label>奏法<select id="stroke"></select></label>
+        <label>当たる相手の材質<select id="material"></select></label>
+        <div class="se-keyboard" id="keys" role="group" aria-label="音高を選んで鳴らす"></div>
+      </fieldset>
+      <fieldset id="contactControls" hidden disabled><legend id="phrase"></legend>
+        <label><span id="onsetLabel"></span><input id="onsetMs" type="number" step="1"></label>
+        <label>胴鳴り・低域（dB）<input id="bodyDb" type="number" min="-18" max="9" step="1"></label>
+        <label>輪郭・高域（dB）<input id="edgeDb" type="number" min="-18" max="9" step="1"></label>
+      </fieldset>
+      <p id="usage"></p>
+      <div class="se-sources" id="sourceLinks" hidden><a id="sourceLink">ADVの元音源</a><span id="catalogLinks"></span></div>
+      <p><output id="metrics"></output></p>
+    </section>
+    <section class="panel">
+      <h2>聴き比べ</h2>
+      <fieldset id="listenControls" disabled><legend>比較元 A と編集版 B</legend>
+        <label>比較元 A<select id="baseline"></select></label>
+        <label class="inline"><input id="withBgm" type="checkbox">戦闘BGMを重ねる</label>
+        <label>試聴音量<input id="level" type="range" min="0" max="100" value="70"></label>
+        <div class="actions"><button id="listenA">比較元 A</button><button id="listenB">編集版 B</button><button id="compare" class="primary">A → B を比較</button><button id="stop">停止</button></div>
+      </fieldset>
+      <output id="baselineInfo"></output>
+    </section>
+    <section class="panel">
+      <h2>編集履歴と書き出し</h2>
+      <fieldset id="fileControls" disabled><legend>編集版 B</legend>
+        <div class="actions"><button id="keep">この版を履歴に残す</button><button id="restore">比較元の原稿を B に戻す</button></div>
+        <label>Bに原稿を開く<input id="openB" type="file" accept=".json,application/json"></label>
+        <div class="actions"><button id="saveJson">原稿JSONを保存</button><button id="saveWav">WAVを保存</button></div>
+      </fieldset>
+      <p>履歴はこのブラウザに保存されます。別の端末へは原稿JSONを持ち出せます。</p>
+    </section>
+    <output id="message" role="status">試聴用の音源を読み込んでいます。</output>
+  </main>
+  <script type="module" src="./src/se-lab.mjs"></script>
+</body></html>
