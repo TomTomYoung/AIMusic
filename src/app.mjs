@@ -1,4 +1,5 @@
 import { createAgent } from './agent.mjs';
+import { save } from './download.mjs';
 import { blankProject,newTrack,validateProject,totalTicks,PPQ,INSTRUMENTS,MusicError } from './core.mjs';
 import { compose } from './compose.mjs';
 import { encodeWAV } from './audio.mjs';
@@ -27,7 +28,6 @@ const batch=(commands,ctx=current())=>agent.applyBatch({...ctx,operationId:uid('
 const track=()=>agent.getProject().tracks.find(t=>t.id===trackId);
 const note=()=>track()?.notes.find(n=>n.id===noteId);
 function saveLocal(){if(!$('autosave').checked)return;try{localStorage.setItem(STORAGE,JSON.stringify(agent.getProject()));$('storageStatus').textContent='このブラウザへ保存済みです。GitHubへは送信していません。';}catch(e){$('storageStatus').textContent='ブラウザ保存に失敗しました。原稿JSONを書き出してください。';}}
-function save(bytes,name,type){const blob=new Blob([bytes],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
 const stem=()=>agent.getProject().id;
 function stop(){playToken++;playing=false;if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=null;}cancelAnimationFrame(frame);$('play').textContent='▶ 再生';drawRoll();}
 const options=()=>({sampleRate:Number($('sampleRate').value),mode:$('renderMode').value});

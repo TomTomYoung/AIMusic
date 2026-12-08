@@ -59,14 +59,16 @@ export function renderPCM(project,{sampleRate=22050,mode='tail'}={}) {
     audibleTracks:tracks.length,notes:events.length,peak,rms:Math.sqrt(energy/(frames*2)),limiterGain,
     silent:peak===0,loopBoundaryJump:mode==='loop'?Math.max(Math.abs(left[0]-left.at(-1)),Math.abs(right[0]-right.at(-1))):null}};
 }
-export function encodeWAV(pcm) {
+export function encodeWAV(pcm, channels = 2) {
+  check(channels === 1 || channels === 2,'INVALID_AUDIO','チャンネル数が不正です');
+  const stride = channels * 2;
   const {left,right,sampleRate}=pcm;number(sampleRate,8000,192000);check(left.length===right.length,'INVALID_AUDIO','チャンネル長が不一致です');
-  const b=new ArrayBuffer(44+left.length*4),v=new DataView(b),tag=(pos,s)=>{for(let i=0;i<s.length;i++)v.setUint8(pos+i,s.charCodeAt(i));};
-  tag(0,'RIFF');v.setUint32(4,b.byteLength-8,true);tag(8,'WAVE');tag(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);
-  v.setUint32(24,sampleRate,true);v.setUint32(28,sampleRate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);tag(36,'data');v.setUint32(40,left.length*4,true);
-  for(let i=0;i<left.length;i++)for(let c=0;c<2;c++){
+  const b=new ArrayBuffer(44+left.length*stride),v=new DataView(b),tag=(pos,s)=>{for(let i=0;i<s.length;i++)v.setUint8(pos+i,s.charCodeAt(i));};
+  tag(0,'RIFF');v.setUint32(4,b.byteLength-8,true);tag(8,'WAVE');tag(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,channels,true);
+  v.setUint32(24,sampleRate,true);v.setUint32(28,sampleRate*stride,true);v.setUint16(32,stride,true);v.setUint16(34,16,true);tag(36,'data');v.setUint32(40,left.length*stride,true);
+  for(let i=0;i<left.length;i++)for(let c=0;c<channels;c++){
     const x=c?right[i]:left[i];check(Number.isFinite(x),'INVALID_AUDIO','非数値サンプルです');
-    v.setInt16(44+i*4+c*2,Math.round(Math.max(-1,Math.min(1,x))*(x<0?32768:32767)),true);
+    v.setInt16(44+i*stride+c*2,Math.round(Math.max(-1,Math.min(1,x))*(x<0?32768:32767)),true);
   }
   return new Uint8Array(b);
 }
