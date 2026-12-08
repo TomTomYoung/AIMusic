@@ -163,8 +163,8 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(json.loads(recipe)['impactAtMs'],310)
         self.page.locator('#withBgm').check()
         self.page.locator('#compare').click()
-        self.page.wait_for_function("document.querySelector('#message').textContent.includes('旧版 A を試聴中')")
-        self.page.wait_for_function("document.querySelector('#message').textContent.includes('編集版 B を試聴中')")
+        wait(self.page, "() => document.querySelector('#message').textContent.includes('旧版 A を試聴中')")
+        wait(self.page, "() => document.querySelector('#message').textContent.includes('編集版 B を試聴中')")
         self.page.locator('#stop').click()
         self.assertEqual(self.page.locator('#message').inner_text(),'停止しました。')
         self.assertEqual(wav, download('#saveWav'))
@@ -173,7 +173,7 @@ class BrowserTests(unittest.TestCase):
         for target in ['B','A']:
             self.page.locator('#open'+target).set_input_files(
                 {'name':'v5.se.json','mimeType':'application/json','buffer':recipe})
-            self.page.wait_for_function("t => document.querySelector('#message').textContent.includes(t+' に原稿を開きました')",arg=target)
+            wait(self.page, f"() => document.querySelector('#message').textContent.includes('{target} に原稿を開きました')")
         self.assertEqual(wav,download('#saveWav'))
         self.assertIn('v5.se.json',self.page.locator('#baseline').inner_text())
         self.page.locator('#resetA').click()
