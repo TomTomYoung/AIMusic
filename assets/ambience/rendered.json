@@ -32,6 +32,17 @@
     ],
     "wavSha256": "83a018c87a9260583eb1976340a780a58ac13eb2980f548a399d0215ba658f84"
   },
+  "brook-loop": {
+    "frames": 224000,
+    "inputPeak": 0.36781,
+    "firstSample": 385,
+    "lastSample": 548,
+    "sourceBoundary": [
+      548,
+      385
+    ],
+    "wavSha256": "81ab0e48c78a0326efa8af7a114df8ff85d65e39ddb00dfd00bb62ce16c0928c"
+  },
   "cave-drip-once": {
     "frames": 17920,
     "inputPeak": 0.064674,

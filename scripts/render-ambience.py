@@ -20,11 +20,13 @@ def digest(data):
 
 
 def read_input(source, cache):
-    path = cache / (source['id'] + '.mp3')
+    suffix = Path(source['download']).suffix
+    path = cache / (source['id'] + suffix)
+    limit = 20_000_000 if suffix == '.wav' else 5_000_000
     if not path.exists():
         with urlopen(source['download'], timeout=30) as stream:
-            data = stream.read(5_000_001)
-        if len(data) > 5_000_000 or digest(data) != source['inputSha256']:
+            data = stream.read(limit + 1)
+        if len(data) > limit or digest(data) != source['inputSha256']:
             raise ValueError(f'Unexpected input: {source["id"]}')
         path.write_bytes(data)
     if digest(path.read_bytes()) != source['inputSha256']:
@@ -37,7 +39,7 @@ def read_input(source, cache):
     return samples
 
 
-def mix_clip(samples, mode, start, length, edge):
+def mix_clip(samples, mode, start, length, edge, fade_out=None):
     if type(start) is not int or type(length) is not int or type(edge) is not int or not (
         0 <= start and 1 < edge < length // 2 and length <= RATE * 12
     ):
@@ -63,30 +65,44 @@ def mix_clip(samples, mode, start, length, edge):
     for j in range(edge):
         w = .5 - .5 * math.cos(math.pi * j / (edge - 1))
         clip[j] *= w
-        clip[-1-j] *= w
+    end_edge = edge if fade_out is None else fade_out
+    if type(end_edge) is not int or not 1 < end_edge <= length - edge:
+        raise ValueError('Invalid fade-out')
+    for j in range(end_edge):
+        clip[-1-j] *= .5 - .5 * math.cos(math.pi * j / (end_edge - 1))
     return clip, [], peak
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact'), default='ambience')
+    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments'), default='ambience')
     parser.add_argument('--cache', type=Path, required=True)
+    parser.add_argument('--only', nargs='+', metavar='ID', help='render only these recordings')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     folder = ROOT / 'assets' / args.bank
     bank = json.loads((folder / 'sources.json').read_text())
     if bank['model'] != 'aimusic-ambience/1' or bank['sampleRate'] != RATE:
         raise ValueError('Unknown ambience recipe')
-    rendered = {}
+    manifest = folder / 'rendered.json'
+    selected = set(args.only or ())
+    known = {s['id'] for s in bank['sounds']}
+    if selected - known:
+        parser.error('Unknown recording IDs: ' + ', '.join(sorted(selected - known)))
+    rendered = json.loads(manifest.read_text()) if selected and manifest.exists() else {}
+    seen = set()
     for source in bank['sounds']:
         key = source['id']
-        if not re.fullmatch(r'[a-z][a-z0-9-]+', key) or key in rendered:
+        if not re.fullmatch(r'[a-z][a-z0-9-]+', key) or key in seen:
             raise ValueError('Invalid or duplicate ID')
+        seen.add(key)
+        if selected and key not in selected:
+            continue
         samples = read_input(source, args.cache)
         clip, seam, input_peak = mix_clip(samples, source['mode'], source['startFrame'],
-                                         source['lengthFrames'], source['edgeFrames'])
+                                         source['lengthFrames'], source['edgeFrames'], source.get('fadeOutFrames'))
         db = source['gainDb']
-        if not isinstance(db, (int, float)) or not -36 <= db <= 25:
+        if not isinstance(db, (int, float)) or not -36 <= db <= (42 if args.bank == 'instruments' else 25):
             raise ValueError('Gain out of range')
         gain = 10 ** (db/20)
         if max(map(abs, clip)) * gain > .94:
@@ -107,7 +123,7 @@ def main():
                          'firstSample': first, 'lastSample': last,
                          'sourceBoundary': list(map(pcm, seam)),
                          'wavSha256': digest(path.read_bytes())}
-    (folder / 'rendered.json').write_text(json.dumps(rendered, indent=2) + '\n')
+    manifest.write_text(json.dumps({s['id']: rendered[s['id']] for s in bank['sounds'] if s['id'] in rendered}, indent=2) + '\n')
 
 
 if __name__ == '__main__':

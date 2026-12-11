@@ -3,3 +3,5 @@
 [乾いた葉を通る風](https://freesound.org/people/giddster/sounds/336652/) は giddster、[洞口の水滴](https://freesound.org/people/mentos987/sounds/818888/) は mentos987、[木芯ろうそくの火](https://freesound.org/people/NickTayloe/sounds/813328/) は NickTayloe。すべて CC0。洞口の録音は、投稿者が風音を弱めた版です。火は松明代用の候補で、実物の松明とは異なります。取得したのは公開 HQ MP3 プレビューであり、配布ページに記載された元 WAV ではありません。
 
 入力をモノラル・32 kHz に変換。ループは末尾から先頭に向けて余弦の重みで重ね、ファイルの末尾と先頭を元録音の隣接サンプルにします。単発版は、水滴一滴が聞こえる範囲の両端だけをフェードします。一定のゲイン以外に新たな EQ・リバーブは足していません。出典・入力ハッシュ・切り出し・ゲインなどは `sources.json`、WAVのハッシュと音端は `rendered.json`。再生成には `python scripts/render-ambience.py --cache <キャッシュ用フォルダー>` と FFmpeg が必要です。FFmpeg の版が違うと端数が異なる場合があります。
+
+小川は Yoyodaman234「Trickling Water 1」（CC0）の公開HQプレビューから7秒を取り、250 msのクロスフェードでループ化しました。[録音ページ](https://freesound.org/people/Yoyodaman234/sounds/349074/)

@@ -8,9 +8,9 @@ const bank = JSON.parse(await load('sources.json'));
 const rendered = JSON.parse(await load('rendered.json'));
 
 test('each surface keeps two distinct, nonoverlapping footsteps from the same source recording', async () => {
-  assert.equal(bank.sounds.length, 8);
+  assert.equal(bank.sounds.length, 14);
   const fingerprints = new Set();
-  for (const surface of ['stone','wood','gravel','grass']) {
+  for (const surface of ['stone','wood','gravel','grass','dirt','metal','water']) {
     const group = bank.sounds.filter(s => s.sourceGroup === surface);
     assert.equal(group.length, 2);
     assert.equal(group[0].inputSha256, group[1].inputSha256);
@@ -34,14 +34,14 @@ test('each surface keeps two distinct, nonoverlapping footsteps from the same so
       fingerprints.add(hash);
     }
   }
-  assert.equal(fingerprints.size, 8);
+  assert.equal(fingerprints.size, 14);
 });
 
 test('latch, splash and extinguish are separate, non-clipping one-shots', async () => {
   const props = new URL('../assets/props/', import.meta.url);
   const pack = JSON.parse(await fs.readFile(new URL('sources.json', props)));
   const meta = JSON.parse(await fs.readFile(new URL('rendered.json', props)));
-  assert.deepEqual(pack.sounds.map(x => x.id), ['latch-click','single-splash','match-extinguish']);
+  assert.deepEqual(pack.sounds.map(x => x.id), ['latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike']);
   for (const s of pack.sounds) {
     const wave = await fs.readFile(new URL(s.id + '.wav', props));
     assert.equal(s.mode, 'once');

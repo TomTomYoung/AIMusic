@@ -1,0 +1,338 @@
+{
+  "model": "aimusic-impact/1",
+  "sampleRate": 32000,
+  "peak": 0.34,
+  "parts": [
+    {
+      "id": "crack",
+      "title": "鋭い破裂",
+      "description": "先頭に置く乾いた高域の破裂。",
+      "seed": 13,
+      "events": [
+        {
+          "offsetMs": 0,
+          "durationMs": 78,
+          "attackMs": 0.7,
+          "decayMs": 11,
+          "fromHz": 960,
+          "toHz": 330,
+          "tone": 0.13,
+          "noise": 0.87,
+          "lowHz": 900,
+          "highHz": 8000
+        }
+      ]
+    },
+    {
+      "id": "thump",
+      "title": "低い衝撃",
+      "description": "短く押し出す低音。破裂の下に重ねて重さを足す。",
+      "seed": 24,
+      "events": [
+        {
+          "offsetMs": 0,
+          "durationMs": 280,
+          "attackMs": 3,
+          "decayMs": 58,
+          "fromHz": 116,
+          "toHz": 42,
+          "tone": 0.82,
+          "noise": 0.18,
+          "lowHz": 45,
+          "highHz": 280
+        }
+      ]
+    },
+    {
+      "id": "air-roar",
+      "title": "広がる轟き",
+      "description": "少し遅れて立ち上がる、帯域を絞った空気の尾。",
+      "seed": 57,
+      "events": [
+        {
+          "offsetMs": 0,
+          "durationMs": 810,
+          "attackMs": 74,
+          "decayMs": 207,
+          "fromHz": 70,
+          "toHz": 35,
+          "tone": 0.13,
+          "noise": 0.87,
+          "lowHz": 35,
+          "highHz": 490
+        }
+      ]
+    },
+    {
+      "id": "debris-scatter",
+      "title": "粗い破片が散る",
+      "description": "間を空けて散るような不規則な硬い衝突。モノラル合成。",
+      "seed": 81,
+      "events": [
+        {
+          "offsetMs": 0,
+          "durationMs": 62,
+          "attackMs": 0.8,
+          "decayMs": 12,
+          "fromHz": 2000,
+          "toHz": 1460.0,
+          "tone": 0.361,
+          "noise": 0.589,
+          "lowHz": 950,
+          "highHz": 7200
+        },
+        {
+          "offsetMs": 57,
+          "durationMs": 59,
+          "attackMs": 0.8,
+          "decayMs": 11,
+          "fromHz": 1350,
+          "toHz": 985.5,
+          "tone": 0.2964,
+          "noise": 0.48360000000000003,
+          "lowHz": 950,
+          "highHz": 7200
+        },
+        {
+          "offsetMs": 139,
+          "durationMs": 65,
+          "attackMs": 0.8,
+          "decayMs": 12,
+          "fromHz": 1640,
+          "toHz": 1197.2,
+          "tone": 0.2356,
+          "noise": 0.3844,
+          "lowHz": 950,
+          "highHz": 7200
+        },
+        {
+          "offsetMs": 198,
+          "durationMs": 47,
+          "attackMs": 0.8,
+          "decayMs": 8,
+          "fromHz": 1100,
+          "toHz": 803.0,
+          "tone": 0.1824,
+          "noise": 0.2976,
+          "lowHz": 950,
+          "highHz": 7200
+        },
+        {
+          "offsetMs": 282,
+          "durationMs": 42,
+          "attackMs": 0.8,
+          "decayMs": 7,
+          "fromHz": 1250,
+          "toHz": 912.5,
+          "tone": 0.1406,
+          "noise": 0.2294,
+          "lowHz": 950,
+          "highHz": 7200
+        }
+      ]
+    },
+    {
+      "id": "debris-settle",
+      "title": "細片が床に落ち着く",
+      "description": "小さな跳ね返りの間隔と音量が次第に縮む尾。",
+      "seed": 94,
+      "events": [
+        {
+          "offsetMs": 0,
+          "durationMs": 39,
+          "attackMs": 1,
+          "decayMs": 7,
+          "fromHz": 710,
+          "toHz": 653.2,
+          "tone": 0.42900000000000005,
+          "noise": 0.35100000000000003,
+          "lowHz": 1200,
+          "highHz": 5600
+        },
+        {
+          "offsetMs": 127,
+          "durationMs": 39,
+          "attackMs": 1,
+          "decayMs": 7,
+          "fromHz": 885,
+          "toHz": 814.2,
+          "tone": 0.341,
+          "noise": 0.279,
+          "lowHz": 1200,
+          "highHz": 5600
+        },
+        {
+          "offsetMs": 211,
+          "durationMs": 39,
+          "attackMs": 1,
+          "decayMs": 7,
+          "fromHz": 790,
+          "toHz": 726.8000000000001,
+          "tone": 0.25300000000000006,
+          "noise": 0.20700000000000002,
+          "lowHz": 1200,
+          "highHz": 5600
+        },
+        {
+          "offsetMs": 269,
+          "durationMs": 39,
+          "attackMs": 1,
+          "decayMs": 7,
+          "fromHz": 955,
+          "toHz": 878.6,
+          "tone": 0.198,
+          "noise": 0.162,
+          "lowHz": 1200,
+          "highHz": 5600
+        },
+        {
+          "offsetMs": 310,
+          "durationMs": 39,
+          "attackMs": 1,
+          "decayMs": 7,
+          "fromHz": 866,
+          "toHz": 796.72,
+          "tone": 0.14850000000000002,
+          "noise": 0.12150000000000001,
+          "lowHz": 1200,
+          "highHz": 5600
+        },
+        {
+          "offsetMs": 337,
+          "durationMs": 39,
+          "attackMs": 1,
+          "decayMs": 7,
+          "fromHz": 1010,
+          "toHz": 929.2,
+          "tone": 0.10450000000000001,
+          "noise": 0.0855,
+          "lowHz": 1200,
+          "highHz": 5600
+        },
+        {
+          "offsetMs": 355,
+          "durationMs": 39,
+          "attackMs": 1,
+          "decayMs": 7,
+          "fromHz": 923,
+          "toHz": 849.1600000000001,
+          "tone": 0.07150000000000001,
+          "noise": 0.0585,
+          "lowHz": 1200,
+          "highHz": 5600
+        }
+      ]
+    },
+    {
+      "id": "air-pop",
+      "title": "空気がポンと抜ける",
+      "description": "丸く低い一発。空気の抜ける短い雑音を含む。",
+      "seed": 114,
+      "events": [
+        {
+          "offsetMs": 0,
+          "durationMs": 118,
+          "attackMs": 2,
+          "decayMs": 24,
+          "fromHz": 280,
+          "toHz": 83,
+          "tone": 0.74,
+          "noise": 0.26,
+          "lowHz": 140,
+          "highHz": 1350
+        }
+      ]
+    },
+    {
+      "id": "dry-snap",
+      "title": "乾いたひと弾け",
+      "description": "尾をほとんど残さない細いパチッという音。",
+      "seed": 136,
+      "events": [
+        {
+          "offsetMs": 0,
+          "durationMs": 31,
+          "attackMs": 0.45,
+          "decayMs": 3.6,
+          "fromHz": 2850,
+          "toHz": 1540,
+          "tone": 0.24,
+          "noise": 0.76,
+          "lowHz": 2100,
+          "highHz": 10200
+        }
+      ]
+    },
+    {
+      "id": "bubble-pop",
+      "title": "泡が一つ割れる",
+      "description": "小さな空洞の共鳴を上向きの音程で表した音。",
+      "seed": 245,
+      "events": [
+        {
+          "offsetMs": 0,
+          "durationMs": 95,
+          "attackMs": 1.7,
+          "decayMs": 16,
+          "fromHz": 580,
+          "toHz": 1590,
+          "tone": 0.93,
+          "noise": 0.07,
+          "lowHz": 600,
+          "highHz": 3400
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "small-burst",
+      "title": "小さな破裂",
+      "description": "鋭い破裂と短い低音の二層。",
+      "layers": [
+        [
+          "crack",
+          0,
+          0.82
+        ],
+        [
+          "thump",
+          12,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "collapse",
+      "title": "破片を伴う崩壊",
+      "description": "破裂と低音に、轟き、粗い衝突、細片の跳ね返りを順に重ねた五層。",
+      "layers": [
+        [
+          "crack",
+          0,
+          0.82
+        ],
+        [
+          "thump",
+          12,
+          0.48
+        ],
+        [
+          "air-roar",
+          52,
+          0.73
+        ],
+        [
+          "debris-scatter",
+          184,
+          0.5
+        ],
+        [
+          "debris-settle",
+          590,
+          0.33
+        ]
+      ]
+    }
+  ]
+}

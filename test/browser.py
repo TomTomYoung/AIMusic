@@ -314,15 +314,15 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(), 4)
-        ids = ('wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'cave-drip-once')
+        self.assertEqual(players.count(), 5)
+        ids = ('wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'brook-loop', 'cave-drip-once')
         for i, name in enumerate(ids):
             player = players.nth(i)
-            self.assertEqual(player.get_attribute('loop') is not None, i < 3)
+            self.assertEqual(player.get_attribute('loop') is not None, i < 4)
             player.evaluate('(audio) => audio.play()')
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
             self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
-            if i < 3:
+            if i < 4:
                 player.evaluate('(audio) => { audio.currentTime = audio.duration - 0.12 }')
                 wait(self.page, f'() => {{const a=document.querySelectorAll("audio")[{i}];return !a.seeking && a.currentTime > 0 && a.currentTime < .8 && !a.paused}}')
             else:
@@ -343,8 +343,8 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(), 8)
-        names = [f'step-{surface}-{take}' for surface in ('stone','wood','gravel','grass') for take in (1,2)]
+        self.assertEqual(players.count(), 14)
+        names = [f'step-{surface}-{take}' for surface in ('stone','wood','gravel','grass','dirt','metal','water') for take in (1,2)]
         for i, name in enumerate(names):
             player = players.nth(i)
             self.assertIsNone(player.get_attribute('loop'))
@@ -372,8 +372,8 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(), 3)
-        for i, name in enumerate(('latch-click','single-splash','match-extinguish')):
+        self.assertEqual(players.count(), 6)
+        for i, name in enumerate(('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike')):
             player = players.nth(i)
             self.assertIsNone(player.get_attribute('loop'))
             player.evaluate('(audio) => audio.play()')
@@ -432,6 +432,47 @@ class BrowserTests(unittest.TestCase):
                 self.page.locator(f'a[download][href="./{rel}"]').click()
             self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
         self.assertEqual(self.errors,[])
+
+
+    def test_27_new_sources_play_and_save_from_the_workstation(self):
+        self.page.locator('a[href="./sound-room.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), 35)
+        # Listen events work even for the very short text tick.
+        for player in players.all():
+            player.evaluate("""async audio => {
+                const ended = new Promise(resolve => audio.addEventListener('ended', resolve, {once:true}));
+                await audio.play();
+                if (!audio.duration || audio.error) throw Error('Could not play ' + audio.src);
+                if (audio.duration < .1) await ended;
+            }""")
+        for group in ['instruments','impacts','mixes','interface']:
+            link = self.page.locator(f'#{group} article a[download]').first
+            source = link.get_attribute('href')
+            with self.page.expect_download() as got:
+                link.click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / source).read_bytes())
+        self.assertEqual(self.errors, [])
+
+    def test_28_recorded_piano_exports_from_worker(self):
+        self.new()
+        self.click_note()
+        self.page.locator('#instrument').select_option('grandPiano')
+        self.page.locator('#applyTrack').click()
+        fingerprints = set()
+        for velocity in (79, 80):
+            self.page.locator('#velocity').fill(str(velocity))
+            self.page.locator('#applyNote').click()
+            with self.page.expect_download() as got:
+                self.page.locator('#saveWav').click()
+            with wave.open(str(got.value.path()), 'rb') as wav:
+                pcm = wav.readframes(wav.getnframes())
+            self.assertTrue(any(pcm))
+            fingerprints.add(hashlib.sha256(pcm).digest())
+        self.assertEqual(len(fingerprints), 2)
+        self.assertEqual(self.errors, [])
 
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))

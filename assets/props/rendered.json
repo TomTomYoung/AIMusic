@@ -22,5 +22,29 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "392f2b15eed40cfd21965d4e40cae1224a3172062203580b8c841ea0be854dda"
+  },
+  "creaking-door": {
+    "frames": 38720,
+    "inputPeak": 0.40883,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "808eabd3b8b86a5047a3cb490f675a70218f96ba54d8170592507dd2e069daca"
+  },
+  "bottle-cork": {
+    "frames": 16960,
+    "inputPeak": 0.454067,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f799a500a199160af987793f2013ed039250c60c46c47877caed6cb2f695f145"
+  },
+  "flint-strike": {
+    "frames": 16000,
+    "inputPeak": 0.52389,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "7a7ab655da4d51741c0bc2cf1fbbf6d5b5ef957f094e442be9d3d9df9b484520"
   }
 }

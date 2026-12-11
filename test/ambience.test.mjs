@@ -9,8 +9,8 @@ const bank = JSON.parse(await read('sources.json'));
 const rendered = JSON.parse(await read('rendered.json'));
 
 test('ambience recordings have pinned provenance, valid audio and checked boundaries', async () => {
-  assert.deepEqual(bank.sounds.map(s => s.mode), ['loop', 'loop', 'loop', 'once']);
-  assert.deepEqual(bank.sounds.map(s => s.id), ['wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'cave-drip-once']);
+  assert.deepEqual(bank.sounds.map(s => s.mode), ['loop', 'loop', 'loop', 'loop', 'once']);
+  assert.deepEqual(bank.sounds.map(s => s.id), ['wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'brook-loop', 'cave-drip-once']);
   for (const sound of bank.sounds) {
     const wave = await read(sound.id + '.wav');
     const meta = rendered[sound.id];

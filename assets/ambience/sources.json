@@ -42,6 +42,19 @@
       "gainDb": 2
     },
     {
+      "id": "brook-loop",
+      "source": "https://freesound.org/people/Yoyodaman234/sounds/349074/",
+      "download": "https://cdn.freesound.org/previews/349/349074_2792951-hq.mp3",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "64b0874b0b25481ce662825911b6a09c50e197b922e9ec48337a6b4f82acf112",
+      "license": "CC0-1.0",
+      "mode": "loop",
+      "startFrame": 160000,
+      "lengthFrames": 224000,
+      "edgeFrames": 8000,
+      "gainDb": -1.21
+    },
+    {
       "id": "cave-drip-once",
       "source": "https://freesound.org/people/mentos987/sounds/818888/",
       "download": "https://cdn.freesound.org/previews/818/818888_15684938-hq.mp3",

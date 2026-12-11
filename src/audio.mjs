@@ -1,7 +1,7 @@
 import { validateProject, audibleTracks, scoreSeconds, PPQ, number, check, INSTRUMENTS } from './core.mjs';
-import { BELL_SAMPLES, loadBellSamples } from './bell-samples.mjs';
+import { RECORDED_INSTRUMENTS, loadRecordedSamples, selectTake } from './recorded-samples.mjs';
 export const RENDER_VERSION = 'pcm-synth/2';
-export const RELEASE = Object.freeze({pluck:.12,bell:.45,flute:.06,pulse:.035,pad:.3,bass:.07,kick:.12,snare:.12,hat:.05,handbell:.22,templeBell:.22,tubularBell:.22});
+export const RELEASE = Object.freeze({pluck:.12,bell:.45,flute:.06,pulse:.035,pad:.3,bass:.07,kick:.12,snare:.12,hat:.05,...Object.fromEntries(Object.keys(RECORDED_INSTRUMENTS).map(id => [id, .22]))});
 const TAU=Math.PI*2;
 export const frequency = pitch => 440*2**((pitch-69)/12);
 function seed(text) { let h=2166136261; for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619); return h>>>0||1; }
@@ -9,14 +9,14 @@ function blep(t,dt) { if(t<dt){t/=dt;return t+t-t*t-1;} if(t>1-dt){t=(t-1)/dt;re
 /** Load only recordings actually played by this score, in the worker or in Node. */
 export async function renderProjectPCM(project, options={}) {
   const p = validateProject(project);
-  const bank = await loadBellSamples(audibleTracks(p));
+  const bank = await loadRecordedSamples(audibleTracks(p));
   return renderPCM(p,options,bank);
 }
 
-function mixBell(event, recording, ctx) {
-  const {t,n,gate,release,length} = event;
+function mixRecording(event, recording, root, ctx) {
+  const {n,gate,release,length} = event;
   const {sampleRate,frames,begin,gl,gr,left,right,mode} = ctx;
-  const step = recording.sampleRate / sampleRate * 2 ** ((n.pitch-BELL_SAMPLES[t.instrument].root)/12);
+  const step = recording.sampleRate / sampleRate * 2 ** ((n.pitch-root)/12);
   const source = recording.samples;
   const areaAt = position => {
     const cell = Math.floor(position);
@@ -57,10 +57,11 @@ export function renderPCM(project,{sampleRate=22050,mode='tail'}={}, recordings=
     const {t,n,gate,release,length}=event;
     const f=frequency(n.pitch),begin=Math.round(n.start/PPQ*60/p.tempo*sampleRate),g=.26*t.volume*n.velocity/127*p.master;
     const gl=g*Math.cos((t.pan+1)*Math.PI/4),gr=g*Math.sin((t.pan+1)*Math.PI/4);
-    if (Object.hasOwn(BELL_SAMPLES,t.instrument)) {
-      const recording = recordings[t.instrument];
+    if (Object.hasOwn(RECORDED_INSTRUMENTS,t.instrument)) {
+      const take = selectTake(t.instrument, n);
+      const recording = recordings[take.id];
       check(recording,'MISSING_RECORDING','実録音源を含む原稿は renderProjectPCM で読み込んでください。');
-      mixBell(event,recording,{sampleRate,frames,begin,gl,gr,left,right,mode});
+      mixRecording(event,recording,take.root,{sampleRate,frames,begin,gl,gr,left,right,mode});
       continue;
     }
     let rng=seed(`${p.id}:${t.id}:${n.id}`),previousNoise=0;
