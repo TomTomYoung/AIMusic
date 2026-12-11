@@ -7,3 +7,5 @@
 鍵の開錠は [jcdecha の Key_Unlocking_Door_Struggling](https://freesound.org/people/jcdecha/sounds/235467/)。差し込みから機構の動きまで残しました。鎖は [loganzsound の Light Metal Chain Shake](https://freesound.org/people/loganzsound/sounds/874471/)。鍵束は [Huglex の Light Key Shake](https://freesound.org/people/Huglex/sounds/879765/)（出典側でノイズ処理済み）。硬貨は [Rickmk2 の Coin Drop](https://freesound.org/people/Rickmk2/sounds/162195/)（複数枚が硬い面に落ちる近接録音）です。
 
 4素材ともCC0の公開HQ MP3を使用。両端のフェードと個別のゲイン以外に追加処理はなく、ステレオ素材は左右平均でモノラル化。鎖と鍵束は機構のクリックではなく小物同士の接触音、硬貨は操作成功の合図音ではなく物音として独立させています。
+
+縄の張り2音は[実際の縄が張る録音（dansotak）](https://freesound.org/people/dansotak/sounds/137711/)。藁2音は[乾いた穀物の茎を扱った録音（Vrymaa）](https://freesound.org/people/Vrymaa/sounds/734643/)。乾いた葉と花は[花瓶の中身をつぶした録音（lolamadeus）](https://freesound.org/people/lolamadeus/sounds/179338/)。いずれもCC0。各音は独立した切り出しで、録音やゲインは統一していません。追加の残響はありません。出典とフレーム位置は sources.json、配布WAVのハッシュは rendered.json に保存しています。

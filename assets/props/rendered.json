@@ -78,5 +78,45 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "35a09d98844f26f8358ba5b626eb31ab6122670d0e5a4c281cea455c2ff952fe"
+  },
+  "rope-tight-long": {
+    "frames": 29760,
+    "inputPeak": 0.100026,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "12da823704d7175470419bced3b40bf15fabea2cd4365ceeeb49c673c47c9e13"
+  },
+  "rope-tight-short": {
+    "frames": 11520,
+    "inputPeak": 0.45494,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "66aa7691916fc815593248649b9655e314f3e6b753a32ad3e6f4aac78ef47956"
+  },
+  "straw-rustle": {
+    "frames": 20800,
+    "inputPeak": 0.223516,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b96594baad6463e43db3eed356b3d00608572418e4c281a384e7fccd233f53d8"
+  },
+  "straw-crunch": {
+    "frames": 14400,
+    "inputPeak": 0.37834,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "869308f814f8babe2b13645b65ea888d3c99dcc439eb9d02c4e3b586ef83b6ab"
+  },
+  "dry-leaves-crunch": {
+    "frames": 19840,
+    "inputPeak": 0.49394,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d84fc41cef473af5c96fa56b53591919004825b919559d9a775232f15eb99c2c"
   }
 }

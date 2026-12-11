@@ -375,19 +375,17 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(), 10)
-        for i, name in enumerate(('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop')):
-            if i == 5:
-                self.page.reload()
+        names = ('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop',
+                 'rope-tight-long','rope-tight-short','straw-rustle','straw-crunch','dry-leaves-crunch')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
             player = players.nth(i)
             self.assertIsNone(player.get_attribute('loop'))
             player.evaluate('(audio) => audio.play()')
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
             self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
-            rel = f'assets/props/{name}.wav'
-            with self.page.expect_download(timeout=7000) as got:
-                self.page.locator(f'a[download][href="./{rel}"]').click()
-            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            self.assertEqual(player.get_attribute('src'), f'./assets/props/{name}.wav')
+        self.check_audio_downloads('props.html', [f'assets/props/{name}.wav' for name in names])
         self.assertEqual(self.errors, [])
 
     def test_25_primitive_sources_play_and_download(self):
