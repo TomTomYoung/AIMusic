@@ -1,0 +1,43 @@
+{
+  "wind-in-leaves": {
+    "frames": 147200,
+    "inputPeak": 0.351349,
+    "firstSample": -1193,
+    "lastSample": -1156,
+    "sourceBoundary": [
+      -1156,
+      -1193
+    ],
+    "wavSha256": "ffc4e67563f305027f76f090a2d5fda25af519f5063a3ad53958309523100185"
+  },
+  "cave-drip-loop": {
+    "frames": 192000,
+    "inputPeak": 0.064674,
+    "firstSample": -727,
+    "lastSample": -732,
+    "sourceBoundary": [
+      -732,
+      -727
+    ],
+    "wavSha256": "fe796a18e47fff0be4742c48b80c28e83066956ecf3b17ee0e48c97bb2fe95fe"
+  },
+  "wick-crackle-loop": {
+    "frames": 147200,
+    "inputPeak": 0.45239,
+    "firstSample": -386,
+    "lastSample": -573,
+    "sourceBoundary": [
+      -573,
+      -386
+    ],
+    "wavSha256": "83a018c87a9260583eb1976340a780a58ac13eb2980f548a399d0215ba658f84"
+  },
+  "cave-drip-once": {
+    "frames": 17920,
+    "inputPeak": 0.064674,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "fc913e539b4e6092cf333104269b23660ab8b07e4ff1d7e0c5e9a1dd46e5e5a6"
+  }
+}

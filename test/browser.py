@@ -308,6 +308,35 @@ class BrowserTests(unittest.TestCase):
                 tab.close()
         self.assertEqual(self.errors, [])
 
+    def test_22_ambience_loops_once_and_downloads(self):
+        self.page.locator('a[href="./se-lab.html"]').first.click()
+        self.page.locator('a[href="./ambience.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), 4)
+        ids = ('wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'cave-drip-once')
+        for i, name in enumerate(ids):
+            player = players.nth(i)
+            self.assertEqual(player.get_attribute('loop') is not None, i < 3)
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
+            if i < 3:
+                player.evaluate('(audio) => { audio.currentTime = audio.duration - 0.12 }')
+                wait(self.page, f'() => {{const a=document.querySelectorAll("audio")[{i}];return !a.seeking && a.currentTime > 0 && a.currentTime < .8 && !a.paused}}')
+            else:
+                wait(self.page, f'() => document.querySelectorAll("audio")[{i}].ended')
+            rel = f'assets/ambience/{name}.wav'
+            with self.page.expect_download(timeout=7000) as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+        rel = 'assets/ambience/sources.json'
+        with self.page.expect_download(timeout=7000) as got:
+            self.page.locator(f'a[download][href="./{rel}"]').click()
+        self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+        self.assertEqual(self.errors, [])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)

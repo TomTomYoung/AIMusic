@@ -1,0 +1,58 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "wind-in-leaves",
+      "source": "https://freesound.org/people/giddster/sounds/336652/",
+      "download": "https://cdn.freesound.org/previews/336/336652_1738686-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "5fbabe64d73f8cfea36b98736e7fd1f171c7d24a14733d410a6527d8ada07029",
+      "mode": "loop",
+      "startFrame": 38400,
+      "lengthFrames": 147200,
+      "edgeFrames": 14400,
+      "gainDb": 3
+    },
+    {
+      "id": "cave-drip-loop",
+      "source": "https://freesound.org/people/mentos987/sounds/818888/",
+      "download": "https://cdn.freesound.org/previews/818/818888_15684938-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "3c88a24b4aedb7e87ec0ad3e29ed3def4c6f006c154f939e91965a96bb47ae70",
+      "mode": "loop",
+      "startFrame": 33233,
+      "lengthFrames": 192000,
+      "edgeFrames": 17600,
+      "gainDb": 16
+    },
+    {
+      "id": "wick-crackle-loop",
+      "source": "https://freesound.org/people/NickTayloe/sounds/813328/",
+      "download": "https://cdn.freesound.org/previews/813/813328_11606594-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "b7a16eddcafa1218c331375d262fff427a84c4015ac5d50d207567108d261326",
+      "mode": "loop",
+      "startFrame": 137600,
+      "lengthFrames": 147200,
+      "edgeFrames": 16000,
+      "gainDb": 2
+    },
+    {
+      "id": "cave-drip-once",
+      "source": "https://freesound.org/people/mentos987/sounds/818888/",
+      "download": "https://cdn.freesound.org/previews/818/818888_15684938-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "3c88a24b4aedb7e87ec0ad3e29ed3def4c6f006c154f939e91965a96bb47ae70",
+      "mode": "once",
+      "startFrame": 113920,
+      "lengthFrames": 17920,
+      "edgeFrames": 1440,
+      "gainDb": 20
+    }
+  ]
+}
