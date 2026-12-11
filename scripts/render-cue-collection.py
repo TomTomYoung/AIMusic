@@ -1,6 +1,7 @@
 """Rebuild the audition WAVs, HTML and offline ZIP. Requires NumPy and SciPy."""
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import base64
 import html
 import io
 import json
@@ -244,13 +245,23 @@ def render_all():
     site='\n'.join(page)+'\n'
     (ROOT/'cue-collection.html').write_text(site,encoding='utf-8')
     # Preserve the same relative layout so the audition opens directly after extraction.
-    files={'cue-collection.html':site.replace(nav,'').encode()}
+    offline=site.replace(nav,'')
     members=[ROOT/'src/bells.css',ROOT/'src/bells-preview.js',OUT/'CREDITS.md']
     for _,reel,rows in groups:
         members.append(OUT/reel)
         members.extend(OUT/r[3] for r in rows)
+    files={}
     for f in members:
-        files[f.relative_to(ROOT).as_posix()]=f.read_bytes()
+        name=f.relative_to(ROOT).as_posix()
+        data=f.read_bytes()
+        files[name]=data
+        if f.suffix=='.wav':
+            # Local file links can navigate instead of downloading in Chromium.
+            # A data URL plus an explicit filename works without a local web server.
+            href='href="./'+name+'" download'
+            encoded=base64.b64encode(data).decode('ascii')
+            offline=offline.replace(href,'href="data:audio/wav;base64,'+encoded+'" download="'+f.name+'"')
+    files['cue-collection.html']=offline.encode('utf-8')
     with ZipFile(ROOT/'examples/metal-tv-20.zip','w') as archive:
         for name,data in files.items():
             archive.writestr(ZipInfo(name),data,compress_type=ZIP_DEFLATED)
