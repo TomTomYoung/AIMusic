@@ -442,7 +442,7 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(), 35)
+        self.assertEqual(players.count(), 37)
         # Listen events work even for the very short text tick.
         for player in players.all():
             player.evaluate("""async audio => {
@@ -457,6 +457,11 @@ class BrowserTests(unittest.TestCase):
             with self.page.expect_download() as got:
                 link.click()
             self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / source).read_bytes())
+        for id in ('acoustic-kick', 'acoustic-snare'):
+            rel = f'assets/instruments/{id}.wav'
+            with self.page.expect_download() as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
         self.assertEqual(self.errors, [])
 
     def test_28_recorded_piano_exports_from_worker(self):

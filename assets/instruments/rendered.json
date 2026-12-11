@@ -126,5 +126,21 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "05aa07fe71b9f0de39bb0d051fb47b5665c2adfe840740e77c92d6e5cb57cb01"
+  },
+  "acoustic-kick": {
+    "frames": 18080,
+    "inputPeak": 0.890071,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "48aae917262693cd8c17b5a84e4659e20d3596640692283f8a1c9a8b1ee67ca5"
+  },
+  "acoustic-snare": {
+    "frames": 14336,
+    "inputPeak": 0.623256,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9d56930087f2ef9dedd507c313fa16f8720889c1aa6318d0c8461b65d67a8e0e"
   }
 }

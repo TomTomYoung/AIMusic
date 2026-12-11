@@ -13,11 +13,11 @@ const assets = new URL('../assets/', import.meta.url);
 const read = file => fs.readFile(new URL(file, assets));
 const json = async file => JSON.parse(await read(file));
 
-test('all 16 instrument recordings match the credited cuts and distributed PCM', async () => {
+test('all 18 instrument recordings match the credited cuts and distributed PCM', async () => {
   const {sounds} = await json('instruments/sources.json');
   const output = await json('instruments/rendered.json');
-  assert.equal(sounds.length, 16);
-  assert.equal(new Set(sounds.map(s => s.inputSha256)).size, 16);
+  assert.equal(sounds.length, 18);
+  assert.equal(new Set(sounds.map(s => s.inputSha256)).size, 18);
   for (const s of sounds) {
     const wav = await read('instruments/' + s.id + '.wav');
     assert.equal(s.license, 'CC0-1.0');
@@ -57,13 +57,16 @@ test('piano selects the nearest root and the requested strike at the key and vel
   }
 });
 
-test('both recorded hats export their correct GM percussion notes on channel ten', () => {
-  for (const [id, pitch] of [['recordedHatClosed',42],['recordedHatOpen',46]]) {
+test('recorded drums use distinct WAV takes and export correct GM percussion notes on channel ten', async () => {
+  for (const [id, pitch, takeId] of [['recordedHatClosed',42,'hat-closed'],['recordedHatOpen',46,'hat-open'],['recordedKick',36,'acoustic-kick'],['recordedSnare',38,'acoustic-snare']]) {
     const score = blankProject('hats');
     const track = newTrack('hat', 'Hat', id);
     track.notes = [{id:'tap', start:0, duration:240, pitch, velocity:100}];
     score.tracks = [track];
     assert.ok(Buffer.from(encodeMIDI(score)).includes(Buffer.from([0x99,pitch])));
+    assert.deepEqual(Object.keys(await loadRecordedSamples([track])), [takeId]);
+    const pcm = await renderProjectPCM(score, {sampleRate:48000});
+    assert.ok(pcm.left.some(x => Math.abs(x) > 1e-5), id);
   }
 });
 

@@ -30,6 +30,8 @@ export const RECORDED_INSTRUMENTS = Object.freeze({
   altoRecorderShort: {name: 'アルトリコーダー・短音（実録）', midi: 74, takes: [take('recorder-short', 72)]},
   altoRecorderSustain: {name: 'アルトリコーダー・持続（実録）', midi: 74, takes: [take('recorder-sustain', 72)]},
   recordedHatClosed: {name: 'ハイハット・閉（実録）', drum: 42, takes: [take('hat-closed', 42)]},
+  recordedKick: {name: 'キック（実録）', drum: 36, takes: [take('acoustic-kick', 36)]},
+  recordedSnare: {name: 'スネア（実録）', drum: 38, takes: [take('acoustic-snare', 38)]},
   recordedHatOpen: {name: 'ハイハット・開（実録）', drum: 46, takes: [take('hat-open', 46)]}
 });
 

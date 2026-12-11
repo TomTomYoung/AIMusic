@@ -257,6 +257,39 @@
       "edgeFrames": 32,
       "fadeOutFrames": 3200,
       "gainDb": 17.04
+    },
+    {
+      "id": "acoustic-kick",
+      "source": "https://freesound.org/people/Sound_Bar_KK/sounds/424662/",
+      "download": "https://cdn.freesound.org/previews/424/424662_5383810-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "b51563fa2ba6cc313f8c8b150b314982af788e8d16a2bd6b2c4d0189a892d168",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 18080,
+      "edgeFrames": 32,
+      "gainDb": -2,
+      "fadeOutFrames": 1600,
+      "title": "キック（実録）",
+      "description": "アコースティックのバスドラム一打。低い胴鳴りを残した単発。"
+    },
+    {
+      "id": "acoustic-snare",
+      "source": "https://freesound.org/people/Sound_Bar_KK/sounds/685867/",
+      "download": "https://cdn.freesound.org/previews/685/685867_5383810-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "6f06e1e2c3c427a2f7310e232608b7c0d52b4848d5d75a4f47afc4b57a03babc",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 14336,
+      "edgeFrames": 32,
+      "gainDb": -2,
+      "fadeOutFrames": 1120,
+      "monoMix": "stereo-average",
+      "title": "スネア（実録）",
+      "description": "アコースティックのスネア一打。打音と響き線の成分を含む単発。"
     }
   ]
 }
