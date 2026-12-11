@@ -287,13 +287,27 @@ class BrowserTests(unittest.TestCase):
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
             self.assertEqual(self.page.locator('audio').evaluate_all(
                 '(list) => list.filter(audio => !audio.paused).length'), 1)
-            for ext in (('wav', 'json') if group == 'rise' else ('wav',)):
-                with self.page.expect_download() as got:
-                    self.page.locator(f'a[download][href$="{name}.{ext}"]').click()
-                self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets' / group / f'{name}.{ext}').read_bytes())
-        with self.page.expect_download() as got:
-            self.page.locator('a[download][href$="gestures/recipes.json"]').click()
-        self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets/gestures/recipes.json').read_bytes())
+        # Chromium rate-limits repeated downloads by a single document.
+        # Use fresh pages by group, while still clicking and byte-checking each download.
+        for group in dict.fromkeys(g for g, _ in entries):
+            tab = self.ctx.new_page()
+            try:
+                tab.goto(self.url + 'rise.html')
+                for folder, name in entries:
+                    if group != folder:
+                        continue
+                    for ext in (('wav', 'json') if group == 'rise' else ('wav',)):
+                        rel = f'assets/{group}/{name}.{ext}'
+                        with self.subTest(file=rel):
+                            with tab.expect_download(timeout=7000) as got:
+                                tab.locator(f'a[download][href="./{rel}"]').click()
+                            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+                if group == 'gestures':
+                    with tab.expect_download(timeout=7000) as got:
+                        tab.locator('a[download][href="./assets/gestures/recipes.json"]').click()
+                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets/gestures/recipes.json').read_bytes())
+            finally:
+                tab.close()
         self.assertEqual(self.errors, [])
 
 if __name__=='__main__':
