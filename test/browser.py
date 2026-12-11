@@ -419,6 +419,20 @@ class BrowserTests(unittest.TestCase):
                 tab.close()
         self.assertEqual(self.errors, [])
 
+    def check_audio_downloads(self, page_name, paths):
+        # Exercise every visible download independently of Chromium's per-tab quota.
+        for offset in range(0, len(paths), 4):
+            tab = self.ctx.new_page()
+            try:
+                tab.set_viewport_size({'width': 390, 'height': 800})
+                tab.goto(self.url + page_name)
+                for rel in paths[offset:offset+4]:
+                    with tab.expect_download(timeout=7000) as got:
+                        tab.locator(f'a[download][href="./{rel}"]').click()
+                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            finally:
+                tab.close()
+
     def test_26_impact_parts_are_independent(self):
         self.page.goto(self.url + 'primitives.html')
         self.page.locator('a[href="./impact.html"]').click()
@@ -431,17 +445,12 @@ class BrowserTests(unittest.TestCase):
                  'impact/glass-break-then-pieces.wav','impact/wine-glass-finger-tap.wav',
                  'impact/glass-jar-set-wood.wav']
         self.assertEqual(players.count(),len(paths))
-        for i,name in enumerate(paths):
-            if i in (5, 10):
-                self.page.reload()
-            rel = 'assets/'+name
+        for i, name in enumerate(paths):
             player = players.nth(i)
-            self.assertEqual(player.get_attribute('src'),'./'+rel)
+            self.assertEqual(player.get_attribute('src'), './assets/'+name)
             player.evaluate('(a) => a.play()')
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
-            with self.page.expect_download(timeout=7000) as got:
-                self.page.locator(f'a[download][href="./{rel}"]').click()
-            self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
+        self.check_audio_downloads('impact.html', ['assets/'+name for name in paths])
         self.assertEqual(self.errors,[])
 
 
@@ -509,19 +518,7 @@ class BrowserTests(unittest.TestCase):
             player.evaluate('(a) => a.play()')
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
             self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
-        # Exercise every visible download independently of Chromium's per-tab quota.
-        for offset in range(0, len(names), 4):
-            tab = self.ctx.new_page()
-            try:
-                tab.set_viewport_size({'width': 390, 'height': 800})
-                tab.goto(self.url + 'movement.html')
-                for name in names[offset:offset+4]:
-                    rel = f'assets/movement/{name}.wav'
-                    with tab.expect_download(timeout=7000) as got:
-                        tab.locator(f'a[download][href="./{rel}"]').click()
-                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
-            finally:
-                tab.close()
+        self.check_audio_downloads('movement.html', [f'assets/movement/{name}.wav' for name in names])
         self.assertEqual(self.errors,[])
 
 if __name__=='__main__':
