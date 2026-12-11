@@ -474,6 +474,26 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(len(fingerprints), 2)
         self.assertEqual(self.errors, [])
 
+    def test_29_mud_and_clothing_audition(self):
+        self.page.goto(self.url + 'footsteps.html')
+        self.page.locator('a[href="./movement.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(),4)
+        for i,n in enumerate(('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2')):
+            rel=f'assets/movement/{n}.wav'
+            player=players.nth(i)
+            self.assertEqual(player.get_attribute('src'),'./'+rel)
+            self.assertIsNone(player.get_attribute('loop'))
+            player.evaluate('(a) => a.play()')
+            wait(self.page,f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'),1)
+            with self.page.expect_download(timeout=7000) as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
+        self.assertEqual(self.errors,[])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)

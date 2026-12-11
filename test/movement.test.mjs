@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+const root = new URL('../assets/movement/',import.meta.url);
+const manifest = JSON.parse(await fs.readFile(new URL('sources.json',root),'utf8'));
+const rendered = JSON.parse(await fs.readFile(new URL('rendered.json',root),'utf8'));
+
+test('mud and separately recorded cloth have two distinct, individually placed takes', async () => {
+  assert.deepEqual(manifest.sounds.map(s=>s.id), ['step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2']);
+  const hashes = new Set();
+  for (const surface of ['mud','cloth']) {
+    const [a,b] = manifest.sounds.filter(s=>s.sourceGroup===surface);
+    assert.equal(a.inputSha256,b.inputSha256);
+    assert.equal(a.gainDb,b.gainDb);
+    assert.ok(a.startFrame+a.lengthFrames<b.startFrame);
+    for (const s of [a,b]) {
+      const wave=await fs.readFile(new URL(s.id+'.wav',root));
+      assert.equal(s.license,'CC0-1.0');
+      assert.equal(s.mode,'once');
+      assert.equal(wave.readUInt16LE(22),1);
+      assert.equal(wave.readUInt32LE(24),32000);
+      assert.equal(wave.length,44+2*s.lengthFrames);
+      assert.equal(wave.readInt16LE(44),0);
+      assert.equal(wave.readInt16LE(wave.length-2),0);
+      const hash=createHash('sha256').update(wave).digest('hex');
+      assert.equal(hash,rendered[s.id].wavSha256);
+      let peak=0;
+      for (let i=44;i<wave.length;i+=2) peak=Math.max(peak,Math.abs(wave.readInt16LE(i)));
+      assert.ok(peak>3000 && peak<20000);
+      hashes.add(hash);
+    }
+  }
+  assert.equal(hashes.size,4);
+});
