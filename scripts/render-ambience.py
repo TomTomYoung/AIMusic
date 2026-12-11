@@ -12,7 +12,6 @@ from urllib.request import urlopen
 import wave
 
 ROOT = Path(__file__).resolve().parents[1]
-DIR = ROOT / 'assets/ambience'
 RATE = 32000
 
 
@@ -70,10 +69,12 @@ def mix_clip(samples, mode, start, length, edge):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--bank', choices=('ambience', 'footsteps'), default='ambience')
     parser.add_argument('--cache', type=Path, required=True)
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
-    bank = json.loads((DIR / 'sources.json').read_text())
+    folder = ROOT / 'assets' / args.bank
+    bank = json.loads((folder / 'sources.json').read_text())
     if bank['model'] != 'aimusic-ambience/1' or bank['sampleRate'] != RATE:
         raise ValueError('Unknown ambience recipe')
     rendered = {}
@@ -98,7 +99,7 @@ def main():
         first, last = payload[0], payload[-1]
         if sys.byteorder != 'little':
             payload.byteswap()
-        path = DIR / (key + '.wav')
+        path = folder / (key + '.wav')
         with wave.open(str(path), 'wb') as f:
             f.setparams((1, 2, RATE, len(clip), 'NONE', 'not compressed'))
             f.writeframes(payload.tobytes())
@@ -106,7 +107,7 @@ def main():
                          'firstSample': first, 'lastSample': last,
                          'sourceBoundary': list(map(pcm, seam)),
                          'wavSha256': digest(path.read_bytes())}
-    (DIR / 'rendered.json').write_text(json.dumps(rendered, indent=2) + '\n')
+    (folder / 'rendered.json').write_text(json.dumps(rendered, indent=2) + '\n')
 
 
 if __name__ == '__main__':

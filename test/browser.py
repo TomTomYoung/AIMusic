@@ -337,6 +337,35 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
         self.assertEqual(self.errors, [])
 
+    def test_23_distinct_footsteps_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./footsteps.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), 8)
+        names = [f'step-{surface}-{take}' for surface in ('stone','wood','gravel','grass') for take in (1,2)]
+        for i, name in enumerate(names):
+            player = players.nth(i)
+            self.assertIsNone(player.get_attribute('loop'))
+            self.assertTrue(player.get_attribute('src').endswith(f'{name}.wav'))
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
+        names.append('sources')
+        for offset in range(0, len(names), 4):
+            tab = self.ctx.new_page()
+            try:
+                tab.goto(self.url + 'footsteps.html')
+                for name in names[offset:offset+4]:
+                    rel = f'assets/footsteps/{name}.' + ('json' if name == 'sources' else 'wav')
+                    with tab.expect_download(timeout=7000) as got:
+                        tab.locator(f'a[download][href="./{rel}"]').click()
+                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            finally:
+                tab.close()
+        self.assertEqual(self.errors, [])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)
