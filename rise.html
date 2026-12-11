@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
+<title>上昇する元音を聴き比べる | AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a>　<a href="./bells.html">鐘の実録試聴</a></nav></header>
+<main>
+<h1>上昇する元音を聴き比べる</h1>
+<p>閃き効果音に重ねる前の素材です。打音・鐘・人工リバーブは加えていません。3音とも440 Hzから1,320 Hzまで上昇し、頂点で伸びてから消えます。長さと平均音量をそろえています。</p>
+<article>
+<div><h2>丸い正弦波</h2><p>基音だけの細い上昇。輪郭を聴く基準です。</p></div>
+<audio controls preload="none" aria-label="丸い正弦波" src="./assets/rise/sine-rise.wav"></audio>
+<div><a href="./assets/rise/sine-rise.wav" download>WAV</a> · <a href="./assets/rise/sine-rise.json" download>原稿JSON</a></div>
+</article>
+<article>
+<div><h2>明るい倍音</h2><p>基音に第2・第3倍音を足し、打ち始めを作らずに輪郭を明るくしました。</p></div>
+<audio controls preload="none" aria-label="明るい倍音" src="./assets/rise/bright-rise.wav"></audio>
+<div><a href="./assets/rise/bright-rise.wav" download>WAV</a> · <a href="./assets/rise/bright-rise.json" download>原稿JSON</a></div>
+</article>
+<article>
+<div><h2>金属的なFM</h2><p>音程の上昇につれて倍音の間に成分が増え、金属に似た手触りになります。実録ではありません。</p></div>
+<audio controls preload="none" aria-label="金属的なFM" src="./assets/rise/metal-fm-rise.wav"></audio>
+<div><a href="./assets/rise/metal-fm-rise.wav" download>WAV</a> · <a href="./assets/rise/metal-fm-rise.json" download>原稿JSON</a></div>
+</article>
+<p class="fine">モノラル・32 kHzのPCM WAV。3音は作曲室の鍵盤音色とは別の単発素材です。</p>
+</main>
+<script src="./src/bells-preview.js" defer></script>
+</body>
+</html>

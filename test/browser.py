@@ -273,6 +273,23 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(len(fingerprints), 3)
         self.assertEqual(self.errors, [])
 
+    def test_21_rising_sources_play_and_download(self):
+        self.page.locator('a[href="./rise.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        self.assertEqual(self.page.locator('audio').count(), 3)
+        for i, name in enumerate(['sine-rise', 'bright-rise', 'metal-fm-rise']):
+            player = self.page.locator('audio').nth(i)
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(self.page.locator('audio').evaluate_all(
+                '(list) => list.filter(audio => !audio.paused).length'), 1)
+            for ext in ('wav', 'json'):
+                with self.page.expect_download() as got:
+                    self.page.locator(f'a[download][href$="{name}.{ext}"]').click()
+                self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets/rise' / f'{name}.{ext}').read_bytes())
+        self.assertEqual(self.errors, [])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)

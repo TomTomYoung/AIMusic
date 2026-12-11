@@ -1,0 +1,13 @@
+{
+  "model": "aimusic-rise/1",
+  "fromHz": 440,
+  "toHz": 1320,
+  "attackMs": 100,
+  "riseMs": 720,
+  "holdMs": 150,
+  "releaseMs": 350,
+  "rms": 0.125,
+  "id": "metal-fm-rise",
+  "name": "金属的なFM",
+  "voice": "metal-fm"
+}
