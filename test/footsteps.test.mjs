@@ -58,3 +58,22 @@ test('latch, splash and extinguish are separate, non-clipping one-shots', async 
     assert.ok(max > 5000 && max < 31000);
   }
 });
+
+test('balloon pop and falling stones stay reproducible as separate field recordings', async () => {
+  const root = new URL('../assets/impact/', import.meta.url);
+  const src = JSON.parse(await fs.readFile(new URL('sources.json',root),'utf8'));
+  const meta = JSON.parse(await fs.readFile(new URL('rendered.json',root),'utf8'));
+  assert.deepEqual(src.sounds.map(s=>s.id), ['balloon-pop','small-stones-fall']);
+  for (const s of src.sounds) {
+    const wav = await fs.readFile(new URL(s.id+'.wav',root));
+    assert.equal(s.license,'CC0-1.0');
+    assert.equal(s.mode,'once');
+    assert.equal(wav.readUInt16LE(22),1);
+    assert.equal(wav.readUInt32LE(24),32000);
+    assert.equal(wav.length,44+s.lengthFrames*2);
+    assert.equal(wav.readInt16LE(44),0);
+    assert.equal(wav.readInt16LE(wav.length-2),0);
+    assert.equal(createHash('sha256').update(wav).digest('hex'),meta[s.id].wavSha256);
+    assert.ok(meta[s.id].inputPeak > .2 && meta[s.id].inputPeak < 1);
+  }
+});

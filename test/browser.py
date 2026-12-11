@@ -414,6 +414,25 @@ class BrowserTests(unittest.TestCase):
                 tab.close()
         self.assertEqual(self.errors, [])
 
+    def test_26_impact_parts_are_independent(self):
+        self.page.goto(self.url + 'primitives.html')
+        self.page.locator('a[href="./impact.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        paths = ['impact/balloon-pop.wav','primitives/thump-low.wav','impact/small-stones-fall.wav']
+        self.assertEqual(players.count(),len(paths))
+        for i,name in enumerate(paths):
+            rel = 'assets/'+name
+            player = players.nth(i)
+            self.assertEqual(player.get_attribute('src'),'./'+rel)
+            player.evaluate('(a) => a.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            with self.page.expect_download(timeout=7000) as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
+        self.assertEqual(self.errors,[])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)

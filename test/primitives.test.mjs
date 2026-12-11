@@ -10,10 +10,10 @@ const rms = a => Math.sqrt(a.reduce((s,x)=>s+x*x,0) / a.length);
 const movement = a => Math.sqrt(a.slice(1).reduce((s,x,i)=>s+(x-a[i])**2,0)/(a.length-1))/rms(a);
 const portion = (a,start,end) => a.slice(Math.floor(start*a.length),Math.floor(end*a.length));
 
-test('each of ten raw sources reproduces exactly from the published recipes', async () => {
+test('each raw electronic source reproduces exactly from the published recipes', async () => {
   assert.equal(model, MODEL);
   assert.equal(sampleRate, RATE);
-  assert.equal(recipes.length, 10);
+  assert.equal(recipes.length, 11);
   for (const r of recipes) {
     const signal = renderPrimitive(r);
     const wave = Buffer.from(encodeWAV(signal,1));
@@ -59,4 +59,11 @@ test('equal-pitch waveform contrasts have the expected second and third harmonic
   assert.ok(Math.abs(ratio('tone-saw',2)-.5)<.001);
   assert.ok(ratio('tone-pulse-50',2)<.001);
   assert.ok(ratio('tone-pulse-18',2)>.75);
+});
+
+test('isolated thump descends in pitch while its amplitude falls', () => {
+  const a = render('thump-low');
+  const crossing = samples => samples.slice(1).reduce((n,x,i)=>n+Number(samples[i]<0 && x>=0),0);
+  assert.ok(crossing(portion(a,.1,.3)) > crossing(portion(a,.65,.85))+1);
+  assert.ok(rms(portion(a,.1,.3)) > 4*rms(portion(a,.74,.92)));
 });

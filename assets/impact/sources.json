@@ -1,0 +1,32 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "balloon-pop",
+      "source": "https://freesound.org/people/danthemanspear/sounds/486630/",
+      "download": "https://cdn.freesound.org/previews/486/486630_10461086-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "e23221b6ae7900c0b1772a7b71a40c45209bc8734c01944449ab6505c8946a64",
+      "mode": "once",
+      "startFrame": 585920,
+      "lengthFrames": 25280,
+      "edgeFrames": 800,
+      "gainDb": 0.0
+    },
+    {
+      "id": "small-stones-fall",
+      "source": "https://freesound.org/people/Tim_Verberne/sounds/576107/",
+      "download": "https://cdn.freesound.org/previews/576/576107_4838691-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "1b8d5a26a43d7586d132bd17c89dfdd5a803b6ef52a95011ce13f10d10c7b030",
+      "mode": "once",
+      "startFrame": 1120,
+      "lengthFrames": 62720,
+      "edgeFrames": 1600,
+      "gainDb": -5
+    }
+  ]
+}

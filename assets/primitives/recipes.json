@@ -109,6 +109,16 @@
       "rms": 0.105,
       "hz": 330,
       "duty": 0.18
+    },
+    {
+      "id": "thump-low",
+      "type": "thump",
+      "hz": 105,
+      "endHz": 45,
+      "seconds": 0.42,
+      "rise": 0.047,
+      "release": 0.92,
+      "rms": 0.13
     }
   ]
 }
