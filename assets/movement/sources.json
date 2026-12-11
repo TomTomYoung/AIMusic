@@ -61,6 +61,68 @@
       "edgeFrames": 480,
       "fadeOutFrames": 1280,
       "gainDb": 7
+    },
+    {
+      "id": "step-bare-wood-1",
+      "source": "https://freesound.org/people/FOSSarts/sounds/740294/",
+      "download": "https://cdn.freesound.org/previews/740/740294_14631530-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "6c93e24afdcfc74b27dafc0ca2494980cb920e9c757ddc422092e16f94e4792c",
+      "mode": "once",
+      "startFrame": 65280,
+      "lengthFrames": 12800,
+      "edgeFrames": 192,
+      "fadeOutFrames": 1920,
+      "monoMix": "stereo-average",
+      "gainDb": 17,
+      "sourceGroup": "bare-wood"
+    },
+    {
+      "id": "step-bare-wood-2",
+      "source": "https://freesound.org/people/FOSSarts/sounds/740294/",
+      "download": "https://cdn.freesound.org/previews/740/740294_14631530-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "6c93e24afdcfc74b27dafc0ca2494980cb920e9c757ddc422092e16f94e4792c",
+      "mode": "once",
+      "startFrame": 81280,
+      "lengthFrames": 15040,
+      "edgeFrames": 192,
+      "fadeOutFrames": 1920,
+      "monoMix": "stereo-average",
+      "gainDb": 17,
+      "sourceGroup": "bare-wood"
+    },
+    {
+      "id": "step-boots-wood-1",
+      "source": "https://freesound.org/people/Vrymaa/sounds/734600/",
+      "download": "https://cdn.freesound.org/previews/734/734600_13973196-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "d987d1fc3181b28608081a0d7fb33e2e1377d4b8cb13828d56f9e5e226a1aaab",
+      "mode": "once",
+      "startFrame": 33120,
+      "lengthFrames": 14560,
+      "edgeFrames": 192,
+      "fadeOutFrames": 1920,
+      "gainDb": -3,
+      "sourceGroup": "boots-wood"
+    },
+    {
+      "id": "step-boots-wood-2",
+      "source": "https://freesound.org/people/Vrymaa/sounds/734600/",
+      "download": "https://cdn.freesound.org/previews/734/734600_13973196-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "d987d1fc3181b28608081a0d7fb33e2e1377d4b8cb13828d56f9e5e226a1aaab",
+      "mode": "once",
+      "startFrame": 50880,
+      "lengthFrames": 16640,
+      "edgeFrames": 192,
+      "fadeOutFrames": 1920,
+      "gainDb": -3,
+      "sourceGroup": "boots-wood"
     }
   ]
 }

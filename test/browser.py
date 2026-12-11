@@ -489,14 +489,17 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(len(fingerprints), 2)
         self.assertEqual(self.errors, [])
 
-    def test_29_mud_and_clothing_audition(self):
+    def test_29_movement_variants_audition(self):
         self.page.goto(self.url + 'footsteps.html')
         self.page.locator('a[href="./movement.html"]').click()
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(),4)
-        for i,n in enumerate(('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2')):
+        self.assertEqual(players.count(),8)
+        for i,n in enumerate(('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2',
+                              'step-bare-wood-1','step-bare-wood-2','step-boots-wood-1','step-boots-wood-2')):
+            if i == 5:
+                self.page.reload()
             rel=f'assets/movement/{n}.wav'
             player=players.nth(i)
             self.assertEqual(player.get_attribute('src'),'./'+rel)

@@ -30,5 +30,37 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "5b19522fb61f46b07eb3f4ed5f16f6ae0091d990de7b25f956cc77b9b018b707"
+  },
+  "step-bare-wood-1": {
+    "frames": 12800,
+    "inputPeak": 0.044176,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "631b5377a50f8cef35afa06c6e9ff01bce7bc6195a5e53a0ad44749efbae6eab"
+  },
+  "step-bare-wood-2": {
+    "frames": 15040,
+    "inputPeak": 0.075629,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "df2e74115892b25b1ca6dd773ee9e4cc6d95961a974e1de3efcb5c2611cf97f1"
+  },
+  "step-boots-wood-1": {
+    "frames": 14560,
+    "inputPeak": 0.620557,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a50142271b7b503725f0a2ee75a5ffaf7f9038004c0429fcab6bad2e44b18956"
+  },
+  "step-boots-wood-2": {
+    "frames": 16640,
+    "inputPeak": 0.372886,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3fd0ca8e0d5ea60567fd39bcdca261ad59723c8a73b9429f2c4b7928316e70d1"
   }
 }

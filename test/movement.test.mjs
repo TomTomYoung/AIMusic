@@ -7,10 +7,10 @@ const root = new URL('../assets/movement/',import.meta.url);
 const manifest = JSON.parse(await fs.readFile(new URL('sources.json',root),'utf8'));
 const rendered = JSON.parse(await fs.readFile(new URL('rendered.json',root),'utf8'));
 
-test('mud and separately recorded cloth have two distinct, individually placed takes', async () => {
-  assert.deepEqual(manifest.sounds.map(s=>s.id), ['step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2']);
+test('mud, clothing, bare feet and boots have independently placeable takes', async () => {
+  assert.deepEqual(manifest.sounds.map(s=>s.id), ['step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2','step-bare-wood-1','step-bare-wood-2','step-boots-wood-1','step-boots-wood-2']);
   const hashes = new Set();
-  for (const surface of ['mud','cloth']) {
+  for (const surface of ['mud','cloth','bare-wood','boots-wood']) {
     const [a,b] = manifest.sounds.filter(s=>s.sourceGroup===surface);
     assert.equal(a.inputSha256,b.inputSha256);
     assert.equal(a.gainDb,b.gainDb);
@@ -32,5 +32,5 @@ test('mud and separately recorded cloth have two distinct, individually placed t
       hashes.add(hash);
     }
   }
-  assert.equal(hashes.size,4);
+  assert.equal(hashes.size,8);
 });
