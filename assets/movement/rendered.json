@@ -62,5 +62,37 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "3fd0ca8e0d5ea60567fd39bcdca261ad59723c8a73b9429f2c4b7928316e70d1"
+  },
+  "horse-grass-1": {
+    "frames": 43200,
+    "inputPeak": 0.03039,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b49e6aee48593929a6ff78dabbe524642d7807ee034fc47d7bd14313f708dd68"
+  },
+  "horse-grass-2": {
+    "frames": 69760,
+    "inputPeak": 0.042874,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "06923878a80c5085bd09a5133a7724d2b428a7a6fc21703d4e2d8bb310ddf781"
+  },
+  "armor-move-1": {
+    "frames": 24960,
+    "inputPeak": 0.069546,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ae9f3b09d3433e5058320191ac8b0e2d116e2e17c1741f6dbcd8fd9f40c0d76f"
+  },
+  "armor-move-2": {
+    "frames": 31360,
+    "inputPeak": 0.066342,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1c8afdb0d9b24d0436e8af45780e744a9379f52d73614c73e6c4207598062ae0"
   }
 }

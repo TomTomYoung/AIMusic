@@ -5,3 +5,5 @@
 公開 HQ MP3 プレビューからモノラル32 kHz WAVに変換し、各2箇所を切り出した。組の中でゲインをそろえ、始終端を短くフェード。追加リバーブやEQはなし。入力ハッシュ、フレーム座標、ゲインは `sources.json`、出力ハッシュは `rendered.json`。 `python scripts/render-ambience.py --bank movement --cache <キャッシュ用フォルダー>` で再生成できる。
 
 木の床の裸足は [FOSSarts の male walking barefoot on wood floor 1](https://freesound.org/people/FOSSarts/sounds/740294/)、重い革ブーツは [Vrymaa の Footsteps Boots - Hardwood, walk](https://freesound.org/people/Vrymaa/sounds/734600/)。どちらもCC0の公開HQ MP3から重ならない2区間を切り出し、素材の用途に合わせて同じ種類の2テイクには同じゲインを適用。録音場所とゲインが異なるので、靴だけを替えた実験や元の音量差の測定ではありません。新たな残響は加えていません。
+
+草地の馬は [Luisa_Sanchez の Horse steps on grass](https://freesound.org/people/Luisa_Sanchez/sounds/813383/)。歩行を二つの短い区間に分け、草地の成分は残しています。着用した甲冑の金属音は [CalGre の Armor.wav](https://freesound.org/people/CalGre/sounds/467120/) の非連続の2区間。どちらもCC0、公開HQ MP3、左右を平均してモノラル化。生の音量を比較する素材ではありません。人工残響は追加していません。
