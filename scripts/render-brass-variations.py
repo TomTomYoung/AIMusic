@@ -9,6 +9,7 @@ import wave
 import numpy as np
 from scipy import signal
 
+from brass_l05_edits import write_l05_edits
 from cue_audio import ROOT, SOURCE, RATE, clock, ease, put, fade_end, light_room, metal_source, metal_note, master, wav_bytes
 
 OUT = ROOT / 'examples/se/brass-variations'
@@ -75,7 +76,7 @@ def lighter_attack(note):
     return (note+(10**(-cut_db/20)-1)*low)*(1-.14*np.exp(-t/.045))
 
 
-def render(version, *, light=False):
+def note_parts(version, *, light=False):
     if light:
         version=replace(version,lead_hz=version.lead_hz*UP_TWO,top_hz=version.top_hz*UP_TWO)
 
@@ -91,10 +92,15 @@ def render(version, *, light=False):
     body=upper(version.top_hz)
     if version.interval_cents:
         body=.57*body+.43*upper(version.top_hz*pitch_ratio)
-    dry=clock(version.start+version.length+(.30 if version.room else .015))*0
     if light:
         lead=lighter_attack(lead)
         body=lighter_attack(body)
+    return lead,body
+
+
+def render(version, *, light=False):
+    lead,body=note_parts(version,light=light)
+    dry=clock(version.start+version.length+(.30 if version.room else .015))*0
     put(dry,0,lead)
     put(dry,version.start,body)
     if version.colour_hz:
@@ -204,7 +210,7 @@ def light_edition(credit):
              ('L01〜L10 連続試聴','L01-L10.wav'),*rows]
     def page(offline):
         folder='' if offline else './examples/se/brass-light/'
-        nav='' if offline else '<nav><a href="./brass-pikoon.html">元の10種</a></nav>'
+        nav='' if offline else '<nav><a href="./brass-l05.html">L05のアレンジ10種</a>　<a href="./brass-pikoon.html">元の10種</a></nav>'
         css=(ROOT/'src/bells.css').read_text()
         js=(ROOT/'src/bells-preview.js').read_text()
         lines=['<!doctype html><html lang="ja"><head><meta charset="utf-8">',
@@ -229,6 +235,10 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     credit='Derived from '+SOURCE_RECORD['title']+' by '+SOURCE_RECORD['author']+' · '+SOURCE_RECORD['source']+' · '+SOURCE_RECORD['license']+'. Excerpt, pitch contour, envelope, modal sustain and reflections edited.'
     light_edition(credit)
+    l05=VERSIONS[4]
+    lead,body=note_parts(l05,light=True)
+    _,slow_body=note_parts(replace(l05,start_ratio=.59,glide=.245,attack=.032),light=True)
+    write_l05_edits(lead,body,slow_body,l05.room,rising_room,credit,SOURCE_RECORD)
     rows=[]
     sequence=[read_pcm(ORIGINAL)]
     gap=np.zeros(round(.38*RATE),dtype='<i2')

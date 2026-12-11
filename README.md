@@ -16,6 +16,8 @@
 
 [軽く高い真鍮のピコーン↑](brass-light.html) には、M01と各10案の全音上げ、M01の変更前後を続けたWAVがあります。[残響が昇るM01](examples/se/brass-light/M01-rising-room.wav) と [前回との比較WAV](examples/se/brass-light/M01-room-compare.wav) も試聴できます。[個別WAV一式](examples/brass-light.zip)
 
+[軽10の5番「高く抜ける」のアレンジ10種](brass-l05.html)では、原音と、出だしや余韻を変えた01〜10を個別に試聴できます。[連続WAV](examples/se/brass-l05/L05-compare.wav)・[個別WAVとオフライン試聴ページ](examples/brass-l05.zip)。
+
 ## まず使う
 
 リポジトリのルートで、次を実行します。Pythonは開発時の静的HTTP配信に使うだけで、アプリのバックエンドではありません。
