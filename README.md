@@ -14,6 +14,8 @@
 
 [M01 真鍮の鈴のピコーン↑](brass-pikoon.html) では、原音と10通りのアレンジを聴き比べられます。[個別WAVとオフライン試聴室](examples/brass-pikoon-10.zip)。再生成は `python scripts/render-brass-variations.py`。
 
+[軽く高い真鍮のピコーン↑](brass-light.html) には、M01と各10案の全音上げ、M01の変更前後を続けたWAVがあります。[個別WAV一式](examples/brass-light.zip)
+
 ## まず使う
 
 リポジトリのルートで、次を実行します。Pythonは開発時の静的HTTP配信に使うだけで、アプリのバックエンドではありません。

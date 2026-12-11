@@ -1,5 +1,5 @@
 """Render ten versions of M01 and package the audition. Requires NumPy and SciPy."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from html import escape
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -62,7 +62,23 @@ def hall_return(dry):
     return fade_end(wet,.12)
 
 
-def render(version):
+UP_TWO = 2**(2/12)
+
+
+def lighter_attack(note):
+    # A first-order shelf attenuates the thick lower modes more during the attack.
+    # Apply to each note separately so gaps, glides and subsequent room tails survive.
+    t=np.arange(len(note))/RATE
+    alpha=1-np.exp(-2*np.pi*1450/RATE)
+    low=signal.lfilter([alpha],[1,alpha-1],note)
+    cut_db=2.8+2.4*np.exp(-t/.09)
+    return (note+(10**(-cut_db/20)-1)*low)*(1-.14*np.exp(-t/.045))
+
+
+def render(version, *, light=False):
+    if light:
+        version=replace(version,lead_hz=version.lead_hz*UP_TWO,top_hz=version.top_hz*UP_TWO)
+
     m=SOURCE_RECORD
     pitch_ratio=2**(version.interval_cents/1200)
     source=metal_source(m,version.top_hz*pitch_ratio)
@@ -76,6 +92,9 @@ def render(version):
     if version.interval_cents:
         body=.57*body+.43*upper(version.top_hz*pitch_ratio)
     dry=clock(version.start+version.length+(.30 if version.room else .015))*0
+    if light:
+        lead=lighter_attack(lead)
+        body=lighter_attack(body)
     put(dry,0,lead)
     put(dry,version.start,body)
     if version.colour_hz:
@@ -96,7 +115,7 @@ def make_page(rows, reel, offline=False):
     original='M01.wav' if offline else './examples/se/cue-collection/m01-brass.wav'
     css=(ROOT/'src/bells.css').read_text()
     js=(ROOT/'src/bells-preview.js').read_text()
-    nav='' if offline else '<nav><a href="./cue-collection.html">金属・テレビ音の試聴室</a></nav>'
+    nav='' if offline else '<nav><a href="./brass-light.html">軽く高い版</a>　<a href="./cue-collection.html">金属・テレビ音の試聴室</a></nav>'
     def player(label,filename):
         audio=f'<audio controls preload="none" aria-label="{escape(label)}" src="{filename}"></audio>'
         if offline: return audio
@@ -116,9 +135,62 @@ def make_page(rows, reel, offline=False):
     return '\n'.join(blocks)+'\n'
 
 
+def light_edition(credit):
+    out=ROOT/'examples/se/brass-light'
+    out.mkdir(parents=True,exist_ok=True)
+    original=read_pcm(ORIGINAL)
+    reference=render(Variation('基本',''),light=True)
+    # The published M01 includes additional trailing silence. Match it in the A/B.
+    reference=np.pad(reference,(0,len(original)-len(reference)))
+    gap=np.zeros(round(.38*RATE),dtype='<i2')
+    assets={}
+    def add(filename,pcm,title):
+        data=wav_bytes(pcm,title,credit)
+        (out/filename).write_bytes(data)
+        assets[filename]=data
+
+    add('M01-light.wav',reference,'M01 真鍮の鈴・軽く高い版')
+    add('M01-before-after.wav',np.concatenate([original,gap,reference]),'M01 変更前 → 変更後')
+    sections=[]
+    rows=[]
+    for i,version in enumerate(VERSIONS,1):
+        code=f'L{i:02d}'
+        pcm=render(version,light=True)
+        filename=code+'.wav'
+        add(filename,pcm,code+' '+version.name)
+        if sections: sections.append(gap)
+        sections.append(pcm)
+        rows.append((code+' '+version.name,filename))
+    add('L01-L10.wav',np.concatenate(sections),'真鍮の鈴・軽く高い10種')
+    players=[('M01 軽く高い版','M01-light.wav'),('M01 変更前 → 変更後','M01-before-after.wav'),
+             ('L01〜L10 連続試聴','L01-L10.wav'),*rows]
+    def page(offline):
+        folder='' if offline else './examples/se/brass-light/'
+        nav='' if offline else '<nav><a href="./brass-pikoon.html">元の10種</a></nav>'
+        css=(ROOT/'src/bells.css').read_text()
+        js=(ROOT/'src/bells-preview.js').read_text()
+        lines=['<!doctype html><html lang="ja"><head><meta charset="utf-8">',
+               '<meta name="viewport" content="width=device-width,initial-scale=1">',
+               '<title>軽く高い真鍮のピコーン↑ | AIMusic</title><style>'+css+'</style></head>',
+               '<body><header><strong>AIMusic</strong>'+nav+'</header><main><h1>軽く高い真鍮のピコーン↑</h1>',
+               '<p>M01と前回のB01〜B10をそれぞれ2半音高くし、鳴り始めの低い成分を抑えました。L番号は前回のB番号に対応します。</p>']
+        for label,filename in players:
+            url=folder+filename
+            link='' if offline else '<a download href="'+url+'" aria-label="'+escape(label)+'を保存">WAVを保存</a>'
+            lines.append('<article><h2>'+escape(label)+'</h2><audio controls preload="none" src="'+url+'" aria-label="'+escape(label)+'"></audio>'+link+'</article>')
+        if offline: lines.append('<p>各WAVはこのHTMLと同じフォルダーにあります。</p>')
+        lines.append('<p class="fine">元録音 <a href="'+SOURCE_RECORD['source']+'">bell.wav · UncleSigmund</a> / <a href="'+SOURCE_RECORD['license']+'">CC BY 4.0</a>。音高・音の立ち上がり・余韻を編集。</p>')
+        return '\n'.join([*lines,'</main><script>'+js+'</script></body></html>'])+'\n'
+    (ROOT/'brass-light.html').write_text(page(False),encoding='utf-8')
+    with ZipFile(ROOT/'examples/brass-light.zip','w') as archive:
+        for name,data in {'index.html':page(True).encode(),**assets}.items():
+            archive.writestr(ZipInfo(name),data,compress_type=ZIP_DEFLATED)
+
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     credit='Derived from '+SOURCE_RECORD['title']+' by '+SOURCE_RECORD['author']+' · '+SOURCE_RECORD['source']+' · '+SOURCE_RECORD['license']+'. Excerpt, pitch contour, envelope, modal sustain and reflections edited.'
+    light_edition(credit)
     rows=[]
     sequence=[read_pcm(ORIGINAL)]
     gap=np.zeros(round(.38*RATE),dtype='<i2')
