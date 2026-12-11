@@ -70,7 +70,8 @@ def audition_page(rows, source, offline):
         player('L05 原音', '「軽く高い10種」の5番。', original),
     ]
     for filename, title, detail in rows:
-        content.append(player(title, detail, folder + filename))
+        status = '暫定採用' if filename == 'L05-02.wav' else '候補として保存'
+        content.append(player(f'{title}（{status}）', detail, folder + filename))
     if not offline:
         content.append('<p><a href="./examples/brass-l05.zip" download>個別WAVと試聴ページを一括保存（ZIP）</a></p>')
     content.append('<p class="fine">元録音 <a href="' + source['source'] + '">bell.wav · UncleSigmund</a> / '
