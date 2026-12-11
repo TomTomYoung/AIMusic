@@ -9,3 +9,5 @@
 グロッケンは [Versilian Community Sample Library](https://versilian-studios.com/vcsl/)（CC0）の中強度 C7。[固定の原音](https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_C7_01.wav)は44.1 kHz ステレオWAV。自然減衰後を1.5秒で区切る。先頭の打音前3.75 msだけフェードイン。逆再生素材はその出力PCMのサンプル順だけを反転。
 
 木片は [SignatureSoundsOrg – Wood Block Percussion UI Click 1](https://freesound.org/people/SignatureSoundsOrg/sounds/882366/) の加工版ではない方、石は [xtra1 – Stone on Stone Hit](https://freesound.org/people/xtra1/sounds/858891/) の二打目です。ともにCC0のHQ MP3プレビューを使用。石は前後の打音と分離して末尾40 msのみフェード、木は全長を使用。別の録音なので打具・環境差も含みます。
+
+金属棒は [ip.ellison – Metal Bars Hit8](https://freesound.org/people/ip.ellison/sounds/581565/)、牛革ジャケットと付属金具は [Vrymaa – Leather, Fraternal pats](https://freesound.org/people/Vrymaa/sounds/734550/)、袋の骨は [kellyconidi – bones.WAV](https://freesound.org/people/kellyconidi/sounds/218829/)。いずれもCC0で公開HQ MP3から変換。金属棒は全長、革と骨は短く分離し末尾20 msをフェード。骨の材質詳細や金属棒の合金は出典では未特定。

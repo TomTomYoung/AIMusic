@@ -74,6 +74,42 @@
       "onsetFrame": 44728,
       "onsetWindowFrames": 1280,
       "fadeOutFrames": 1280
+    },
+    {
+      "id": "metal-bar-hit",
+      "url": "https://cdn.freesound.org/previews/581/581565_10016744-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "b3c6fa41be83e06eabba46b0bafd62cc386aa0d7fe09bd0b8415969d9db40200",
+      "startFrame": 0,
+      "endFrame": null,
+      "onsetFrame": 431,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 0
+    },
+    {
+      "id": "leather-jacket-pat",
+      "url": "https://cdn.freesound.org/previews/734/734550_13973196-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "80c6c09344bf83839489207ed086b097f2ffac2d20f9e40e003c738e1ee9ce60",
+      "startFrame": 19940,
+      "endFrame": 26400,
+      "onsetFrame": 20580,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 640
+    },
+    {
+      "id": "bone-rattle-short",
+      "url": "https://cdn.freesound.org/previews/218/218829_4026784-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "2528e02824c1dc8ee6c306ecf66f4b6efb92a6286d3fa8f3f7c87911e29cc159",
+      "startFrame": 13610,
+      "endFrame": 21360,
+      "onsetFrame": 14250,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 640
     }
   ],
   "reverse": [

@@ -37,6 +37,24 @@
       "gain": 0.2566830956033554,
       "wavSha256": "77b601925ff738ea51aaddff889ff9d02dc3503fcaf9cf07396f465d57523ff3"
     },
+    "metal-bar-hit": {
+      "frames": 43822,
+      "onsetPeakBefore": 12016,
+      "gain": 0.6544607190412783,
+      "wavSha256": "d6b976ce0933246b629f88f08efeab6fba29805674c149117c2f2545878197c4"
+    },
+    "leather-jacket-pat": {
+      "frames": 6460,
+      "onsetPeakBefore": 24464,
+      "gain": 0.3214519293655984,
+      "wavSha256": "ae152d46220c68ef21ed26143adf22962677719683de9e85cb2d127a41ea0399"
+    },
+    "bone-rattle-short": {
+      "frames": 7750,
+      "onsetPeakBefore": 2301,
+      "gain": 3.417644502390265,
+      "wavSha256": "45874062272dc788f0837f8bdcedeacc3ac2773b08313b1935a99a751919770d"
+    },
     "glockenspiel-reverse": {
       "frames": 48000,
       "reverseOf": "glockenspiel-c7",

@@ -277,11 +277,12 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('a[href="./rise.html"]').click()
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
-        self.assertEqual(self.page.locator('audio').count(), 17)
+        self.assertEqual(self.page.locator('audio').count(), 20)
         entries = [('rise', n) for n in ('sine-rise', 'bright-rise', 'metal-fm-rise')]
         entries += [('gestures', n) for n in ('soft-two-notes', 'top-short', 'tail-fixed', 'tail-rising')]
         entries += [('friction', n) for n in ('bowed-cylinder', 'bowed-cymbal', 'wine-glass-rim')]
-        entries += [('percussion', n) for n in ('triangle-open', 'triangle-muted', 'finger-cymbal', 'glockenspiel-c7', 'glockenspiel-reverse', 'wood-block-tap', 'stone-on-stone')]
+        entries += [('percussion', n) for n in ('triangle-open', 'triangle-muted', 'finger-cymbal', 'glockenspiel-c7', 'glockenspiel-reverse', 'wood-block-tap', 'stone-on-stone',
+                                                'metal-bar-hit', 'leather-jacket-pat', 'bone-rattle-short')]
         for i, (group, name) in enumerate(entries):
             player = self.page.locator('audio').nth(i)
             player.evaluate('(audio) => audio.play()')
@@ -290,25 +291,19 @@ class BrowserTests(unittest.TestCase):
                 '(list) => list.filter(audio => !audio.paused).length'), 1)
         # Chromium rate-limits repeated downloads by a single document.
         # Use fresh pages by group, while still clicking and byte-checking each download.
-        for group in dict.fromkeys(g for g, _ in entries):
+        download_entries = [(g, n + ext) for g, n in entries
+                            for ext in (('.wav', '.json') if g == 'rise' else ('.wav',))]
+        download_entries.extend([('gestures', 'recipes.json'), ('percussion', 'sources.json')])
+        for start in range(0, len(download_entries), 5):
             tab = self.ctx.new_page()
             try:
                 tab.goto(self.url + 'rise.html')
-                for folder, name in entries:
-                    if group != folder:
-                        continue
-                    for ext in (('wav', 'json') if group == 'rise' else ('wav',)):
-                        rel = f'assets/{group}/{name}.{ext}'
-                        with self.subTest(file=rel):
-                            with tab.expect_download(timeout=7000) as got:
-                                tab.locator(f'a[download][href="./{rel}"]').click()
-                            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
-                auxiliary = {'gestures': 'recipes.json', 'percussion': 'sources.json'}.get(group)
-                if auxiliary:
-                    rel = f'assets/{group}/{auxiliary}'
-                    with tab.expect_download(timeout=7000) as got:
-                        tab.locator(f'a[download][href="./{rel}"]').click()
-                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+                for folder, name in download_entries[start:start+5]:
+                    rel = f'assets/{folder}/{name}'
+                    with self.subTest(file=rel):
+                        with tab.expect_download(timeout=7000) as got:
+                            tab.locator(f'a[download][href="./{rel}"]').click()
+                        self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
             finally:
                 tab.close()
         self.assertEqual(self.errors, [])

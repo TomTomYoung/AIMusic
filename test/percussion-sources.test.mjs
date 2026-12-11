@@ -15,7 +15,7 @@ const load = async id => {
 const rms = (pcm, a, b) => Math.sqrt(pcm.slice(a,b).reduce((s,x) => s + x*x,0) / (b-a));
 
 test('real percussion WAVs match source provenance, pinned bytes and onset levels', async () => {
-  assert.deepEqual(bank.sources.map(x => x.id), ['triangle-open', 'triangle-muted', 'finger-cymbal', 'glockenspiel-c7', 'wood-block-tap', 'stone-on-stone']);
+  assert.deepEqual(bank.sources.map(x => x.id), ['triangle-open', 'triangle-muted', 'finger-cymbal', 'glockenspiel-c7', 'wood-block-tap', 'stone-on-stone', 'metal-bar-hit', 'leather-jacket-pat', 'bone-rattle-short']);
   for (const source of bank.sources) {
     const meta = rendered.files[source.id];
     const {wav, pcm} = await load(source.id);
