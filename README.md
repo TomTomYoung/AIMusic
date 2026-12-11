@@ -8,6 +8,8 @@
 
 [鐘の実録試聴](bells.html)ではハンドベル、飛騨の里の釣鐘、チューブラーベルの一打を同じ音量基準で比較できます。3音とも作曲室の音色一覧から演奏できます。[オフライン試聴室（ZIP）](examples/recorded-bells-audition.zip)は展開して `bells.html` を開くと使えます。[録音クレジット](assets/bells/CREDITS.md)
 
+[技能の閃き・金属のピコーン↑](se-lab.html#metal-pikoon) は実録チューブラーベルの響きと上昇する電子音を重ねた効果音です。[試聴用WAV](examples/se/metal-pikoon.wav)
+
 ## まず使う
 
 リポジトリのルートで、次を実行します。Pythonは開発時の静的HTTP配信に使うだけで、アプリのバックエンドではありません。
