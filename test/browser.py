@@ -385,6 +385,35 @@ class BrowserTests(unittest.TestCase):
             self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
         self.assertEqual(self.errors, [])
 
+    def test_25_primitive_sources_play_and_download(self):
+        self.page.locator('a[href="./rise.html"]').click()
+        self.page.locator('a[href="./primitives.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        names = ['noise-white','noise-low','noise-band','air-suction','air-gust',
+                 'tone-sine','tone-triangle','tone-saw','tone-pulse-50','tone-pulse-18']
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            player = players.nth(i)
+            self.assertTrue(player.get_attribute('src').endswith(f'{name}.wav'))
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
+        docs = [name + '.wav' for name in names] + ['recipes.json']
+        for offset in range(0,len(docs),4):
+            tab = self.ctx.new_page()
+            try:
+                tab.goto(self.url + 'primitives.html')
+                for name in docs[offset:offset+4]:
+                    rel = f'assets/primitives/{name}'
+                    with tab.expect_download(timeout=7000) as got:
+                        tab.locator(f'a[download][href="./{rel}"]').click()
+                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            finally:
+                tab.close()
+        self.assertEqual(self.errors, [])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)
