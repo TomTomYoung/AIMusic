@@ -497,21 +497,30 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
         self.assertEqual(players.count(),12)
-        for i,n in enumerate(('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2',
-                              'step-bare-wood-1','step-bare-wood-2','step-boots-wood-1','step-boots-wood-2',
-                              'horse-grass-1','horse-grass-2','armor-move-1','armor-move-2')):
-            if i in (5, 10):
-                self.page.reload()
-            rel=f'assets/movement/{n}.wav'
-            player=players.nth(i)
-            self.assertEqual(player.get_attribute('src'),'./'+rel)
+        names = ('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2',
+                 'step-bare-wood-1','step-bare-wood-2','step-boots-wood-1','step-boots-wood-2',
+                 'horse-grass-1','horse-grass-2','armor-move-1','armor-move-2')
+        for i, name in enumerate(names):
+            rel = f'assets/movement/{name}.wav'
+            player = players.nth(i)
+            self.assertEqual(player.get_attribute('src'), './'+rel)
             self.assertIsNone(player.get_attribute('loop'))
             player.evaluate('(a) => a.play()')
-            wait(self.page,f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
-            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'),1)
-            with self.page.expect_download(timeout=7000) as got:
-                self.page.locator(f'a[download][href="./{rel}"]').click()
-            self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        # Exercise every visible download independently of Chromium's per-tab quota.
+        for offset in range(0, len(names), 4):
+            tab = self.ctx.new_page()
+            try:
+                tab.set_viewport_size({'width': 390, 'height': 800})
+                tab.goto(self.url + 'movement.html')
+                for name in names[offset:offset+4]:
+                    rel = f'assets/movement/{name}.wav'
+                    with tab.expect_download(timeout=7000) as got:
+                        tab.locator(f'a[download][href="./{rel}"]').click()
+                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            finally:
+                tab.close()
         self.assertEqual(self.errors,[])
 
 if __name__=='__main__':
