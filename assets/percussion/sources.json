@@ -50,6 +50,30 @@
       "onsetWindowFrames": 1280,
       "fadeOutFrames": 0,
       "fadeInFrames": 120
+    },
+    {
+      "id": "wood-block-tap",
+      "url": "https://cdn.freesound.org/previews/882/882366_19205925-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "af38fcc2fd39886502c6b6c509df053aeef140675c8f89d441cbf2f7b3911ef0",
+      "startFrame": 0,
+      "endFrame": null,
+      "onsetFrame": 7,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 0
+    },
+    {
+      "id": "stone-on-stone",
+      "url": "https://cdn.freesound.org/previews/858/858891_18963922-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "d0f9bbab9c822b8c0ee2ac6a73981a21045f62af15eebfd66554e38279523863",
+      "startFrame": 44088,
+      "endFrame": 56900,
+      "onsetFrame": 44728,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 1280
     }
   ],
   "reverse": [

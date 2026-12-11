@@ -25,6 +25,18 @@
       "gain": 6.115085536547434,
       "wavSha256": "145a69b0c80d62e63ea44b20ea4bf43a868729757f9d36306c1ec558f2ddd23c"
     },
+    "wood-block-tap": {
+      "frames": 65642,
+      "onsetPeakBefore": 32439,
+      "gain": 0.24242424242424243,
+      "wavSha256": "bf3e08cc2ca97a0ee64b47ac662ef49fc5911c4492388e447372582f09131a58"
+    },
+    "stone-on-stone": {
+      "frames": 12812,
+      "onsetPeakBefore": 30637,
+      "gain": 0.2566830956033554,
+      "wavSha256": "77b601925ff738ea51aaddff889ff9d02dc3503fcaf9cf07396f465d57523ff3"
+    },
     "glockenspiel-reverse": {
       "frames": 48000,
       "reverseOf": "glockenspiel-c7",
