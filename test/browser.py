@@ -426,9 +426,13 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
         paths = ['impact/balloon-pop.wav','primitives/thump-low.wav','impact/small-stones-fall.wav',
-                 'impact/glass-bottle-break.wav','impact/ceramic-pot-break.wav','impact/ice-tray-crack.wav']
+                 'impact/glass-bottle-break.wav','impact/ceramic-pot-break.wav','impact/ice-tray-crack.wav',
+                 'impact/glass-pieces-contact.wav','impact/wood-sticks-snap.wav','impact/wood-sticks-crunch.wav',
+                 'impact/glass-break-then-pieces.wav']
         self.assertEqual(players.count(),len(paths))
         for i,name in enumerate(paths):
+            if i == 5:
+                self.page.reload()
             rel = 'assets/'+name
             player = players.nth(i)
             self.assertEqual(player.get_attribute('src'),'./'+rel)

@@ -65,7 +65,7 @@ test('impacts and three types of fractures stay distinct and match credited PCM'
   const root = new URL('../assets/impact/', import.meta.url);
   const src = JSON.parse(await fs.readFile(new URL('sources.json',root),'utf8'));
   const meta = JSON.parse(await fs.readFile(new URL('rendered.json',root),'utf8'));
-  assert.deepEqual(src.sounds.map(s=>s.id), ['balloon-pop','small-stones-fall','glass-bottle-break','ceramic-pot-break','ice-tray-crack']);
+  assert.deepEqual(src.sounds.map(s=>s.id), ['balloon-pop','small-stones-fall','glass-bottle-break','ceramic-pot-break','ice-tray-crack','glass-pieces-contact','wood-sticks-snap','wood-sticks-crunch']);
   assert.equal(new Set(Object.values(meta).map(s=>s.wavSha256)).size, src.sounds.length);
   for (const s of src.sounds) {
     const wav = await fs.readFile(new URL(s.id+'.wav',root));
@@ -82,5 +82,23 @@ test('impacts and three types of fractures stay distinct and match credited PCM'
     let peak = 0;
     for (let i=44; i<wav.length; i+=2) peak = Math.max(peak, Math.abs(wav.readInt16LE(i)));
     assert.ok(peak > 6000 && peak < 31000, s.id);
+  }
+});
+
+
+test('glass example matches its recipe and adds the pieces only after 190ms', async () => {
+  const root = new URL('../assets/impact/', import.meta.url);
+  const read = p => fs.readFile(new URL(p, root));
+  const {renderFractureExample} = await import('../scripts/render-fracture-example.mjs');
+  const [bottle, pieces, demo] = await Promise.all(
+    ['glass-bottle-break.wav','glass-pieces-contact.wav','glass-break-then-pieces.wav'].map(read));
+  assert.deepEqual(await renderFractureExample(), demo);
+  assert.notDeepEqual(pieces, bottle);
+  const delay = 190*32;
+  const frames = Math.max((bottle.length-44)/2, delay+(pieces.length-44)/2);
+  assert.equal(demo.length, 44+2*frames);
+  const at = (w,i) => i >= 0 && 44+2*i < w.length ? w.readInt16LE(44+2*i) : 0;
+  for(let i=0;i<frames;i++){
+    assert.equal(at(demo,i), Math.round(.85*at(bottle,i)+.36*at(pieces,i-delay)) || 0);
   }
 });

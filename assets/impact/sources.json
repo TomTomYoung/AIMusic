@@ -71,6 +71,48 @@
       "edgeFrames": 160,
       "fadeOutFrames": 1280,
       "gainDb": 16.63
+    },
+    {
+      "id": "glass-pieces-contact",
+      "source": "https://freesound.org/people/JelloApocalypse/sounds/802591/",
+      "download": "https://cdn.freesound.org/previews/802/802591_3501916-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "884e4eb9f8b259802eb424cb295a63a2df6b2f302973204d394204423ef1b8ca",
+      "mode": "once",
+      "startFrame": 79040,
+      "lengthFrames": 27840,
+      "edgeFrames": 192,
+      "fadeOutFrames": 1920,
+      "gainDb": -2.04
+    },
+    {
+      "id": "wood-sticks-snap",
+      "source": "https://freesound.org/people/ominouswhoosh/sounds/679776/",
+      "download": "https://cdn.freesound.org/previews/679/679776_12029773-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "4607871c5ba91327b7875a0c31dec17f36b5f8c8baeaca0e27553352981d2a10",
+      "mode": "once",
+      "startFrame": 52800,
+      "lengthFrames": 23360,
+      "edgeFrames": 192,
+      "fadeOutFrames": 1920,
+      "gainDb": 6.37
+    },
+    {
+      "id": "wood-sticks-crunch",
+      "source": "https://freesound.org/people/ominouswhoosh/sounds/679776/",
+      "download": "https://cdn.freesound.org/previews/679/679776_12029773-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "4607871c5ba91327b7875a0c31dec17f36b5f8c8baeaca0e27553352981d2a10",
+      "mode": "once",
+      "startFrame": 89280,
+      "lengthFrames": 27200,
+      "edgeFrames": 192,
+      "fadeOutFrames": 1920,
+      "gainDb": 11.38
     }
   ]
 }

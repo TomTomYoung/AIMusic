@@ -38,5 +38,29 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "0cf7536f5eb7e0d0830570f6c698834a9964c20457fb25d404fe3819d99b96dc"
+  },
+  "glass-pieces-contact": {
+    "frames": 27840,
+    "inputPeak": 0.796768,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "93b7d15bf28f491a46d6491de76dd478a8de6537c92e427cac7b2815869fea02"
+  },
+  "wood-sticks-snap": {
+    "frames": 23360,
+    "inputPeak": 0.302735,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c3acbe58480acdb19cf7a413e6f9b095a780caa2587b29298cf0d0d6df4d999a"
+  },
+  "wood-sticks-crunch": {
+    "frames": 27200,
+    "inputPeak": 0.170046,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3a5ae4a03108cc88d8297125b6722003a8fe895d08b3759a5ca2e4b6186a4d13"
   }
 }
