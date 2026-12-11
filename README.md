@@ -10,6 +10,10 @@
 
 [上昇する元音の試聴](rise.html)では、打音のない上昇音を3種類、同じ長さ・平均音量で単独比較できます。同じ試聴ページで、弓で擦った金属筒・シンバルと、摩擦で鳴らしたワイングラスの実録も聴けます。鍵盤音色とは別のSE素材です。WAVと編集パラメータを保存できます。
 
+[技能の閃き・金属のピコーン↑](se-lab.html#metal-pikoon) は実録チューブラーベルの響きと上昇する電子音を重ねた効果音です。[試聴用WAV](examples/se/metal-pikoon.wav)
+
+[金属のピコーンとテレビ風電子音](cue-collection.html) で20種類を個別または連続で試聴できます。[オフライン試聴室とWAV一式](examples/metal-tv-20.zip)。音源の再生成は NumPy・SciPy のある Python で `python scripts/render-cue-collection.py` を実行します。
+
 ## まず使う
 
 リポジトリのルートで、次を実行します。Pythonは開発時の静的HTTP配信に使うだけで、アプリのバックエンドではありません。
