@@ -9,8 +9,15 @@ const bank = JSON.parse(await read('sources.json'));
 const rendered = JSON.parse(await read('rendered.json'));
 
 test('ambience recordings have pinned provenance, valid audio and checked boundaries', async () => {
-  assert.deepEqual(bank.sounds.map(s => s.mode), ['loop', 'loop', 'loop', 'loop', 'loop', 'loop', 'loop', 'once', 'once']);
-  assert.deepEqual(bank.sounds.map(s => s.id), ['wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'brook-loop', 'tin-roof-rain-loop', 'coastal-surf-loop', 'cabin-room-tone-loop', 'cave-drip-once', 'thunder-clap-once']);
+  const loops = [
+    'wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'brook-loop', 'tin-roof-rain-loop',
+    'coastal-surf-loop', 'cabin-room-tone-loop', 'campfire-loop', 'wood-stove-loop',
+    'light-rain-loop', 'leaf-rain-loop', 'heavy-rain-loop',
+    'river-rocks-loop', 'storm-drain-loop', 'night-crickets-loop', 'marsh-frogs-loop'
+  ];
+  assert.deepEqual(bank.sounds.map(s => s.mode), [...loops.map(() => 'loop'), 'once', 'once']);
+  assert.deepEqual(bank.sounds.map(s => s.id), [...loops, 'cave-drip-once', 'thunder-clap-once']);
+  assert.equal(new Set(bank.sounds.slice(0, loops.length).map(s => s.inputSha256)).size, loops.length);
   assert.deepEqual(bank.sounds.filter(s => s.monoMix).map(s => [s.id, s.monoMix]), [['thunder-clap-once', 'stereo-average']]);
   assert.ok(bank.sounds.at(-1).fadeOutFrames > bank.sounds.at(-1).edgeFrames);
   for (const sound of bank.sounds) {
