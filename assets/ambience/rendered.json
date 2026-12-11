@@ -1,0 +1,95 @@
+{
+  "wind-in-leaves": {
+    "frames": 147200,
+    "inputPeak": 0.351349,
+    "firstSample": -1193,
+    "lastSample": -1156,
+    "sourceBoundary": [
+      -1156,
+      -1193
+    ],
+    "wavSha256": "ffc4e67563f305027f76f090a2d5fda25af519f5063a3ad53958309523100185"
+  },
+  "cave-drip-loop": {
+    "frames": 192000,
+    "inputPeak": 0.064674,
+    "firstSample": -727,
+    "lastSample": -732,
+    "sourceBoundary": [
+      -732,
+      -727
+    ],
+    "wavSha256": "fe796a18e47fff0be4742c48b80c28e83066956ecf3b17ee0e48c97bb2fe95fe"
+  },
+  "wick-crackle-loop": {
+    "frames": 147200,
+    "inputPeak": 0.45239,
+    "firstSample": -386,
+    "lastSample": -573,
+    "sourceBoundary": [
+      -573,
+      -386
+    ],
+    "wavSha256": "83a018c87a9260583eb1976340a780a58ac13eb2980f548a399d0215ba658f84"
+  },
+  "brook-loop": {
+    "frames": 224000,
+    "inputPeak": 0.36781,
+    "firstSample": 385,
+    "lastSample": 548,
+    "sourceBoundary": [
+      548,
+      385
+    ],
+    "wavSha256": "81ab0e48c78a0326efa8af7a114df8ff85d65e39ddb00dfd00bb62ce16c0928c"
+  },
+  "tin-roof-rain-loop": {
+    "frames": 256000,
+    "inputPeak": 0.145425,
+    "firstSample": 728,
+    "lastSample": 744,
+    "sourceBoundary": [
+      744,
+      728
+    ],
+    "wavSha256": "320261a4bff412bf8da358a4aa930dc6375f019081ad791e0b9885092bcfba9a"
+  },
+  "coastal-surf-loop": {
+    "frames": 288000,
+    "inputPeak": 0.102604,
+    "firstSample": 331,
+    "lastSample": 328,
+    "sourceBoundary": [
+      328,
+      331
+    ],
+    "wavSha256": "14dc631daa4b87dc0d1716dec5ad8b5f6b7f739668f97ea92c68496afd10e0c9"
+  },
+  "cabin-room-tone-loop": {
+    "frames": 224000,
+    "inputPeak": 0.007411,
+    "firstSample": -133,
+    "lastSample": -133,
+    "sourceBoundary": [
+      -133,
+      -133
+    ],
+    "wavSha256": "a8095a5b7c6c169538e3a5b9fcede9806a6b0ce36f36c2f9aa6905aef5166bf2"
+  },
+  "cave-drip-once": {
+    "frames": 17920,
+    "inputPeak": 0.064674,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "fc913e539b4e6092cf333104269b23660ab8b07e4ff1d7e0c5e9a1dd46e5e5a6"
+  },
+  "thunder-clap-once": {
+    "frames": 332800,
+    "inputPeak": 0.941329,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9ad717e5cf8db343d47f6b573429928fa690fee330f59069a791ad95da01f380"
+  }
+}

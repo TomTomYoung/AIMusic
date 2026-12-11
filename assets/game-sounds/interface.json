@@ -1,0 +1,218 @@
+{
+  "model": "aimusic-gesture/1",
+  "sampleRate": 32000,
+  "harmonics": [
+    1,
+    0.18,
+    0.09
+  ],
+  "presets": [
+    {
+      "id": "cursor",
+      "title": "カーソル移動",
+      "description": "一段移動した瞬間の小さな木質の粒。",
+      "notes": [
+        {
+          "offsetMs": 0,
+          "attackMs": 5,
+          "holdMs": 0,
+          "releaseMs": 26,
+          "fromHz": 740,
+          "toHz": 620,
+          "level": 0.105
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "title": "選択",
+      "description": "項目に印を付ける短い上行音。",
+      "notes": [
+        {
+          "offsetMs": 0,
+          "attackMs": 5,
+          "holdMs": 7,
+          "releaseMs": 36,
+          "fromHz": 510,
+          "toHz": 720,
+          "level": 0.16
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "title": "決定",
+      "description": "一音目から完全五度上の音へ着地。",
+      "notes": [
+        {
+          "offsetMs": 0,
+          "attackMs": 6,
+          "holdMs": 8,
+          "releaseMs": 39,
+          "fromHz": 540,
+          "toHz": 540,
+          "level": 0.17
+        },
+        {
+          "offsetMs": 46,
+          "attackMs": 6,
+          "holdMs": 15,
+          "releaseMs": 75,
+          "fromHz": 810,
+          "toHz": 810,
+          "level": 0.21
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "title": "取消",
+      "description": "高い一音から低い一音へ戻る応答。",
+      "notes": [
+        {
+          "offsetMs": 0,
+          "attackMs": 5,
+          "holdMs": 8,
+          "releaseMs": 41,
+          "fromHz": 670,
+          "toHz": 670,
+          "level": 0.16
+        },
+        {
+          "offsetMs": 48,
+          "attackMs": 7,
+          "holdMs": 6,
+          "releaseMs": 64,
+          "fromHz": 451,
+          "toHz": 420,
+          "level": 0.18
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "title": "前の階層へ",
+      "description": "低めの一音が滑らかに下降。",
+      "notes": [
+        {
+          "offsetMs": 0,
+          "attackMs": 8,
+          "holdMs": 13,
+          "releaseMs": 65,
+          "fromHz": 454,
+          "toHz": 286,
+          "level": 0.17
+        }
+      ]
+    },
+    {
+      "id": "invalid",
+      "title": "無効",
+      "description": "低い二音を同じ高さで刻み、入力の拒否を知らせる。",
+      "notes": [
+        {
+          "offsetMs": 0,
+          "attackMs": 5,
+          "holdMs": 6,
+          "releaseMs": 31,
+          "fromHz": 225,
+          "toHz": 215,
+          "level": 0.19
+        },
+        {
+          "offsetMs": 57,
+          "attackMs": 5,
+          "holdMs": 6,
+          "releaseMs": 34,
+          "fromHz": 225,
+          "toHz": 215,
+          "level": 0.19
+        }
+      ]
+    },
+    {
+      "id": "panel-open",
+      "title": "画面を開く",
+      "description": "三段上がる柔らかい分散和音。",
+      "notes": [
+        {
+          "offsetMs": 0,
+          "attackMs": 9,
+          "holdMs": 4,
+          "releaseMs": 39,
+          "fromHz": 366,
+          "toHz": 366,
+          "level": 0.12
+        },
+        {
+          "offsetMs": 35,
+          "attackMs": 9,
+          "holdMs": 4,
+          "releaseMs": 42,
+          "fromHz": 461,
+          "toHz": 461,
+          "level": 0.14
+        },
+        {
+          "offsetMs": 71,
+          "attackMs": 8,
+          "holdMs": 12,
+          "releaseMs": 66,
+          "fromHz": 549,
+          "toHz": 549,
+          "level": 0.17
+        }
+      ]
+    },
+    {
+      "id": "panel-close",
+      "title": "画面を閉じる",
+      "description": "三段下がり、終わりに向けて音量を絞る。",
+      "notes": [
+        {
+          "offsetMs": 0,
+          "attackMs": 7,
+          "holdMs": 4,
+          "releaseMs": 40,
+          "fromHz": 549,
+          "toHz": 549,
+          "level": 0.16
+        },
+        {
+          "offsetMs": 36,
+          "attackMs": 8,
+          "holdMs": 4,
+          "releaseMs": 41,
+          "fromHz": 461,
+          "toHz": 461,
+          "level": 0.13
+        },
+        {
+          "offsetMs": 72,
+          "attackMs": 8,
+          "holdMs": 5,
+          "releaseMs": 48,
+          "fromHz": 366,
+          "toHz": 366,
+          "level": 0.1
+        }
+      ]
+    },
+    {
+      "id": "text-step",
+      "title": "テキスト送り",
+      "description": "会話の進行に添える小さく短い一音。",
+      "notes": [
+        {
+          "offsetMs": 0,
+          "attackMs": 5,
+          "holdMs": 0,
+          "releaseMs": 16,
+          "fromHz": 425,
+          "toHz": 391,
+          "level": 0.068
+        }
+      ]
+    }
+  ]
+}

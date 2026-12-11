@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
+<title>合成の元素材を聴き比べる | AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a>　<a href="./rise.html">上昇音と打音</a>　<a href="./impact.html">破裂・低音・小石</a></nav></header>
+<main>
+<h1>合成の元素材を聴き比べる</h1>
+<p>完成SEや鍵盤音色ではなく、重ねて加工するための短い元音です。白色・低域寄り・帯域を絞ったノイズは同じ乱数列と平均音量。基本波形5種は同じ音程・長さ・平均音量です。人工リバーブを使っていません。</p>
+<h2>ノイズ3種</h2>
+<article>
+<div><h3>白色ノイズ</h3><p>同じ乱数列をそのまま鳴らします。</p></div>
+<audio controls preload="none" aria-label="白色ノイズ" src="./assets/primitives/noise-white.wav"></audio>
+<a href="./assets/primitives/noise-white.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>低域寄りノイズ</h3><p>上の白色を520 Hzのローパス相当で丸めます。ブラウンノイズではありません。</p></div>
+<audio controls preload="none" aria-label="低域寄りノイズ" src="./assets/primitives/noise-low.wav"></audio>
+<a href="./assets/primitives/noise-low.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>帯域を絞ったノイズ</h3><p>同じ白色から中高域を中心に取り出します。</p></div>
+<audio controls preload="none" aria-label="帯域を絞ったノイズ" src="./assets/primitives/noise-band.wav"></audio>
+<a href="./assets/primitives/noise-band.wav" download>WAV</a>
+</article>
+<h2>動く空気の短音</h2>
+<article>
+<div><h3>吸い込み</h3><p>弱く始まり、帯域が上がりながら強まって短く切れます。</p></div>
+<audio controls preload="none" aria-label="吸い込み" src="./assets/primitives/air-suction.wav"></audio>
+<a href="./assets/primitives/air-suction.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>通過する突風</h3><p>明るい風が早めに強まり、低い成分を残しながら遠ざかります。</p></div>
+<audio controls preload="none" aria-label="通過する突風" src="./assets/primitives/air-gust.wav"></audio>
+<a href="./assets/primitives/air-gust.wav" download>WAV</a>
+</article>
+<h2>同じ高さ・音量の基本波形</h2>
+<article>
+<div><h3>正弦波</h3><p>基音だけの330 Hz。</p></div>
+<audio controls preload="none" aria-label="正弦波" src="./assets/primitives/tone-sine.wav"></audio>
+<a href="./assets/primitives/tone-sine.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>三角波</h3><p>奇数倍音を弱く含む330 Hz。</p></div>
+<audio controls preload="none" aria-label="三角波" src="./assets/primitives/tone-triangle.wav"></audio>
+<a href="./assets/primitives/tone-triangle.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>鋸歯状波</h3><p>偶数・奇数の倍音を含む330 Hz。</p></div>
+<audio controls preload="none" aria-label="鋸歯状波" src="./assets/primitives/tone-saw.wav"></audio>
+<a href="./assets/primitives/tone-saw.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>パルス 50%</h3><p>デューティ50%。周期の半分が高い側。</p></div>
+<audio controls preload="none" aria-label="パルス 50%" src="./assets/primitives/tone-pulse-50.wav"></audio>
+<a href="./assets/primitives/tone-pulse-50.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>パルス 18%</h3><p>周期のうち高い側が短いパルス。</p></div>
+<audio controls preload="none" aria-label="パルス 18%" src="./assets/primitives/tone-pulse-18.wav"></audio>
+<a href="./assets/primitives/tone-pulse-18.wav" download>WAV</a>
+</article>
+<p class="fine">32 kHz・モノラル。<a href="./assets/primitives/recipes.json" download>再生成用JSON</a> · <a href="./assets/primitives/README.md">信号とパラメータの説明</a></p>
+</main>
+<script src="./src/bells-preview.js" defer></script>
+</body>
+</html>

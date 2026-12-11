@@ -1,0 +1,34 @@
+{
+  "step-mud-1": {
+    "frames": 15360,
+    "inputPeak": 0.174411,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c063f0c68a894d969ab407f3d3f9aed41f741ef44595aee1013e1538c11a7646"
+  },
+  "step-mud-2": {
+    "frames": 13760,
+    "inputPeak": 0.216159,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d812a024f9833f87fefb758d7530c2ebb8badb6770ab76e1cc8ec725e1097acd"
+  },
+  "cloth-rustle-1": {
+    "frames": 17920,
+    "inputPeak": 0.094548,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "bc6c9164db6d2206ab9cd81d368ddf2b0c353f622d55d4091f4a20b1f550a353"
+  },
+  "cloth-rustle-2": {
+    "frames": 16960,
+    "inputPeak": 0.101165,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "5b19522fb61f46b07eb3f4ed5f16f6ae0091d990de7b25f956cc77b9b018b707"
+  }
+}

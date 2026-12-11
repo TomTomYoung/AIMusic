@@ -273,6 +273,238 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(len(fingerprints), 3)
         self.assertEqual(self.errors, [])
 
+    def test_21_rising_sources_play_and_download(self):
+        self.page.locator('a[href="./rise.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        self.assertEqual(self.page.locator('audio').count(), 20)
+        entries = [('rise', n) for n in ('sine-rise', 'bright-rise', 'metal-fm-rise')]
+        entries += [('gestures', n) for n in ('soft-two-notes', 'top-short', 'tail-fixed', 'tail-rising')]
+        entries += [('friction', n) for n in ('bowed-cylinder', 'bowed-cymbal', 'wine-glass-rim')]
+        entries += [('percussion', n) for n in ('triangle-open', 'triangle-muted', 'finger-cymbal', 'glockenspiel-c7', 'glockenspiel-reverse', 'wood-block-tap', 'stone-on-stone',
+                                                'metal-bar-hit', 'leather-jacket-pat', 'bone-rattle-short')]
+        for i, (group, name) in enumerate(entries):
+            player = self.page.locator('audio').nth(i)
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(self.page.locator('audio').evaluate_all(
+                '(list) => list.filter(audio => !audio.paused).length'), 1)
+        # Chromium rate-limits repeated downloads by a single document.
+        # Use fresh pages by group, while still clicking and byte-checking each download.
+        download_entries = [(g, n + ext) for g, n in entries
+                            for ext in (('.wav', '.json') if g == 'rise' else ('.wav',))]
+        download_entries.extend([('gestures', 'recipes.json'), ('percussion', 'sources.json')])
+        for start in range(0, len(download_entries), 5):
+            tab = self.ctx.new_page()
+            try:
+                tab.goto(self.url + 'rise.html')
+                for folder, name in download_entries[start:start+5]:
+                    rel = f'assets/{folder}/{name}'
+                    with self.subTest(file=rel):
+                        with tab.expect_download(timeout=7000) as got:
+                            tab.locator(f'a[download][href="./{rel}"]').click()
+                        self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            finally:
+                tab.close()
+        self.assertEqual(self.errors, [])
+
+    def test_22_ambience_loops_once_and_downloads(self):
+        self.page.goto(self.url + 'se-lab.html')
+        self.page.locator('a[href="./ambience.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), 9)
+        ids = ('wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'brook-loop', 'tin-roof-rain-loop', 'coastal-surf-loop', 'cabin-room-tone-loop', 'cave-drip-once', 'thunder-clap-once')
+        for i, name in enumerate(ids):
+            if i == 5:
+                self.page.reload()  # Open a fresh document before more automatic downloads.
+            player = players.nth(i)
+            self.assertEqual(player.get_attribute('loop') is not None, i < 7)
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
+            if i < 7:
+                player.evaluate('(audio) => { audio.currentTime = audio.duration - 0.12 }')
+                wait(self.page, f'() => {{const a=document.querySelectorAll("audio")[{i}];return !a.seeking && a.currentTime > 0 && a.currentTime < .8 && !a.paused}}')
+            else:
+                player.evaluate('(audio) => { audio.currentTime = audio.duration - 0.12 }')
+                wait(self.page, f'() => document.querySelectorAll("audio")[{i}].ended')
+            rel = f'assets/ambience/{name}.wav'
+            with self.page.expect_download(timeout=7000) as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+        rel = 'assets/ambience/sources.json'
+        with self.page.expect_download(timeout=7000) as got:
+            self.page.locator(f'a[download][href="./{rel}"]').click()
+        self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+        self.assertEqual(self.errors, [])
+
+    def test_23_distinct_footsteps_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./footsteps.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), 14)
+        names = [f'step-{surface}-{take}' for surface in ('stone','wood','gravel','grass','dirt','metal','water') for take in (1,2)]
+        for i, name in enumerate(names):
+            player = players.nth(i)
+            self.assertIsNone(player.get_attribute('loop'))
+            self.assertTrue(player.get_attribute('src').endswith(f'{name}.wav'))
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
+        names.append('sources')
+        for offset in range(0, len(names), 4):
+            tab = self.ctx.new_page()
+            try:
+                tab.goto(self.url + 'footsteps.html')
+                for name in names[offset:offset+4]:
+                    rel = f'assets/footsteps/{name}.' + ('json' if name == 'sources' else 'wav')
+                    with tab.expect_download(timeout=7000) as got:
+                        tab.locator(f'a[download][href="./{rel}"]').click()
+                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            finally:
+                tab.close()
+        self.assertEqual(self.errors, [])
+
+    def test_24_props_are_separate_one_shots(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./props.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), 10)
+        for i, name in enumerate(('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop')):
+            if i == 5:
+                self.page.reload()
+            player = players.nth(i)
+            self.assertIsNone(player.get_attribute('loop'))
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
+            rel = f'assets/props/{name}.wav'
+            with self.page.expect_download(timeout=7000) as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+        self.assertEqual(self.errors, [])
+
+    def test_25_primitive_sources_play_and_download(self):
+        self.page.locator('a[href="./rise.html"]').click()
+        self.page.locator('a[href="./primitives.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        names = ['noise-white','noise-low','noise-band','air-suction','air-gust',
+                 'tone-sine','tone-triangle','tone-saw','tone-pulse-50','tone-pulse-18']
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            player = players.nth(i)
+            self.assertTrue(player.get_attribute('src').endswith(f'{name}.wav'))
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
+        docs = [name + '.wav' for name in names] + ['recipes.json']
+        for offset in range(0,len(docs),4):
+            tab = self.ctx.new_page()
+            try:
+                tab.goto(self.url + 'primitives.html')
+                for name in docs[offset:offset+4]:
+                    rel = f'assets/primitives/{name}'
+                    with tab.expect_download(timeout=7000) as got:
+                        tab.locator(f'a[download][href="./{rel}"]').click()
+                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            finally:
+                tab.close()
+        self.assertEqual(self.errors, [])
+
+    def test_26_impact_parts_are_independent(self):
+        self.page.goto(self.url + 'primitives.html')
+        self.page.locator('a[href="./impact.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        paths = ['impact/balloon-pop.wav','primitives/thump-low.wav','impact/small-stones-fall.wav',
+                 'impact/glass-bottle-break.wav','impact/ceramic-pot-break.wav','impact/ice-tray-crack.wav']
+        self.assertEqual(players.count(),len(paths))
+        for i,name in enumerate(paths):
+            rel = 'assets/'+name
+            player = players.nth(i)
+            self.assertEqual(player.get_attribute('src'),'./'+rel)
+            player.evaluate('(a) => a.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            with self.page.expect_download(timeout=7000) as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
+        self.assertEqual(self.errors,[])
+
+
+    def test_27_new_sources_play_and_save_from_the_workstation(self):
+        self.page.locator('a[href="./sound-room.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), 37)
+        # Listen events work even for the very short text tick.
+        for player in players.all():
+            player.evaluate("""async audio => {
+                const ended = new Promise(resolve => audio.addEventListener('ended', resolve, {once:true}));
+                await audio.play();
+                if (!audio.duration || audio.error) throw Error('Could not play ' + audio.src);
+                if (audio.duration < .1) await ended;
+            }""")
+        for group in ['instruments','impacts','mixes','interface']:
+            link = self.page.locator(f'#{group} article a[download]').first
+            source = link.get_attribute('href')
+            with self.page.expect_download() as got:
+                link.click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / source).read_bytes())
+        for id in ('acoustic-kick', 'acoustic-snare'):
+            rel = f'assets/instruments/{id}.wav'
+            with self.page.expect_download() as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+        self.assertEqual(self.errors, [])
+
+    def test_28_recorded_piano_exports_from_worker(self):
+        self.new()
+        self.click_note()
+        self.page.locator('#instrument').select_option('grandPiano')
+        self.page.locator('#applyTrack').click()
+        fingerprints = set()
+        for velocity in (79, 80):
+            self.page.locator('#velocity').fill(str(velocity))
+            self.page.locator('#applyNote').click()
+            with self.page.expect_download() as got:
+                self.page.locator('#saveWav').click()
+            with wave.open(str(got.value.path()), 'rb') as wav:
+                pcm = wav.readframes(wav.getnframes())
+            self.assertTrue(any(pcm))
+            fingerprints.add(hashlib.sha256(pcm).digest())
+        self.assertEqual(len(fingerprints), 2)
+        self.assertEqual(self.errors, [])
+
+    def test_29_mud_and_clothing_audition(self):
+        self.page.goto(self.url + 'footsteps.html')
+        self.page.locator('a[href="./movement.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(),4)
+        for i,n in enumerate(('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2')):
+            rel=f'assets/movement/{n}.wav'
+            player=players.nth(i)
+            self.assertEqual(player.get_attribute('src'),'./'+rel)
+            self.assertIsNone(player.get_attribute('loop'))
+            player.evaluate('(a) => a.play()')
+            wait(self.page,f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'),1)
+            with self.page.expect_download(timeout=7000) as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
+        self.assertEqual(self.errors,[])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)

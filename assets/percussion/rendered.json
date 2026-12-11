@@ -1,0 +1,64 @@
+{
+  "sampleRate": 32000,
+  "files": {
+    "triangle-open": {
+      "frames": 139721,
+      "onsetPeakBefore": 415,
+      "gain": 18.949397590361446,
+      "wavSha256": "fccea3e8e3f3b0214be50d343eae028218be8eae4470cc84d0c91346981f22cf"
+    },
+    "triangle-muted": {
+      "frames": 44615,
+      "onsetPeakBefore": 914,
+      "gain": 8.603938730853391,
+      "wavSha256": "3aaec3de1ab8c9b1e677e3443487c5018cccf3c61c3243e23d3adb6073d81812"
+    },
+    "finger-cymbal": {
+      "frames": 180247,
+      "onsetPeakBefore": 7451,
+      "gain": 1.0554288015031539,
+      "wavSha256": "92d4c3b16a00214be4d318dfe2c8b7dd02c2a5433fc98e50c8ec4dffbae55394"
+    },
+    "glockenspiel-c7": {
+      "frames": 48000,
+      "onsetPeakBefore": 1286,
+      "gain": 6.115085536547434,
+      "wavSha256": "145a69b0c80d62e63ea44b20ea4bf43a868729757f9d36306c1ec558f2ddd23c"
+    },
+    "wood-block-tap": {
+      "frames": 65642,
+      "onsetPeakBefore": 32439,
+      "gain": 0.24242424242424243,
+      "wavSha256": "bf3e08cc2ca97a0ee64b47ac662ef49fc5911c4492388e447372582f09131a58"
+    },
+    "stone-on-stone": {
+      "frames": 12812,
+      "onsetPeakBefore": 30637,
+      "gain": 0.2566830956033554,
+      "wavSha256": "77b601925ff738ea51aaddff889ff9d02dc3503fcaf9cf07396f465d57523ff3"
+    },
+    "metal-bar-hit": {
+      "frames": 43822,
+      "onsetPeakBefore": 12016,
+      "gain": 0.6544607190412783,
+      "wavSha256": "d6b976ce0933246b629f88f08efeab6fba29805674c149117c2f2545878197c4"
+    },
+    "leather-jacket-pat": {
+      "frames": 6460,
+      "onsetPeakBefore": 24464,
+      "gain": 0.3214519293655984,
+      "wavSha256": "ae152d46220c68ef21ed26143adf22962677719683de9e85cb2d127a41ea0399"
+    },
+    "bone-rattle-short": {
+      "frames": 7750,
+      "onsetPeakBefore": 2301,
+      "gain": 3.417644502390265,
+      "wavSha256": "45874062272dc788f0837f8bdcedeacc3ac2773b08313b1935a99a751919770d"
+    },
+    "glockenspiel-reverse": {
+      "frames": 48000,
+      "reverseOf": "glockenspiel-c7",
+      "wavSha256": "71797488395c9c71ab16871d4206533216b5eb621c1f156430dca86aa6828a7c"
+    }
+  }
+}

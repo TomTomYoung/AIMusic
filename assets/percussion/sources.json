@@ -1,0 +1,121 @@
+{
+  "model": "aimusic-percussion/1",
+  "targetOnsetPeak": 7864,
+  "sources": [
+    {
+      "id": "triangle-open",
+      "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/Samples/perc/close/triangle/Triangle1_Hit_v1_rr1_Close.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "WAV: PCM 16-bit, 44100 Hz, mono",
+      "inputSha256": "6a2eed27df1c4d595ad35d1dfca523ec707bbf85459703df0c7e840152737e88",
+      "startFrame": 0,
+      "endFrame": null,
+      "onsetFrame": 5,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 0
+    },
+    {
+      "id": "triangle-muted",
+      "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/Samples/perc/close/triangle/Triangle1_HitM_v1_rr1_Close.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "WAV: PCM 16-bit, 44100 Hz, mono",
+      "inputSha256": "65d096921d2c96fd434996e6b3065aa4a84e5b792879607f461adc96a168bd76",
+      "startFrame": 0,
+      "endFrame": null,
+      "onsetFrame": 3,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 0
+    },
+    {
+      "id": "finger-cymbal",
+      "url": "https://cdn.freesound.org/previews/439/439616_737466-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "e9567a9e72a44dfcf7cd91801c113cf5344bf5d61e16ac6cb63a4bcefca6bae8",
+      "startFrame": 5353,
+      "endFrame": 185600,
+      "onsetFrame": 5993,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 2560
+    },
+    {
+      "id": "glockenspiel-c7",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_C7_01.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "WAV: PCM 16-bit, 44100 Hz, stereo",
+      "inputSha256": "b2ecbe0e60c983bbfaa49a1f45f8a11559f7dba27b8c8a032eb2cb7366a36910",
+      "startFrame": 0,
+      "endFrame": 48000,
+      "onsetFrame": 217,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 0,
+      "fadeInFrames": 120
+    },
+    {
+      "id": "wood-block-tap",
+      "url": "https://cdn.freesound.org/previews/882/882366_19205925-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "af38fcc2fd39886502c6b6c509df053aeef140675c8f89d441cbf2f7b3911ef0",
+      "startFrame": 0,
+      "endFrame": null,
+      "onsetFrame": 7,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 0
+    },
+    {
+      "id": "stone-on-stone",
+      "url": "https://cdn.freesound.org/previews/858/858891_18963922-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "d0f9bbab9c822b8c0ee2ac6a73981a21045f62af15eebfd66554e38279523863",
+      "startFrame": 44088,
+      "endFrame": 56900,
+      "onsetFrame": 44728,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 1280
+    },
+    {
+      "id": "metal-bar-hit",
+      "url": "https://cdn.freesound.org/previews/581/581565_10016744-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "b3c6fa41be83e06eabba46b0bafd62cc386aa0d7fe09bd0b8415969d9db40200",
+      "startFrame": 0,
+      "endFrame": null,
+      "onsetFrame": 431,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 0
+    },
+    {
+      "id": "leather-jacket-pat",
+      "url": "https://cdn.freesound.org/previews/734/734550_13973196-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "80c6c09344bf83839489207ed086b097f2ffac2d20f9e40e003c738e1ee9ce60",
+      "startFrame": 19940,
+      "endFrame": 26400,
+      "onsetFrame": 20580,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 640
+    },
+    {
+      "id": "bone-rattle-short",
+      "url": "https://cdn.freesound.org/previews/218/218829_4026784-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "2528e02824c1dc8ee6c306ecf66f4b6efb92a6286d3fa8f3f7c87911e29cc159",
+      "startFrame": 13610,
+      "endFrame": 21360,
+      "onsetFrame": 14250,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 640
+    }
+  ],
+  "reverse": [
+    {
+      "id": "glockenspiel-reverse",
+      "source": "glockenspiel-c7"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
+<title>上昇する元音を聴き比べる | AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a>　<a href="./bells.html">鐘の実録試聴</a>　<a href="./ambience.html">環境音素材</a>　<a href="./primitives.html">合成の元素材</a></nav></header>
+<main>
+<h1>上昇する元音を聴き比べる</h1>
+<p>閃き効果音に重ねる前の素材です。打音・鐘・人工リバーブは加えていません。3音とも440 Hzから1,320 Hzまで上昇し、頂点で伸びてから消えます。長さと平均音量をそろえています。</p>
+<article>
+<div><h2>丸い正弦波</h2><p>基音だけの細い上昇。輪郭を聴く基準です。</p></div>
+<audio controls preload="none" aria-label="丸い正弦波" src="./assets/rise/sine-rise.wav"></audio>
+<div><a href="./assets/rise/sine-rise.wav" download>WAV</a> · <a href="./assets/rise/sine-rise.json" download>原稿JSON</a></div>
+</article>
+<article>
+<div><h2>明るい倍音</h2><p>基音に第2・第3倍音を足し、打ち始めを作らずに輪郭を明るくしました。</p></div>
+<audio controls preload="none" aria-label="明るい倍音" src="./assets/rise/bright-rise.wav"></audio>
+<div><a href="./assets/rise/bright-rise.wav" download>WAV</a> · <a href="./assets/rise/bright-rise.json" download>原稿JSON</a></div>
+</article>
+<article>
+<div><h2>金属的なFM</h2><p>音程の上昇につれて倍音の間に成分が増え、金属に似た手触りになります。実録ではありません。</p></div>
+<audio controls preload="none" aria-label="金属的なFM" src="./assets/rise/metal-fm-rise.wav"></audio>
+<div><a href="./assets/rise/metal-fm-rise.wav" download>WAV</a> · <a href="./assets/rise/metal-fm-rise.json" download>原稿JSON</a></div>
+</article>
+<h2>前触れ・頂点・余韻：分けて聴ける素材</h2>
+<p>上昇の芯とは別パーツです。残響処理は使わず、ここでいう余韻は音そのものの減衰です。</p>
+<article>
+<div><h3>前触れの二音</h3><p>495 Hz → 660 Hz。立ち上がりを丸めて、打音なしで二音の間を空けています。</p></div>
+<audio controls preload="none" aria-label="前触れの二音" src="./assets/gestures/soft-two-notes.wav"></audio>
+<a href="./assets/gestures/soft-two-notes.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>短い頂点音</h3><p>1,320 Hzの高音を短く鳴らして止めます。余韻と単独で差し替えられます。</p></div>
+<audio controls preload="none" aria-label="短い頂点音" src="./assets/gestures/top-short.wav"></audio>
+<a href="./assets/gestures/top-short.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>高さを変えない余韻</h3><p>1,320 Hzのまま減衰します。</p></div>
+<audio controls preload="none" aria-label="高さを変えない余韻" src="./assets/gestures/tail-fixed.wav"></audio>
+<a href="./assets/gestures/tail-fixed.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>上がっていく余韻</h3><p>1,320 Hzから約1,867 Hzへ。固定版と音色・長さ・音量の包絡をそろえ、音程だけ変えています。</p></div>
+<audio controls preload="none" aria-label="上がっていく余韻" src="./assets/gestures/tail-rising.wav"></audio>
+<a href="./assets/gestures/tail-rising.wav" download>WAV</a>
+</article>
+<p class="fine">モノラル・32 kHzのPCM WAV。<a href="./assets/gestures/recipes.json" download>4種の再生成用JSON</a></p>
+<h2>擦って持続する音：実録3種</h2>
+<p>打つのではなく、弓や摩擦で鳴らした音を選びました。音程加工や残響は追加していません。同じ長さと平均音量で比較できます。合成の上昇音とは別素材です。</p>
+<article>
+<div><h3>金属筒（弓）</h3><p>芯のある持続音。<a href="https://freesound.org/people/odarmonix/sounds/854945/">odarmonix · CC0</a></p></div>
+<audio controls preload="none" aria-label="金属筒（弓）" src="./assets/friction/bowed-cylinder.wav"></audio>
+<a href="./assets/friction/bowed-cylinder.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>シンバル（コントラバスの弓）</h3><p>高い金属音が細く減衰。<a href="https://freesound.org/people/bendavisdrumguy%40gmail.com/sounds/215568/">bendavisdrumguy · CC0</a></p></div>
+<audio controls preload="none" aria-label="シンバル（弓）" src="./assets/friction/bowed-cymbal.wav"></audio>
+<a href="./assets/friction/bowed-cymbal.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>ワイングラス（縁をこする）</h3><p>金属ではない澄んだ摩擦音。<a href="https://versilian-studios.com/vcsl/">VCSL · CC0</a></p></div>
+<audio controls preload="none" aria-label="ワイングラス（摩擦）" src="./assets/friction/wine-glass-rim.wav"></audio>
+<a href="./assets/friction/wine-glass-rim.wav" download>WAV</a>
+</article>
+<p class="fine">モノラル・32 kHzのPCM WAV。鍵盤音色とは別の単発素材です。<a href="./assets/friction/CREDITS.md">録音の出典と編集内容</a> · <a href="./assets/friction/sources.json" download>編集パラメータ</a></p>
+<h2>打って鳴らす金属：実録3種</h2>
+<p>開放とミュートは同じトライアングルの近接録音です。人工リバーブを足さず、減衰の違いを聴けます。</p>
+<article>
+<div><h3>トライアングル（開放）</h3><p>同じ楽器を押さえずに打った録音。最初の音のあとに金属の鳴りが残ります。</p></div>
+<audio controls preload="none" aria-label="トライアングル（開放）" src="./assets/percussion/triangle-open.wav"></audio>
+<a href="./assets/percussion/triangle-open.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>トライアングル（ミュート）</h3><p>手で押さえて鳴りを抑えた録音。開放版と打ち始め40 msのピークをそろえています。</p></div>
+<audio controls preload="none" aria-label="トライアングル（ミュート）" src="./assets/percussion/triangle-muted.wav"></audio>
+<a href="./assets/percussion/triangle-muted.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>フィンガーシンバル</h3><p>二枚を合わせた単発音。公開HQ MP3のプレビュー由来です。</p></div>
+<audio controls preload="none" aria-label="フィンガーシンバル" src="./assets/percussion/finger-cymbal.wav"></audio>
+<a href="./assets/percussion/finger-cymbal.wav" download>WAV</a>
+</article>
+<p class="fine"><a href="./assets/percussion/CREDITS.md">録音の出典と編集内容</a> · <a href="./assets/percussion/sources.json" download>編集パラメータ</a></p>
+<h2>グロッケン：単発と逆再生</h2>
+<p>同じC7の打音をそのまま／逆向きに再生。強弱や音色を作り足さず、余韻から打音に集まっていく形を確認できます。</p>
+<article>
+<div><h3>グロッケン C7</h3><p>実録の単発音。自然減衰後の無音を詰めています。</p></div>
+<audio controls preload="none" aria-label="グロッケン C7" src="./assets/percussion/glockenspiel-c7.wav"></audio>
+<a href="./assets/percussion/glockenspiel-c7.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>グロッケン C7（逆再生）</h3><p>直前の音をサンプル単位で逆順にした素材。人工リバーブや音程変化はありません。</p></div>
+<audio controls preload="none" aria-label="グロッケン C7（逆再生）" src="./assets/percussion/glockenspiel-reverse.wav"></audio>
+<a href="./assets/percussion/glockenspiel-reverse.wav" download>WAV</a>
+</article>
+<h2>材質の打音：木、石、金属棒、革、骨</h2>
+<p>別々の録音を素材として並べています。材質だけを変えた同条件の録音ではありません。</p>
+<article>
+<div><h3>木片の一打</h3><p>木製ブロックを打った単発。公開HQ MP3のプレビュー由来。</p></div>
+<audio controls preload="none" aria-label="木片の一打" src="./assets/percussion/wood-block-tap.wav"></audio>
+<a href="./assets/percussion/wood-block-tap.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>石を石に当てた一打</h3><p>連続した実録から一打を分離。公開HQ MP3のプレビュー由来。</p></div>
+<audio controls preload="none" aria-label="石を石に当てた一打" src="./assets/percussion/stone-on-stone.wav"></audio>
+<a href="./assets/percussion/stone-on-stone.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>金属棒の一打</h3><p>スティックで打った金属棒。材質の合金までは特定していません。</p></div>
+<audio controls preload="none" aria-label="金属棒の一打" src="./assets/percussion/metal-bar-hit.wav"></audio>
+<a href="./assets/percussion/metal-bar-hit.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>牛革ジャケットを叩く</h3><p>厚い革を手で叩いた音。服の金具・擦れ音も含みます。</p></div>
+<audio controls preload="none" aria-label="牛革ジャケットを叩く" src="./assets/percussion/leather-jacket-pat.wav"></audio>
+<a href="./assets/percussion/leather-jacket-pat.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>袋の骨が触れる音</h3><p>骨同士が触れる短いガラ音。単打に作り替えていません。</p></div>
+<audio controls preload="none" aria-label="袋の骨が触れる音" src="./assets/percussion/bone-rattle-short.wav"></audio>
+<a href="./assets/percussion/bone-rattle-short.wav" download>WAV</a>
+</article>
+</main>
+<script src="./src/bells-preview.js" defer></script>
+</body>
+</html>

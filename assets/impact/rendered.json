@@ -1,0 +1,42 @@
+{
+  "balloon-pop": {
+    "frames": 25280,
+    "inputPeak": 0.300868,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "cc988864e2fba7f6a81c3376deb67fac5ea3bc1574f8a535904a72463534a5f2"
+  },
+  "small-stones-fall": {
+    "frames": 62720,
+    "inputPeak": 0.684304,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "777a2c40d3250a7e8f4320166bcb3e1770e89bfd6e0316b83a01102828e2260d"
+  },
+  "glass-bottle-break": {
+    "frames": 24852,
+    "inputPeak": 0.456955,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a32a524aa36cde5996edfe1b919305fc3d244a689582896ea9801e6e8b46c966"
+  },
+  "ceramic-pot-break": {
+    "frames": 81195,
+    "inputPeak": 0.898783,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0b2e4651014377904057b1a0a8de2726de384bbca2103b039fe2a44a3d550c35"
+  },
+  "ice-tray-crack": {
+    "frames": 20877,
+    "inputPeak": 0.101691,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0cf7536f5eb7e0d0830570f6c698834a9964c20457fb25d404fe3819d99b96dc"
+  }
+}

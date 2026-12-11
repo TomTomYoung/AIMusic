@@ -97,3 +97,7 @@ MusicErrorのcodeとmessageを確認します。REVISION_CONFLICTは状態を読
 ## 実録の鐘
 
 トラックの `instrument` に `handbell`、`templeBell`、`tubularBell` を指定できます。原音の鍵盤位置は順に85、48、60です。作曲室・Worker・エージェント・CLIは発音するトラックのWAVだけを読み込みます。Nodeで音声モジュールを直接使う場合は `await renderProjectPCM(project, options)` を呼びます。WAVは実録から再生し、MIDIでは対応するGM音色を指定します。[録音の出典と加工](../assets/bells/CREDITS.md)。
+
+### 楽器の実録音色
+
+`grandPiano` はMIDI 36・60・84を中心に、その音符に最も近い鍵の録音を使います。ちょうど中間の音は低い側を選びます。ピアノと `marimba` はvelocity 1〜79で弱打、80〜127で強打です。木琴は `xylophoneSoft`・`xylophoneHard`、リコーダーは `altoRecorderShort`・`altoRecorderSustain`。木琴・マリンバ・リコーダーの原速はMIDI 72です。`recordedHatClosed` と `recordedHatOpen` は固定打楽器で音高は42と46、MIDI出力はチャンネル10です。WAVと試聴は実録を使い、MIDI出力は対応するGM音色・打楽器を指定します。吊りシンバル2種は試聴室で使える単発素材です。[原音と利用条件](../assets/instruments/CREDITS.md)

@@ -1,0 +1,32 @@
+{
+  "schema": "aimusic-recorded-friction/1",
+  "sampleRate": 32000,
+  "durationMs": 3750,
+  "fadeInMs": 30,
+  "fadeOutMs": 180,
+  "targetRms": 0.065,
+  "peakLimit": 0.82,
+  "sources": [
+    {
+      "id": "bowed-cylinder", "name": "金属筒（弓）", "author": "odarmonix", "license": "CC0-1.0",
+      "page": "https://freesound.org/people/odarmonix/sounds/854945/",
+      "media": "https://cdn.freesound.org/previews/854/854945_3242147-hq.mp3",
+      "sourceFile": "854945.mp3", "transport": "公開の高音質MP3試聴", "startMs": 500,
+      "sourceSha256": "f3e6a39aeb1be7e16f1b69d83f68d0d5773b03c2d8d51648573b734bc7e80743"
+    },
+    {
+      "id": "bowed-cymbal", "name": "シンバル（コントラバスの弓）", "author": "bendavisdrumguy", "license": "CC0-1.0",
+      "page": "https://freesound.org/people/bendavisdrumguy%40gmail.com/sounds/215568/",
+      "media": "https://cdn.freesound.org/previews/215/215568_1191746-hq.mp3",
+      "sourceFile": "215568.mp3", "transport": "公開の高音質MP3試聴（作者が加工した録音）", "startMs": 100,
+      "sourceSha256": "1a3575280af494cad486af4d35c52036b3b1eb2a02647ca211817b071e1a8e65"
+    },
+    {
+      "id": "wine-glass-rim", "name": "ワイングラス（縁をこする）", "author": "Versilian Community Sample Library", "license": "CC0-1.0",
+      "page": "https://versilian-studios.com/vcsl/",
+      "media": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Friction%20Idiophones/Wine%20Glasses/Sustains/Fast/glass4_D5_Fast_1_Main.wav",
+      "sourceFile": "vcsl-glass.wav", "transport": "ライブラリのWAV原本（固定コミット）", "startMs": 275,
+      "sourceSha256": "1404d10e7ff4ced99db9af3d95f2aa99edca3aee4163f7a88580f438d8ea6bb0"
+    }
+  ]
+}

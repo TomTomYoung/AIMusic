@@ -1,0 +1,66 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "step-mud-1",
+      "sourceGroup": "mud",
+      "source": "https://freesound.org/people/walthamstow_walker/sounds/543775/",
+      "download": "https://cdn.freesound.org/previews/543/543775_12143735-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "0718ae30313ec94ba9586507bb6616a1f759acc79603b040da5020995525fde3",
+      "mode": "once",
+      "startFrame": 182720,
+      "lengthFrames": 15360,
+      "edgeFrames": 480,
+      "fadeOutFrames": 1280,
+      "gainDb": 3
+    },
+    {
+      "id": "step-mud-2",
+      "sourceGroup": "mud",
+      "source": "https://freesound.org/people/walthamstow_walker/sounds/543775/",
+      "download": "https://cdn.freesound.org/previews/543/543775_12143735-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "0718ae30313ec94ba9586507bb6616a1f759acc79603b040da5020995525fde3",
+      "mode": "once",
+      "startFrame": 222400,
+      "lengthFrames": 13760,
+      "edgeFrames": 480,
+      "fadeOutFrames": 1280,
+      "gainDb": 3
+    },
+    {
+      "id": "cloth-rustle-1",
+      "sourceGroup": "cloth",
+      "source": "https://freesound.org/people/xkeril/sounds/788342/",
+      "download": "https://cdn.freesound.org/previews/788/788342_13504080-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "ac775a79be0ccc347ec19bc216176968cc468f0b072f147aac2ccf847916d927",
+      "mode": "once",
+      "startFrame": 37120,
+      "lengthFrames": 17920,
+      "edgeFrames": 480,
+      "fadeOutFrames": 1280,
+      "gainDb": 7
+    },
+    {
+      "id": "cloth-rustle-2",
+      "sourceGroup": "cloth",
+      "source": "https://freesound.org/people/xkeril/sounds/788342/",
+      "download": "https://cdn.freesound.org/previews/788/788342_13504080-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "ac775a79be0ccc347ec19bc216176968cc468f0b072f147aac2ccf847916d927",
+      "mode": "once",
+      "startFrame": 74240,
+      "lengthFrames": 16960,
+      "edgeFrames": 480,
+      "fadeOutFrames": 1280,
+      "gainDb": 7
+    }
+  ]
+}

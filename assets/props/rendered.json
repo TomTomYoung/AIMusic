@@ -1,0 +1,82 @@
+{
+  "latch-click": {
+    "frames": 14720,
+    "inputPeak": 0.917294,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "80b2b5d0f47c22d0ccf289b0a1c70e067afbf65a55c721b23497c844edced1ab"
+  },
+  "single-splash": {
+    "frames": 37120,
+    "inputPeak": 0.663528,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b503477b6a3bc89e0d78ce6886a3e9666a11bcba3cef111f863dccf6fcff6f4f"
+  },
+  "match-extinguish": {
+    "frames": 86400,
+    "inputPeak": 0.214994,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "392f2b15eed40cfd21965d4e40cae1224a3172062203580b8c841ea0be854dda"
+  },
+  "creaking-door": {
+    "frames": 38720,
+    "inputPeak": 0.40883,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "808eabd3b8b86a5047a3cb490f675a70218f96ba54d8170592507dd2e069daca"
+  },
+  "bottle-cork": {
+    "frames": 16960,
+    "inputPeak": 0.454067,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f799a500a199160af987793f2013ed039250c60c46c47877caed6cb2f695f145"
+  },
+  "flint-strike": {
+    "frames": 16000,
+    "inputPeak": 0.52389,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "7a7ab655da4d51741c0bc2cf1fbbf6d5b5ef957f094e442be9d3d9df9b484520"
+  },
+  "lock-turn": {
+    "frames": 142902,
+    "inputPeak": 0.080002,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6ece33e8df73eac0ee7b20246c0548f92f465767d08a731e483576784d59665b"
+  },
+  "light-chain": {
+    "frames": 73293,
+    "inputPeak": 0.167318,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a664dc6b4e49607d0fa9466515f13494735c68da86a0cdb76e78c694d6676b82"
+  },
+  "keyring-jingle": {
+    "frames": 17486,
+    "inputPeak": 0.816038,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3ad8f2dfbddde1bee4529dc8801bcc783c3e744f8748ecfea71524ed5f0e21ec"
+  },
+  "coins-drop": {
+    "frames": 43350,
+    "inputPeak": 0.621947,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "35a09d98844f26f8358ba5b626eb31ab6122670d0e5a4c281cea455c2ff952fe"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "model": "aimusic-primitives/1",
+  "sampleRate": 32000,
+  "recipes": [
+    {
+      "id": "noise-white",
+      "type": "white",
+      "seconds": 0.82,
+      "rise": 0.052,
+      "release": 0.075,
+      "rms": 0.105,
+      "seed": 282723
+    },
+    {
+      "id": "noise-low",
+      "type": "low",
+      "seconds": 0.82,
+      "rise": 0.052,
+      "release": 0.075,
+      "rms": 0.105,
+      "seed": 282723,
+      "lowFrom": 80,
+      "lowTo": 80,
+      "highFrom": 520,
+      "highTo": 520
+    },
+    {
+      "id": "noise-band",
+      "type": "band",
+      "seconds": 0.82,
+      "rise": 0.052,
+      "release": 0.075,
+      "rms": 0.105,
+      "seed": 282723,
+      "lowFrom": 1250,
+      "lowTo": 1250,
+      "highFrom": 3400,
+      "highTo": 3400
+    },
+    {
+      "id": "air-suction",
+      "type": "suction",
+      "seconds": 0.38,
+      "rise": 0.87,
+      "release": 0.076,
+      "rms": 0.075,
+      "seed": 282723,
+      "lowFrom": 145,
+      "lowTo": 950,
+      "highFrom": 725,
+      "highTo": 4900
+    },
+    {
+      "id": "air-gust",
+      "type": "gust",
+      "seconds": 0.68,
+      "rise": 0.21,
+      "release": 0.66,
+      "rms": 0.095,
+      "seed": 282723,
+      "lowFrom": 870,
+      "lowTo": 120,
+      "highFrom": 5400,
+      "highTo": 1100
+    },
+    {
+      "id": "tone-sine",
+      "type": "sine",
+      "seconds": 0.6,
+      "rise": 0.081,
+      "release": 0.105,
+      "rms": 0.105,
+      "hz": 330
+    },
+    {
+      "id": "tone-triangle",
+      "type": "triangle",
+      "seconds": 0.6,
+      "rise": 0.081,
+      "release": 0.105,
+      "rms": 0.105,
+      "hz": 330
+    },
+    {
+      "id": "tone-saw",
+      "type": "saw",
+      "seconds": 0.6,
+      "rise": 0.081,
+      "release": 0.105,
+      "rms": 0.105,
+      "hz": 330
+    },
+    {
+      "id": "tone-pulse-50",
+      "type": "pulse",
+      "seconds": 0.6,
+      "rise": 0.081,
+      "release": 0.105,
+      "rms": 0.105,
+      "hz": 330,
+      "duty": 0.5
+    },
+    {
+      "id": "tone-pulse-18",
+      "type": "pulse",
+      "seconds": 0.6,
+      "rise": 0.081,
+      "release": 0.105,
+      "rms": 0.105,
+      "hz": 330,
+      "duty": 0.18
+    },
+    {
+      "id": "thump-low",
+      "type": "thump",
+      "hz": 105,
+      "endHz": 45,
+      "seconds": 0.42,
+      "rise": 0.047,
+      "release": 0.92,
+      "rms": 0.13
+    }
+  ]
+}

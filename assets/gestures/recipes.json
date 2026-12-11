@@ -1,0 +1,32 @@
+{
+  "model": "aimusic-gesture/1",
+  "sampleRate": 32000,
+  "harmonics": [1, 0.23, 0.06],
+  "presets": [
+    {
+      "id": "soft-two-notes",
+      "notes": [
+        { "offsetMs": 0, "attackMs": 20, "holdMs": 6, "releaseMs": 57, "fromHz": 495, "toHz": 495, "level": 0.14 },
+        { "offsetMs": 104, "attackMs": 19, "holdMs": 10, "releaseMs": 71, "fromHz": 660, "toHz": 660, "level": 0.18 }
+      ]
+    },
+    {
+      "id": "top-short",
+      "notes": [
+        { "offsetMs": 0, "attackMs": 12, "holdMs": 14, "releaseMs": 96, "fromHz": 1320, "toHz": 1320, "level": 0.24 }
+      ]
+    },
+    {
+      "id": "tail-fixed",
+      "notes": [
+        { "offsetMs": 0, "attackMs": 32, "holdMs": 0, "releaseMs": 900, "fromHz": 1320, "toHz": 1320, "level": 0.15 }
+      ]
+    },
+    {
+      "id": "tail-rising",
+      "notes": [
+        { "offsetMs": 0, "attackMs": 32, "holdMs": 0, "releaseMs": 900, "fromHz": 1320, "toHz": 1866.762, "level": 0.15 }
+      ]
+    }
+  ]
+}
