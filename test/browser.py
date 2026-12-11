@@ -277,8 +277,9 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('a[href="./rise.html"]').click()
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
-        self.assertEqual(self.page.locator('audio').count(), 6)
+        self.assertEqual(self.page.locator('audio').count(), 10)
         entries = [('rise', n) for n in ('sine-rise', 'bright-rise', 'metal-fm-rise')]
+        entries += [('gestures', n) for n in ('soft-two-notes', 'top-short', 'tail-fixed', 'tail-rising')]
         entries += [('friction', n) for n in ('bowed-cylinder', 'bowed-cymbal', 'wine-glass-rim')]
         for i, (group, name) in enumerate(entries):
             player = self.page.locator('audio').nth(i)
@@ -290,6 +291,9 @@ class BrowserTests(unittest.TestCase):
                 with self.page.expect_download() as got:
                     self.page.locator(f'a[download][href$="{name}.{ext}"]').click()
                 self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets' / group / f'{name}.{ext}').read_bytes())
+        with self.page.expect_download() as got:
+            self.page.locator('a[download][href$="gestures/recipes.json"]').click()
+        self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets/gestures/recipes.json').read_bytes())
         self.assertEqual(self.errors, [])
 
 if __name__=='__main__':

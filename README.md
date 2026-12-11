@@ -9,10 +9,17 @@
 [鐘の実録試聴](bells.html)ではハンドベル、飛騨の里の釣鐘、チューブラーベルの一打を同じ音量基準で比較できます。3音とも作曲室の音色一覧から演奏できます。[オフライン試聴室（ZIP）](examples/recorded-bells-audition.zip)は展開して `bells.html` を開くと使えます。[録音クレジット](assets/bells/CREDITS.md)
 
 [上昇する元音の試聴](rise.html)では、打音のない上昇音を3種類、同じ長さ・平均音量で単独比較できます。同じ試聴ページで、弓で擦った金属筒・シンバルと、摩擦で鳴らしたワイングラスの実録も聴けます。鍵盤音色とは別のSE素材です。WAVと編集パラメータを保存できます。
+前触れの二音、短い頂点、固定音程と上昇音程の余韻も同じページで単独比較できます。余韻2種は音程以外の設定を共通にし、人工リバーブを使いません。生成するには `node scripts/render-gestures.mjs`。
 
 [技能の閃き・金属のピコーン↑](se-lab.html#metal-pikoon) は実録チューブラーベルの響きと上昇する電子音を重ねた効果音です。[試聴用WAV](examples/se/metal-pikoon.wav)
 
 [金属のピコーンとテレビ風電子音](cue-collection.html) で20種類を個別または連続で試聴できます。[オフライン試聴室とWAV一式](examples/metal-tv-20.zip)。音源の再生成は NumPy・SciPy のある Python で `python scripts/render-cue-collection.py` を実行します。
+
+[M01 真鍮の鈴のピコーン↑](brass-pikoon.html) では、原音と10通りのアレンジを聴き比べられます。[個別WAVとオフライン試聴室](examples/brass-pikoon-10.zip)。再生成は `python scripts/render-brass-variations.py`。
+
+[軽く高い真鍮のピコーン↑](brass-light.html) には、M01と各10案の全音上げ、M01の変更前後を続けたWAVがあります。[残響が昇るM01](examples/se/brass-light/M01-rising-room.wav) と [前回との比較WAV](examples/se/brass-light/M01-room-compare.wav) も試聴できます。[個別WAV一式](examples/brass-light.zip)
+
+[軽10の5番「高く抜ける」のアレンジ10種](brass-l05.html)では、ADVの技能閃き音に [02「小さなピ」](examples/se/brass-l05/L05-02.wav) を暫定採用しました（2026-12-11）。ほかの9案も番号・編集内容・個別WAVを保存しています。[連続WAV](examples/se/brass-l05/L05-compare.wav)・[個別WAVとオフライン試聴ページ](examples/brass-l05.zip)。
 
 ## まず使う
 
