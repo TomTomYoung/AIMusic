@@ -277,10 +277,11 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('a[href="./rise.html"]').click()
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
-        self.assertEqual(self.page.locator('audio').count(), 10)
+        self.assertEqual(self.page.locator('audio').count(), 13)
         entries = [('rise', n) for n in ('sine-rise', 'bright-rise', 'metal-fm-rise')]
         entries += [('gestures', n) for n in ('soft-two-notes', 'top-short', 'tail-fixed', 'tail-rising')]
         entries += [('friction', n) for n in ('bowed-cylinder', 'bowed-cymbal', 'wine-glass-rim')]
+        entries += [('percussion', n) for n in ('triangle-open', 'triangle-muted', 'finger-cymbal')]
         for i, (group, name) in enumerate(entries):
             player = self.page.locator('audio').nth(i)
             player.evaluate('(audio) => audio.play()')
@@ -302,10 +303,12 @@ class BrowserTests(unittest.TestCase):
                             with tab.expect_download(timeout=7000) as got:
                                 tab.locator(f'a[download][href="./{rel}"]').click()
                             self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
-                if group == 'gestures':
+                auxiliary = {'gestures': 'recipes.json', 'percussion': 'sources.json'}.get(group)
+                if auxiliary:
+                    rel = f'assets/{group}/{auxiliary}'
                     with tab.expect_download(timeout=7000) as got:
-                        tab.locator('a[download][href="./assets/gestures/recipes.json"]').click()
-                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets/gestures/recipes.json').read_bytes())
+                        tab.locator(f'a[download][href="./{rel}"]').click()
+                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
             finally:
                 tab.close()
         self.assertEqual(self.errors, [])

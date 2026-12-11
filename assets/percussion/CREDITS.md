@@ -1,0 +1,7 @@
+# 金属打楽器の実録
+
+トライアングル2本は [Virtuosity Drums](https://versilian-studios.com/virtuosity-drums/)（Versilian Studios / Karoryfer Samples、演奏 Austin McMahon）、CC0。上流リポジトリの同じ Triangle1、近接マイクの WAV を使用。開放・ミュートの区別は上流の SFZ マッピングに従う。配布 WAV の減衰末尾は短縮しない。
+
+フィンガーシンバルは [Luc Henrion – Finger cymbals.WAV](https://freesound.org/people/Luc%20Henrion/sounds/439616/)、CC0。ファイル名が WAV でも、使用した取得元は公開 HQ MP3 プレビュー。冒頭の無音を取り、約5.6秒の減衰を使う。後段の環境音を避けるため最後の80 msのみフェード。作者は無編集・エフェクトなしと記載しているが、録音環境の反射を取り除いたという意味ではない。
+
+全素材は追加リバーブ、EQ、ピッチ操作なし。32 kHz・モノラル・16-bit PCM。打音から40 msのピークをそろえ、全体の平均音量はそろえない。切り出しの座標はFFmpegで変換した後の32 kHzフレーム。入力の取得先・指紋・座標は `sources.json`、出力の指紋とゲインは `rendered.json`。FFmpegの版によって変換時の端数が異なる可能性がある。

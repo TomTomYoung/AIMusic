@@ -1,0 +1,23 @@
+{
+  "sampleRate": 32000,
+  "files": {
+    "triangle-open": {
+      "frames": 139721,
+      "onsetPeakBefore": 415,
+      "gain": 18.949397590361446,
+      "wavSha256": "fccea3e8e3f3b0214be50d343eae028218be8eae4470cc84d0c91346981f22cf"
+    },
+    "triangle-muted": {
+      "frames": 44615,
+      "onsetPeakBefore": 914,
+      "gain": 8.603938730853391,
+      "wavSha256": "3aaec3de1ab8c9b1e677e3443487c5018cccf3c61c3243e23d3adb6073d81812"
+    },
+    "finger-cymbal": {
+      "frames": 180247,
+      "onsetPeakBefore": 7451,
+      "gain": 1.0554288015031539,
+      "wavSha256": "92d4c3b16a00214be4d318dfe2c8b7dd02c2a5433fc98e50c8ec4dffbae55394"
+    }
+  }
+}
