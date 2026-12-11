@@ -1,4 +1,5 @@
 /** Versioned score model. Pure, detached, atomic and independent of audio/DOM. */
+import {BELL_SAMPLES} from './bell-samples.mjs';
 export const VERSION = '0.1.0';
 export const PPQ = 480;
 export const LIMITS = Object.freeze({ tracks: 8, notes: 4096, bars: 32, seconds: 180,
@@ -8,7 +9,8 @@ export const INSTRUMENTS = Object.freeze({
   flute: { name: 'フルート', midi: 73 }, pulse: { name: 'パルス', midi: 80 },
   pad: { name: 'パッド', midi: 89 }, bass: { name: 'ベース', midi: 38 },
   kick: { name: 'キック', drum: 36 }, snare: { name: 'スネア', drum: 38 },
-  hat: { name: 'ハイハット', drum: 42 }
+  hat: { name: 'ハイハット', drum: 42 },
+  ...Object.fromEntries(Object.entries(BELL_SAMPLES).map(([id,{name,midi}])=>[id,{name,midi}]))
 });
 export class MusicError extends Error {
   constructor(code, message) { super(message); this.name = 'MusicError'; this.code = code; }

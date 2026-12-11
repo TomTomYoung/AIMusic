@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {MusicCore,blankProject,newTrack,validateProject,totalTicks,INSTRUMENTS,scoreSeconds}from'../src/core.mjs';
 import {compose}from'../src/compose.mjs';import{createAgent,executeJob}from'../src/agent.mjs';
-import{renderPCM,encodeWAV,encodeMIDI,frequency}from'../src/audio.mjs';
+import{renderPCM,renderProjectPCM,encodeWAV,encodeMIDI,frequency}from'../src/audio.mjs';
 const fixture=()=>{const p=blankProject('test');p.bars=1;p.tempo=120;p.tracks=[newTrack('t')];p.tracks[0].notes=[{id:'n',pitch:69,start:0,duration:480,velocity:100}];return p;};
 const input=(commands,extra={})=>({projectId:'test',expectedRevision:0,operationId:'op',commands,...extra});
 const update=changes=>({type:'project.update',changes});
@@ -34,7 +34,7 @@ test('WAV contains actual finite stereo PCM of correct length',()=>{const p=fixt
 test('loop is exact bars, tail adds release space',()=>{const p=fixture();assert.equal(renderPCM(p,{mode:'loop'}).report.seconds,2);assert.equal(renderPCM(p,{mode:'tail'}).report.seconds,2.5);});
 test('repeatable PCM/WAV with seeded noise',()=>{const p=fixture();p.tracks[0].instrument='snare';p.tracks[0].notes[0].pitch=38;assert.deepEqual(encodeWAV(renderPCM(p)),encodeWAV(renderPCM(p)));});
 test('mute, solo, pan and zero master respected',()=>{const p=fixture();p.tracks[0].pan=-1;let pcm=renderPCM(p);assert(pcm.right.every(v=>v===0));p.tracks[0].mute=true;assert(renderPCM(p).report.silent);p.tracks[0].mute=false;p.master=0;assert(renderPCM(p).report.silent);p.master=.65;p.tracks.push({...newTrack('s'),solo:true});assert(renderPCM(p).report.silent);});
-for(const instrument of Object.keys(INSTRUMENTS))test(`synth ${instrument} creates finite non-silent samples`,()=>{const p=fixture();p.tracks[0].instrument=instrument;p.tracks[0].notes[0].pitch=INSTRUMENTS[instrument].drum??69;const a=renderPCM(p);assert(!a.report.silent);assert(a.left.every(Number.isFinite));});
+for(const instrument of Object.keys(INSTRUMENTS))test(`instrument ${instrument} creates finite non-silent samples`,async()=>{const p=fixture();p.tracks[0].instrument=instrument;p.tracks[0].notes[0].pitch=INSTRUMENTS[instrument].drum??69;const a=await renderProjectPCM(p);assert(!a.report.silent);assert(a.left.every(Number.isFinite));});
 test('resource guard rejects expensive score before rendering',()=>{const p=fixture();p.bars=32;p.tempo=60;p.tracks[0].notes=Array.from({length:88},(_,i)=>({id:'n'+i,pitch:21+i,start:0,duration:60000,velocity:127}));assert.throws(()=>renderPCM(p,{sampleRate:48000}),{code:'RESOURCE_LIMIT'});});
 test('MIDI has format 1 header, PPQ 480, tempo track and valid ending',()=>{const b=encodeMIDI(fixture());assert.equal(new TextDecoder().decode(b.slice(0,4)),'MThd');assert.equal(b[9],1);assert.equal(b[11],2);assert.equal(b[12]*256+b[13],480);assert.deepEqual([...b.slice(-3)],[255,47,0]);});
 test('MIDI rejects ambiguous overlap across drum tracks',()=>{const p=fixture();p.tracks[0].instrument='kick';p.tracks[0].notes[0].pitch=36;p.tracks.push({...structuredClone(p.tracks[0]),id:'second',notes:[{...p.tracks[0].notes[0],id:'another'}]});assert.throws(()=>encodeMIDI(p),{code:'MIDI_OVERLAP'});});

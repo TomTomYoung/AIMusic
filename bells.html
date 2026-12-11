@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
+<title>鐘の実録を聴き比べる | AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a></nav></header>
+<main>
+<h1>鐘の実録を聴き比べる</h1>
+<p>一打ずつ、録音時の高さで8秒間。打ち始めの音量をそろえ、録音に含まれる自然な響きを残しています。追加のリバーブはありません。</p>
+<section class="sequence" aria-label="3音の連続試聴">
+<div><h2>3音を続けて聴く</h2><p>ハンドベル → 釣鐘 → チューブラーベル</p></div>
+<audio controls preload="none" aria-label="3音を続けて聴く" src="./assets/bells/three-bells.wav"></audio>
+<a href="./assets/bells/three-bells.wav" download>比較WAVを保存</a>
+</section>
+<article>
+<div><h2>ハンドベル</h2><p>古い手振りの鐘をAKG Perception 200で近接収録。</p><p class="credit"><a href="https://freesound.org/people/John_Sauter/sounds/148609/">hand_bell · John_Sauter</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div>
+<audio controls preload="none" aria-label="ハンドベル" src="./assets/bells/handbell.wav"></audio>
+<a href="./assets/bells/handbell.wav" download>WAVを保存</a>
+</article>
+<article>
+<div><h2>釣鐘</h2><p>飛騨の里で撞いた梵鐘をZoom H4nで屋外収録。</p><p class="credit"><a href="https://freesound.org/people/Vurca/sounds/397352/">Montbell (Bonshō) von Japan · Vurca</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p></div>
+<audio controls preload="none" aria-label="釣鐘" src="./assets/bells/temple-bell.wav"></audio>
+<a href="./assets/bells/temple-bell.wav" download>WAVを保存</a>
+</article>
+<article>
+<div><h2>チューブラーベル</h2><p>管弦楽用の鐘。VCSL「Tubular Bells 2」のC4の一打。</p><p class="credit"><a href="https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_C4_v2_1.wav">Tubular Bells 2 · Versilian Studios / VCSL</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p></div>
+<audio controls preload="none" aria-label="チューブラーベル" src="./assets/bells/tubular-bell.wav"></audio>
+<a href="./assets/bells/tubular-bell.wav" download>WAVを保存</a>
+</article>
+<p class="fine">単音は抜粋・モノラル化・音量調整・端のフェードを施したWAVです。<a href="./assets/bells/CREDITS.md">出典と編集内容</a></p>
+</main>
+<script src="./src/bells-preview.js" defer></script>
+</body></html>

@@ -1,5 +1,5 @@
 import { MusicCore,VERSION,PPQ,LIMITS,COMMANDS,INSTRUMENTS,MusicError,record,check } from './core.mjs';
-import { renderPCM,encodeWAV,encodeMIDI,RENDER_VERSION } from './audio.mjs';
+import { renderProjectPCM,encodeWAV,encodeMIDI,RENDER_VERSION } from './audio.mjs';
 import { compose } from './compose.mjs';
 export function executeJob(job) {
   record(job,['format','version','project','batches'],['render']);
@@ -11,7 +11,7 @@ export function executeJob(job) {
   return {project:core.getProject(),options:job.render??{}};
 }
 /** Adapter boundary: renderer may be a Worker, Node or an injected test double. */
-export function createAgent({project=compose(),onChange=()=>{},renderer=async(p,o)=>renderPCM(p,o)}={}) {
+export function createAgent({project=compose(),onChange=()=>{},renderer=renderProjectPCM}={}) {
   const core=new MusicCore(project);
   const changed=f=>{const s=f();if(!s.replayed)onChange(s);return s;};
   async function render(options={}) {

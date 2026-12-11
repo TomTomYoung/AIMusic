@@ -237,6 +237,42 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         self.assertEqual(self.errors,[])
 
+    def test_19_recorded_bell_audition_and_downloads(self):
+        self.page.locator('a[href="./bells.html"],a[href="bells.html"]').first.click()
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), 4)
+        for i, name in enumerate(['three-bells', 'handbell', 'temple-bell', 'tubular-bell']):
+            player = players.nth(i)
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(self.page.locator('audio').evaluate_all(
+                '(list) => list.filter(audio => !audio.paused).length'), 1)
+            with self.page.expect_download() as got:
+                self.page.locator(f'a[download][href$="{name}.wav"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets/bells' / (name+'.wav')).read_bytes())
+        players.first.evaluate('(audio) => audio.volume = 0.375')
+        wait(self.page, '() => [...document.querySelectorAll("audio")].every(a => a.volume === 0.375)')
+        self.page.set_viewport_size({'width':390,'height':800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        self.assertEqual(self.errors, [])
+
+    def test_20_recorded_bells_render_in_score_worker(self):
+        self.new()
+        self.click_note()
+        fingerprints = set()
+        for instrument in ['handbell', 'templeBell', 'tubularBell']:
+            self.page.locator('#instrument').select_option(instrument)
+            self.page.locator('#applyTrack').click()
+            self.assertEqual(self.page.evaluate('() => musicAgent.getProject().tracks[0].instrument'), instrument)
+            with self.page.expect_download(timeout=30000) as got:
+                self.page.locator('#saveWav').click()
+            with wave.open(str(got.value.path()), 'rb') as wav:
+                data = wav.readframes(wav.getnframes())
+            self.assertTrue(any(data))
+            fingerprints.add(hashlib.sha256(data).hexdigest())
+        self.assertEqual(len(fingerprints), 3)
+        self.assertEqual(self.errors, [])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)

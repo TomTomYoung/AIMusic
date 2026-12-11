@@ -1,12 +1,48 @@
 import { validateProject, audibleTracks, scoreSeconds, PPQ, number, check, INSTRUMENTS } from './core.mjs';
-export const RENDER_VERSION = 'pcm-synth/1';
-export const RELEASE = Object.freeze({pluck:.12,bell:.45,flute:.06,pulse:.035,pad:.3,bass:.07,kick:.12,snare:.12,hat:.05});
+import { BELL_SAMPLES, loadBellSamples } from './bell-samples.mjs';
+export const RENDER_VERSION = 'pcm-synth/2';
+export const RELEASE = Object.freeze({pluck:.12,bell:.45,flute:.06,pulse:.035,pad:.3,bass:.07,kick:.12,snare:.12,hat:.05,handbell:.22,templeBell:.22,tubularBell:.22});
 const TAU=Math.PI*2;
 export const frequency = pitch => 440*2**((pitch-69)/12);
 function seed(text) { let h=2166136261; for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619); return h>>>0||1; }
 function blep(t,dt) { if(t<dt){t/=dt;return t+t-t*t-1;} if(t>1-dt){t=(t-1)/dt;return t*t+t+t+1;} return 0; }
+/** Load only recordings actually played by this score, in the worker or in Node. */
+export async function renderProjectPCM(project, options={}) {
+  const p = validateProject(project);
+  const bank = await loadBellSamples(audibleTracks(p));
+  return renderPCM(p,options,bank);
+}
+
+function mixBell(event, recording, ctx) {
+  const {t,n,gate,release,length} = event;
+  const {sampleRate,frames,begin,gl,gr,left,right,mode} = ctx;
+  const step = recording.sampleRate / sampleRate * 2 ** ((n.pitch-BELL_SAMPLES[t.instrument].root)/12);
+  const source = recording.samples;
+  const areaAt = position => {
+    const cell = Math.floor(position);
+    return recording.integral[cell] + (position - cell) * (source[cell] ?? 0);
+  };
+  const count = Math.min(length,Math.ceil(source.length/step));
+  for (let i=0;i<count;i++) {
+    const position = i*step, first = Math.floor(position);
+    let value;
+    if (step > 1) {
+      // Average the covered source interval when pitching up or downsampling.
+      const end = Math.min(position+step,source.length);
+      value = (areaAt(end)-areaAt(position)) / step;
+    } else {
+      const next = source[Math.min(first+1,source.length-1)];
+      value = source[first]+(next-source[first])*(position-first);
+    }
+    const j = mode === 'loop' ? (begin+i)%frames : begin+i;
+    if (j >= frames) break;
+    const gain = Math.max(0,Math.min(1,(gate+release-i/sampleRate)/release));
+    left[j] += gl * gain * value;
+    right[j] += gr * gain * value;
+  }
+}
 /** Render exactly the same score in browser and Node; no wall clock or random source. */
-export function renderPCM(project,{sampleRate=22050,mode='tail'}={}) {
+export function renderPCM(project,{sampleRate=22050,mode='tail'}={}, recordings={}) {
   const p=validateProject(project); check([22050,44100,48000].includes(sampleRate),'INVALID_INPUT','sampleRate: 22050 / 44100 / 48000');
   check(['tail','loop'].includes(mode),'INVALID_INPUT','mode: tail / loop');
   const body=scoreSeconds(p),tracks=audibleTracks(p),events=[]; let work=0;
@@ -17,9 +53,16 @@ export function renderPCM(project,{sampleRate=22050,mode='tail'}={}) {
   check(work<=40000000,'RESOURCE_LIMIT','同時発音・音の長さがレンダー上限を超えています。曲を短くするかノートを減らしてください');
   const bodyFrames=Math.round(body*sampleRate),frames=bodyFrames+(mode==='tail'?Math.ceil(.5*sampleRate):0);
   const left=new Float32Array(frames),right=new Float32Array(frames);
-  for(const {t,n,gate,release,length} of events) {
+  for(const event of events) {
+    const {t,n,gate,release,length}=event;
     const f=frequency(n.pitch),begin=Math.round(n.start/PPQ*60/p.tempo*sampleRate),g=.26*t.volume*n.velocity/127*p.master;
     const gl=g*Math.cos((t.pan+1)*Math.PI/4),gr=g*Math.sin((t.pan+1)*Math.PI/4);
+    if (Object.hasOwn(BELL_SAMPLES,t.instrument)) {
+      const recording = recordings[t.instrument];
+      check(recording,'MISSING_RECORDING','実録音源を含む原稿は renderProjectPCM で読み込んでください。');
+      mixBell(event,recording,{sampleRate,frames,begin,gl,gr,left,right,mode});
+      continue;
+    }
     let rng=seed(`${p.id}:${t.id}:${n.id}`),previousNoise=0;
     for(let i=0;i<length;i++){
       const time=i/sampleRate,phase=time*f,attack=t.instrument==='pad'?.045:.004;

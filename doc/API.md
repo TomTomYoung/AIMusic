@@ -93,3 +93,7 @@ CLIはJSONが2MB以下か確認し、検証と音声生成を終えてから新�
 MusicErrorのcodeとmessageを確認します。REVISION_CONFLICTは状態を読み直す、NOTE_OVERLAPは同音の重複を解消する、OUT_OF_BOUNDSはノート長または曲長を直す、RESOURCE_LIMITは長さ・ノート数・重なり・サンプルレートを下げる、MIDI_OVERLAPは打楽器の重複を整理する、PUBLISH_UNAVAILABLEは別のGitHub連携へ成果物を渡す、という切り分けです。
 
 失敗時に自動で制限を外したり、不正ノートを無断削除して成功扱いにしたりしません。
+
+## 実録の鐘
+
+トラックの `instrument` に `handbell`、`templeBell`、`tubularBell` を指定できます。原音の鍵盤位置は順に85、48、60です。作曲室・Worker・エージェント・CLIは発音するトラックのWAVだけを読み込みます。Nodeで音声モジュールを直接使う場合は `await renderProjectPCM(project, options)` を呼びます。WAVは実録から再生し、MIDIでは対応するGM音色を指定します。[録音の出典と加工](../assets/bells/CREDITS.md)。
