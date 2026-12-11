@@ -135,6 +135,40 @@ def make_page(rows, reel, offline=False):
     return '\n'.join(blocks)+'\n'
 
 
+def rising_room(reference):
+    # Feed only the sustained high bell to the late field. Keep the original track
+    # at unity, including its attack, pitch curve and early reflections.
+    base=reference.astype(np.float64)/32768
+    send=base[round(.225*RATE):round(.625*RATE)].copy()
+    t=np.arange(len(send))/RATE
+    send*=ease(t/.055)*ease((.4-t)/.14)
+    send=signal.sosfilt(signal.butter(3,[880,6400],fs=RATE,btype='bandpass',output='sos'),send)
+
+    ir_time=clock(2.15)
+    noise=np.random.default_rng(831).standard_normal(len(ir_time))
+    impulse=signal.sosfilt(signal.butter(2,5200,fs=RATE,output='sos'),noise)
+    impulse*=ease(ir_time/.044)*np.exp(-ir_time/.64)
+    field=signal.fftconvolve(send,impulse/np.linalg.norm(impulse))
+
+    # Sweep the read speed continuously up a perfect fifth on the wet return only.
+    t=clock(1.37)
+    semitones=7*ease((t-.10)/.92)
+    position=np.cumsum(2**(semitones/12))-1
+    wet=np.interp(position,np.arange(len(field)),field,right=0)
+    # Smooth local energy variation in the diffuse field while leaving its fine
+    # metallic beating intact. Give the echo a single bloom and a fading endpoint.
+    energy=signal.fftconvolve(wet**2,np.ones(round(.085*RATE))/round(.085*RATE),mode='same')
+    texture=wet/np.sqrt(np.maximum(energy,.000035))
+    wet=texture*.109*ease(t/.205)*np.exp(-np.maximum(t-.205,0)/.48)*ease((1.37-t)/.22)
+    start=round(.43*RATE)
+    result=np.zeros(max(len(base),start+len(wet)))
+    result[:len(base)]=base
+    result[start:start+len(wet)]+=wet
+    if np.max(np.abs(result))>=1:
+        raise ValueError('Rising reverb exceeds PCM headroom')
+    return np.rint(result*32768).astype('<i2')
+
+
 def light_edition(credit):
     out=ROOT/'examples/se/brass-light'
     out.mkdir(parents=True,exist_ok=True)
@@ -151,6 +185,9 @@ def light_edition(credit):
 
     add('M01-light.wav',reference,'M01 真鍮の鈴・軽く高い版')
     add('M01-before-after.wav',np.concatenate([original,gap,reference]),'M01 変更前 → 変更後')
+    rising=rising_room(reference)
+    add('M01-rising-room.wav',rising,'M01 軽い真鍮・上昇する残響')
+    add('M01-room-compare.wav',np.concatenate([reference,gap,rising]),'M01 軽い真鍮 → 上昇する残響')
     sections=[]
     rows=[]
     for i,version in enumerate(VERSIONS,1):
@@ -162,7 +199,8 @@ def light_edition(credit):
         sections.append(pcm)
         rows.append((code+' '+version.name,filename))
     add('L01-L10.wav',np.concatenate(sections),'真鍮の鈴・軽く高い10種')
-    players=[('M01 軽く高い版','M01-light.wav'),('M01 変更前 → 変更後','M01-before-after.wav'),
+    players=[('M01 残響が昇る版','M01-rising-room.wav'),('残響の比較　前回 → 今回','M01-room-compare.wav'),
+             ('M01 軽く高い版','M01-light.wav'),('M01 変更前 → 変更後','M01-before-after.wav'),
              ('L01〜L10 連続試聴','L01-L10.wav'),*rows]
     def page(offline):
         folder='' if offline else './examples/se/brass-light/'
