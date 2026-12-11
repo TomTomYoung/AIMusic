@@ -1,0 +1,123 @@
+{
+  "model": "aimusic-effect/1",
+  "sampleRate": 32000,
+  "presets": [
+    {
+      "id": "fall",
+      "name": "下降",
+      "description": "高い位置から1オクターブ下がります。",
+      "peak": 0.23,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 900, "type": "tone", "pitch": [[0, 880], [900, 440]], "level": [[0, 0], [38, 1], [786, 1], [900, 0]], "colour": [[0, 0.38], [900, 0.38]]}
+      ]
+    },
+    {
+      "id": "rise-hold",
+      "name": "上昇して保持",
+      "description": "前半で上がり、後半は頂点で音程を保ちます。",
+      "peak": 0.23,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 900, "type": "tone", "pitch": [[0, 440], [450, 880], [900, 880]], "level": [[0, 0], [38, 1], [786, 1], [900, 0]], "colour": [[0, 0.38], [900, 0.38]]}
+      ]
+    },
+    {
+      "id": "bounce",
+      "name": "落下と跳ね返り",
+      "description": "底に当たって跳ね、二度目は小さく弾みます。",
+      "peak": 0.23,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 900, "type": "tone", "pitch": [[0, 880], [390, 250], [570, 565], [730, 280], [830, 381], [900, 311]], "level": [[0, 0], [38, 1], [786, 1], [900, 0]], "colour": [[0, 0.38], [900, 0.38]]}
+      ]
+    },
+    {
+      "id": "two-step",
+      "name": "二段上昇",
+      "description": "中間の音を保ち、もう一段上がります。",
+      "peak": 0.23,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 900, "type": "tone", "pitch": [[0, 440], [290, 622], [480, 622], [770, 880], [900, 880]], "level": [[0, 0], [38, 1], [786, 1], [900, 0]], "colour": [[0, 0.38], [900, 0.38]]}
+      ]
+    },
+    {
+      "id": "brief-waver",
+      "name": "短い揺れ",
+      "description": "音の中ほどだけ上下に揺らします。",
+      "peak": 0.23,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 900, "type": "tone", "pitch": [[0, 660], [230, 660], [305, 704], [385, 614], [465, 685], [545, 660], [900, 660]], "level": [[0, 0], [38, 1], [786, 1], [900, 0]], "colour": [[0, 0.38], [900, 0.38]]}
+      ]
+    },
+    {
+      "id": "trembling",
+      "name": "速くなる震え",
+      "description": "音量を保ち、音程の揺れを毎秒2回から13回へ速めます。",
+      "peak": 0.23,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 900, "type": "tone", "pitch": [[0, 660], [900, 660]], "level": [[0, 0], [38, 1], [786, 1], [900, 0]], "colour": [[0, 0.38], [900, 0.38]], "vibrato": {"fromHz": 2, "toHz": 13, "cents": 81}}
+      ]
+    },
+    {
+      "id": "high-steady",
+      "name": "高音の保持",
+      "description": "1320 Hzの細い持続音。うなりを生む別音を重ねていません。",
+      "peak": 0.17,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 1500, "type": "tone", "pitch": [[0, 1320], [1500, 1320]], "level": [[0, 0], [115, 1], [1290, 1], [1500, 0]], "colour": [[0, 0.05], [1500, 0.05]]}
+      ]
+    },
+    {
+      "id": "colour-open",
+      "name": "倍音が開く",
+      "description": "基音を660 Hzに保ち、倍音だけを増やします。",
+      "peak": 0.25,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 900, "type": "tone", "pitch": [[0, 660], [900, 660]], "level": [[0, 0], [38, 1], [786, 1], [900, 0]], "colour": [[0, 0], [900, 1]]}
+      ]
+    },
+    {
+      "id": "reverse-bloom",
+      "name": "逆再生風の膨らみ",
+      "description": "余韻のような小さな音から膨らみ、頂点で止まります。",
+      "peak": 0.22,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 660, "type": "fm", "pitch": [[0, 784], [660, 784]], "level": [[0, 0], [392, 0.18], [632, 0.95], [660, 0]], "colour": [[0, 0.05], [660, 0.92]]}
+      ]
+    },
+    {
+      "id": "peak-cut",
+      "name": "頂点で止める",
+      "description": "最後の12 msで消える上昇音です。",
+      "peak": 0.21,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 512, "type": "tone", "pitch": [[0, 660], [512, 1320]], "level": [[0, 0], [60, 1], [500, 1], [512, 0]], "colour": [[0, 0.14], [512, 0.14]]}
+      ]
+    },
+    {
+      "id": "peak-thin",
+      "name": "頂点で細く消える",
+      "description": "同じ出だしから、頂点の音程で倍音と音量が細くなります。",
+      "peak": 0.21,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 940, "type": "tone", "pitch": [[0, 660], [512, 1320], [940, 1320]], "level": [[0, 0], [60, 1], [500, 1], [940, 0]], "colour": [[0, 0.14], [500, 0.14], [940, 0]]}
+      ]
+    },
+    {
+      "id": "fm-reference",
+      "name": "FMの持続",
+      "description": "330 Hzの搬送波を周波数比√2で変調します。",
+      "peak": 0.21,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 600, "type": "fm", "pitch": [[0, 330], [600, 330]], "level": [[0, 0], [48, 1], [537, 1], [600, 0]], "colour": [[0, 0.55], [600, 0.55]]}
+      ]
+    },
+    {
+      "id": "ring-reference",
+      "name": "リング変調の持続",
+      "description": "330 Hzと231 Hzを掛け合わせ、差と和にあたる99 Hzと561 Hzを鳴らします。",
+      "peak": 0.29,
+      "voices": [
+        {"offsetMs": 0, "durationMs": 600, "type": "ring", "pitch": [[0, 330], [600, 330]], "level": [[0, 0], [48, 1], [537, 1], [600, 0]], "colour": [[0, 1], [600, 1]], "ratio": 0.7}
+      ]
+    }
+  ]
+}

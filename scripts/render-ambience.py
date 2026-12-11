@@ -80,7 +80,7 @@ def mix_clip(samples, mode, start, length, edge, fade_out=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments', 'movement'), default='ambience')
+    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments', 'movement', 'orchestra'), default='ambience')
     parser.add_argument('--cache', type=Path, required=True)
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
@@ -98,7 +98,7 @@ def main():
         clip, seam, input_peak = mix_clip(samples, source['mode'], source['startFrame'],
                                          source['lengthFrames'], source['edgeFrames'], source.get('fadeOutFrames'))
         db = source['gainDb']
-        if not isinstance(db, (int, float)) or not -36 <= db <= (42 if args.bank == 'instruments' else 25):
+        if not isinstance(db, (int, float)) or not -36 <= db <= (42 if args.bank in ('instruments', 'orchestra') else 25):
             raise ValueError('Gain out of range')
         gain = 10 ** (db/20)
         if max(map(abs, clip)) * gain > .94:

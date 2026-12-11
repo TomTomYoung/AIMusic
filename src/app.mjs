@@ -1,3 +1,4 @@
+import { RECORDED_INSTRUMENTS } from './recorded-samples.mjs';
 import { createAgent } from './agent.mjs';
 import { save } from './download.mjs';
 import { blankProject,newTrack,validateProject,totalTicks,PPQ,INSTRUMENTS,MusicError } from './core.mjs';
@@ -49,6 +50,21 @@ async function play(){
 function checkAudio(){if(context.state!=='running')throw new MusicError('AUDIO_SUSPENDED','ブラウザが再生を許可していません。再生ボタンをもう一度押してください');}
 const clock=seconds=>`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
 const pitchName=p=>['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][p%12]+(Math.floor(p/12)-1);
+function updateInstrumentHint() {
+  const id = $('instrument').value;
+  const {drum} = INSTRUMENTS[id];
+  const samples = RECORDED_INSTRUMENTS[id];
+  const hint = $('instrumentHint');
+  if (drum) {
+    hint.textContent = '固定の打楽器です。' + pitchName(drum) + '（MIDI ' + drum + '）の行で鳴らせます。';
+  } else if (samples) {
+    const roots = [...new Set(samples.takes.map(take => take.root))];
+    hint.textContent = '原速の鍵盤　' + roots.map(n => pitchName(n) + '（' + n + '）').join('、');
+  } else {
+    hint.textContent = '';
+  }
+}
+
 function refresh(){
   const p=agent.getProject(),s=agent.getState();if(!p.tracks.some(t=>t.id===trackId)){trackId=p.tracks[0]?.id??null;noteId=null;}
   $('title').value=p.title;$('tempo').value=p.tempo;$('meter').value=p.beatsPerBar;$('bars').value=p.bars;$('master').value=p.master;
@@ -57,12 +73,17 @@ function refresh(){
   $('trackList').replaceChildren(...p.tracks.map(t=>{
     const card=document.createElement('div');card.className='track'+(t.id===trackId?' selected':'');
     const main=document.createElement('button');main.className='track-main';const name=document.createElement('b'),sub=document.createElement('small');name.textContent=t.name;sub.textContent=`${INSTRUMENTS[t.instrument].name} · ${t.notes.length} notes`;main.append(name,sub);
-    main.onclick=()=>{trackId=t.id;noteId=null;drag=null;if(INSTRUMENTS[t.instrument].drum)$('range').value='24';else if($('range').value==='24')$('range').value='48';refresh();};
+    main.onclick=()=>{trackId=t.id;noteId=null;drag=null;if(!INSTRUMENTS[t.instrument].drum && $('range').value==='24')$('range').value='48';refresh();};
     const actions=document.createElement('div');actions.className='track-actions';for(const [key,label]of[['mute','M'],['solo','S']]){const btn=document.createElement('button');btn.textContent=label;btn.classList.toggle('active',t[key]);btn.setAttribute('aria-label',`${t.name} ${key}`);btn.setAttribute('aria-pressed',String(t[key]));btn.onclick=()=>attempt(()=>batch([{type:'track.update',trackId:t.id,changes:{[key]:!t[key]}}]));actions.append(btn);}card.append(main,actions);return card;
   }));
   const t=track();$('rollTitle').textContent=t?.name??'トラックを追加してください';$('noteCount').textContent=`${t?.notes.length??0} NOTES`;
   for(const[k,v]of Object.entries({trackName:t?.name??'',instrument:t?.instrument??'pluck',volume:t?.volume??.55,pan:t?.pan??0}))$(k).value=v;
   for(const k of['applyTrack','removeTrack'])$(k).disabled=!t;
+  const drum = INSTRUMENTS[t?.instrument]?.drum;
+  if (drum && (drum < Number($('range').value) || drum >= Number($('range').value) + 36)) {
+    $('range').value = drum < 60 ? '24' : '48';
+  }
+  updateInstrumentHint();
   updateInspector();drawRoll();
 }
 function updateInspector(){const n=note();$('selectedNote').textContent=n?`${pitchName(n.pitch)} · ${n.id}`:'音符を選んでください。';for(const[k,v]of Object.entries({pitch:n?.pitch??60,velocity:n?.velocity??96,start:(n?.start??0)/PPQ,duration:(n?.duration??240)/PPQ}))$(k).value=v;for(const k of['applyNote','deleteNote','duplicateNote'])$(k).disabled=!n;}
@@ -70,7 +91,25 @@ const canvas=$('pianoRoll'),WIDTH=1050,HEIGHT=468,LEFT=62,TOP=30,ROW=12;
 function geometry(){const p=agent.getProject(),start=(Number($('viewBar').value)-1)*p.beatsPerBar*PPQ;return{p,start,span:4*p.beatsPerBar*PPQ,low:Number($('range').value),snap:Number($('snap').value)};}
 function drawRoll(seconds=null){
   const x=canvas.getContext('2d'),g=geometry(),t=track();x.clearRect(0,0,WIDTH,HEIGHT);x.fillStyle='#101a25';x.fillRect(0,0,WIDTH,HEIGHT);
-  for(let r=0;r<36;r++){const pitch=g.low+35-r,y=TOP+r*ROW,black=[1,3,6,8,10].includes(pitch%12);x.fillStyle=black?'#141e2a':'#1b2835';x.fillRect(LEFT,y,WIDTH-LEFT,ROW);x.fillStyle=black?'#101722':'#273545';x.fillRect(0,y,LEFT-1,ROW);if(pitch%12===0||[36,38,42,46].includes(pitch)&&INSTRUMENTS[t?.instrument]?.drum){x.fillStyle='#b2c0ce';x.font='10px monospace';x.fillText(INSTRUMENTS[t?.instrument]?.drum?({36:'KICK',38:'SNARE',42:'HAT',46:'OPEN'}[pitch]??pitchName(pitch)):pitchName(pitch),5,y+10);}x.strokeStyle='#2b3948';x.beginPath();x.moveTo(LEFT,y+.5);x.lineTo(WIDTH,y+.5);x.stroke();}
+  const drum = INSTRUMENTS[t?.instrument]?.drum;
+  for (let r = 0; r < 36; r++) {
+    const pitch = g.low + 35 - r, y = TOP + r * ROW;
+    const black = [1,3,6,8,10].includes(pitch % 12);
+    x.fillStyle = pitch === drum ? '#284a46' : black ? '#141e2a' : '#1b2835';
+    x.fillRect(LEFT, y, WIDTH - LEFT, ROW);
+    x.fillStyle = black ? '#101722' : '#273545';
+    x.fillRect(0, y, LEFT, ROW);
+    if (pitch % 12 === 0 || pitch === drum) {
+      x.fillStyle = pitch === drum ? '#95efd4' : '#b2c0ce';
+      x.font = '10px monospace';
+      x.fillText(pitch === drum ? pitchName(pitch) + ' ' + pitch : pitchName(pitch), 5, y + 10);
+    }
+    x.strokeStyle = '#2b3948';
+    x.beginPath();
+    x.moveTo(LEFT, y + .5);
+    x.lineTo(WIDTH, y + .5);
+    x.stroke();
+  }
   for(let tick=0;tick<=g.span;tick+=g.snap){const at=LEFT+tick/g.span*(WIDTH-LEFT),bar=tick%(g.p.beatsPerBar*PPQ)===0;x.strokeStyle=bar?'#536679':tick%PPQ===0?'#374b5c':'#243343';x.beginPath();x.moveTo(at+.5,TOP);x.lineTo(at+.5,HEIGHT);x.stroke();if(bar){x.fillStyle='#afc3d2';x.font='11px monospace';x.fillText(String(Math.floor((g.start+tick)/(g.p.beatsPerBar*PPQ))+1),at+5,19);}}
   const past=LEFT+(totalTicks(g.p)-g.start)/g.span*(WIDTH-LEFT);if(past<WIDTH){x.fillStyle='#0c111dcc';x.fillRect(Math.max(LEFT,past),TOP,WIDTH,HEIGHT);}
   const draw=n=>{const y=TOP+(g.low+35-n.pitch)*ROW,at=LEFT+(n.start-g.start)/g.span*(WIDTH-LEFT),w=n.duration/g.span*(WIDTH-LEFT);if(y<TOP||y>=TOP+36*ROW||at+w<LEFT||at>WIDTH)return;x.save();x.beginPath();x.rect(LEFT,TOP,WIDTH-LEFT,HEIGHT-TOP);x.clip();x.fillStyle=n.id===noteId?'#efb772':'#73bca9';x.globalAlpha=(drag&&n.id===noteId)?0.7:0.48+n.velocity/254;x.fillRect(at+1,y+1,Math.max(2,w-2),ROW-2);x.fillStyle='#14222c';x.globalAlpha=1;if(w>30){x.font='9px monospace';x.fillText(pitchName(n.pitch),at+4,y+9);}x.restore();};
@@ -102,7 +141,18 @@ for(const type of['pointercancel','lostpointercapture'])canvas.addEventListener(
 canvas.addEventListener('contextmenu',e=>{e.preventDefault();const n=hit(point(e));if(n)attempt(()=>batch([{type:'notes.remove',trackId,noteIds:[n.id]}]));});
 async function attempt(f){try{await f();}catch(e){fail(e);}}
 const bind=(name,f)=>$(name).addEventListener('click',()=>attempt(f));
-for(const[k,v]of Object.entries(INSTRUMENTS))$('instrument').add(new Option(v.name,k));
+const instrumentGroups = new Map();
+for (const [id, instrument] of Object.entries(INSTRUMENTS)) {
+  const family = instrument.family ?? (RECORDED_INSTRUMENTS[id] ? '鐘・鍵盤・リズムの実録' : '合成音');
+  if (!instrumentGroups.has(family)) {
+    const group = document.createElement('optgroup');
+    group.label = family;
+    $('instrument').append(group);
+    instrumentGroups.set(family, group);
+  }
+  instrumentGroups.get(family).append(new Option(instrument.name, id));
+}
+$('instrument').onchange = updateInstrumentHint;
 bind('play',play);bind('stop',()=>{stop();cancelRender();status('停止しました。');});$('monitor').oninput=()=>{if(gain)gain.gain.value=Number($('monitor').value);};$('loop').onchange=()=>{stop();};
 bind('applyScore',()=>batch([{type:'project.update',changes:{title:$('title').value,tempo:Number($('tempo').value),beatsPerBar:Number($('meter').value),bars:Number($('bars').value),master:Number($('master').value)}}]));
 bind('addTrack',()=>{const t=newTrack(uid('track'),`トラック ${agent.getProject().tracks.length+1}`);batch([{type:'track.add',track:t}]);trackId=t.id;noteId=null;refresh();});

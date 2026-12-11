@@ -100,4 +100,18 @@ MusicErrorのcodeとmessageを確認します。REVISION_CONFLICTは状態を読
 
 ### 楽器の実録音色
 
-`grandPiano` はMIDI 36・60・84を中心に、その音符に最も近い鍵の録音を使います。ちょうど中間の音は低い側を選びます。ピアノと `marimba` はvelocity 1〜79で弱打、80〜127で強打です。木琴は `xylophoneSoft`・`xylophoneHard`、リコーダーは `altoRecorderShort`・`altoRecorderSustain`。木琴・マリンバ・リコーダーの原速はMIDI 72です。`recordedHatClosed` と `recordedHatOpen` は固定打楽器で音高は42と46、MIDI出力はチャンネル10です。WAVと試聴は実録を使い、MIDI出力は対応するGM音色・打楽器を指定します。吊りシンバル2種は試聴室で使える単発素材です。[原音と利用条件](../assets/instruments/CREDITS.md)
+`grandPiano` はMIDI 36・60・84を中心に、その音符に最も近い鍵の録音を使います。ちょうど中間の音は低い側を選びます。ピアノと `marimba` はvelocity 1〜79で弱打、80〜127で強打です。木琴は `xylophoneSoft`・`xylophoneHard`、リコーダーは `altoRecorderShort`・`altoRecorderSustain`。木琴・マリンバ・リコーダーの原速はMIDI 72です。`recordedHatClosed` と `recordedHatOpen` は固定打楽器で音高は42と46、MIDI出力はチャンネル10です。WAVと試聴は実録を使い、MIDI出力は対応するGM音色・打楽器を指定します。楽器・破壊音・操作音の試聴室にある吊りシンバル2種は単発素材です。作曲室の吊りシンバルは別個体の録音です。[原音と利用条件](../assets/instruments/CREDITS.md)
+
+### 管弦楽・鍵盤・打楽器の追加音色
+
+[試聴室](../catalog.html)の実録欄には、作曲用の音色IDとWAV素材IDを順に表示します。例えば `violinPizzicato` は楽譜の `instrument` に、`violin-pizzicato` は単音ファイルの名前に使います。全73音色・83テイクの対応は [ORCHESTRA](../src/orchestra.mjs) で参照できます。
+
+`violin`、`viola`、`cello`、`contrabass` の各IDには `Sustain`、`Spiccato`、`Pizzicato`、`Tremolo` を付けます。楽器ごとに4奏法で原速の音高が一致します。`flute`、`piccolo`、`clarinet`、`oboe`、`bassoon` に `Sustain` または `Short` を付けると、各音符に近い方の録音を選びます。距離が同じなら低い録音を使います。例えば `fluteSustain` は音高78までが低い方、79からが高い方です。持続音はループせず、録音が尽きれば止まります。
+
+金管は `hornMute`、`trumpetHarmon` など、鍵盤やハープは `electricPiano`、`organQuiet`、`concertHarp` などを指定できます。ティンパニ、グロッケン、チューブラーベルは音高を選べます。グロッケンとチューブラーベルの弱打と強打は独立した音色です。固定打楽器は `INSTRUMENTS[instrument].drum` に一致する音高で入力してください。例えば `claves` は75、`woodblock` は76です。MIDIは近いGM音色・打楽器に置き換わるため、奏法や音の違いをそのまま渡すにはWAVを使います。
+
+### 単発の合成音
+
+[音の動き13種](../assets/effects/motion.json)と[魔法・自然現象22種](../assets/effects/elements.json)は `renderEffect(preset)`、[ゲーム進行43種](../assets/effects/signals.json)は `renderGesture(bank,preset)` で生成します。すべて作曲用の音色IDとは別の素材IDです。録音の追加残響やADVのイベント割り当てはありません。
+
+`aimusic-effect/1` の各声部は `offsetMs` 後に始まり、`durationMs` で終わります。`pitch` は周波数（Hz）、`level` は音量、`colour` は倍音量・変調深さを示す時刻と値の組です。ノイズの `pitch` はフィルターの上限周波数、`colour` は下限側の位置を制御します。時刻は声部開始を0 msとし、終点まで昇順に指定します。音量は両端を0にします。合成後の最大振幅は `peak` で調整します。合成音をすべて再生成するには `node scripts/render-effects.mjs` を使います。末尾にディレクトリを指定すると比較用の別出力を作れます。
