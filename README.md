@@ -10,6 +10,8 @@
 
 [技能の閃き・金属のピコーン↑](se-lab.html#metal-pikoon) は実録チューブラーベルの響きと上昇する電子音を重ねた効果音です。[試聴用WAV](examples/se/metal-pikoon.wav)
 
+[金属のピコーンとテレビ風電子音](cue-collection.html) で20種類を個別または連続で試聴できます。[オフライン試聴室とWAV一式](examples/metal-tv-20.zip)。音源の再生成は NumPy・SciPy のある Python で `python scripts/render-cue-collection.py` を実行します。
+
 ## まず使う
 
 リポジトリのルートで、次を実行します。Pythonは開発時の静的HTTP配信に使うだけで、アプリのバックエンドではありません。
