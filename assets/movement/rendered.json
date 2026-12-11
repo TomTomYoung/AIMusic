@@ -94,5 +94,37 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "1c8afdb0d9b24d0436e8af45780e744a9379f52d73614c73e6c4207598062ae0"
+  },
+  "step-dry-leaves": {
+    "frames": 14080,
+    "inputPeak": 0.537982,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "67e464d40267082c59ecf8d3813a9940dac5f80775e1a8609c94b94961d6c7de"
+  },
+  "step-leafy-path": {
+    "frames": 11840,
+    "inputPeak": 0.75297,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a0d4764519454090fc24da8e1ce9ad111277170233f4e98d4b1afcc2279d3ab0"
+  },
+  "step-fresh-snow": {
+    "frames": 21120,
+    "inputPeak": 0.416953,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9b442c53a20c070d87b63a086ecd2aca72389c1e8b8d2371a4018c786a704c83"
+  },
+  "step-hard-snow": {
+    "frames": 28480,
+    "inputPeak": 0.526601,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "78fc37cb3af9babf722e102c2e36b56ead8e6ff67c441d30137f5065cce3d025"
   }
 }

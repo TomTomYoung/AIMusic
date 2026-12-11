@@ -187,6 +187,64 @@
       "edgeFrames": 320,
       "fadeOutFrames": 2240,
       "gainDb": 17
+    },
+    {
+      "id": "step-dry-leaves",
+      "source": "https://freesound.org/people/Brikaro/sounds/855672/",
+      "download": "https://cdn.freesound.org/previews/855/855672_16235608-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "ecded56efa5e36ca44de26dccd98ab2212aa5ba79aaf8d87effd81baf218363e",
+      "mode": "once",
+      "startFrame": 32640,
+      "lengthFrames": 14080,
+      "edgeFrames": 320,
+      "fadeOutFrames": 1280,
+      "gainDb": 0,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "step-leafy-path",
+      "source": "https://freesound.org/people/jackcursham/sounds/444278/",
+      "download": "https://cdn.freesound.org/previews/444/444278_6597506-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "4396446e25bba254520a1723bd7d8a72df0acef9d66d84d994897c7ee10b9f01",
+      "mode": "once",
+      "startFrame": 176640,
+      "lengthFrames": 11840,
+      "edgeFrames": 320,
+      "fadeOutFrames": 1280,
+      "gainDb": -2
+    },
+    {
+      "id": "step-fresh-snow",
+      "source": "https://freesound.org/people/Kinoton/sounds/419708/",
+      "download": "https://cdn.freesound.org/previews/419/419708_2247456-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "8259ba98dc96706e885903013a6fdbf7783d53fe0db55813a1bc27d24cbfd3ef",
+      "mode": "once",
+      "startFrame": 241920,
+      "lengthFrames": 21120,
+      "edgeFrames": 320,
+      "fadeOutFrames": 1280,
+      "gainDb": 4
+    },
+    {
+      "id": "step-hard-snow",
+      "source": "https://freesound.org/people/JRWEntertainment/sounds/614137/",
+      "download": "https://cdn.freesound.org/previews/614/614137_11322941-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "f1455122e718883beb557aca862baf4ca28e1514b3c1b7e4cb2d71f9ee53367e",
+      "mode": "once",
+      "startFrame": 128640,
+      "lengthFrames": 28480,
+      "edgeFrames": 320,
+      "fadeOutFrames": 1280,
+      "gainDb": 0,
+      "monoMix": "stereo-average"
     }
   ]
 }

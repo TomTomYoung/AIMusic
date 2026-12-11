@@ -7,3 +7,10 @@
 木の床の裸足は [FOSSarts の male walking barefoot on wood floor 1](https://freesound.org/people/FOSSarts/sounds/740294/)、重い革ブーツは [Vrymaa の Footsteps Boots - Hardwood, walk](https://freesound.org/people/Vrymaa/sounds/734600/)。どちらもCC0の公開HQ MP3から重ならない2区間を切り出し、素材の用途に合わせて同じ種類の2テイクには同じゲインを適用。録音場所とゲインが異なるので、靴だけを替えた実験や元の音量差の測定ではありません。新たな残響は加えていません。
 
 草地の馬は [Luisa_Sanchez の Horse steps on grass](https://freesound.org/people/Luisa_Sanchez/sounds/813383/)。歩行を二つの短い区間に分け、草地の成分は残しています。着用した甲冑の金属音は [CalGre の Armor.wav](https://freesound.org/people/CalGre/sounds/467120/) の非連続の2区間。どちらもCC0、公開HQ MP3、左右を平均してモノラル化。生の音量を比較する素材ではありません。人工残響は追加していません。
+
+乾いた落ち葉、落ち葉の積もった柔らかい道、コンクリートの上に深く積もった新雪、硬い雪の4素材。別々の録音から短く切り出し、マイク・場所・ゲインは統一していません。元の録音の条件を保存し、人工残響は加えていません。配布元はすべてCC0。
+
+- 乾いた落ち葉を踏む：[録音者 Brikaro](https://freesound.org/people/Brikaro/sounds/855672/)
+- 落ち葉の積もった柔らかい道を踏む：[録音者 jackcursham](https://freesound.org/people/jackcursham/sounds/444278/)
+- 深く積もった新雪を踏む：[録音者 Kinoton](https://freesound.org/people/Kinoton/sounds/419708/)
+- 硬い雪を踏む：[録音者 JRWEntertainment](https://freesound.org/people/JRWEntertainment/sounds/614137/)
