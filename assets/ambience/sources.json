@@ -26,7 +26,10 @@
       "startFrame": 33233,
       "lengthFrames": 192000,
       "edgeFrames": 17600,
-      "gainDb": 16
+      "gainDb": 16,
+      "alternateInputSha256": [
+        "32c870200a863234c0c5732a4b48b119337144eb7b0b8dc3b045646323c1d904"
+      ]
     },
     {
       "id": "wick-crackle-loop",
@@ -65,7 +68,10 @@
       "startFrame": 113920,
       "lengthFrames": 17920,
       "edgeFrames": 1440,
-      "gainDb": 20
+      "gainDb": 20,
+      "alternateInputSha256": [
+        "32c870200a863234c0c5732a4b48b119337144eb7b0b8dc3b045646323c1d904"
+      ]
     }
   ]
 }

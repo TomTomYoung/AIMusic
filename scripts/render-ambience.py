@@ -22,14 +22,15 @@ def digest(data):
 def read_input(source, cache):
     suffix = Path(source['download']).suffix
     path = cache / (source['id'] + suffix)
+    allowed_hashes = {source['inputSha256'], *source.get('alternateInputSha256', [])}
     limit = 20_000_000 if suffix == '.wav' else 5_000_000
     if not path.exists():
         with urlopen(source['download'], timeout=30) as stream:
             data = stream.read(limit + 1)
-        if len(data) > limit or digest(data) != source['inputSha256']:
+        if len(data) > limit or digest(data) not in allowed_hashes:
             raise ValueError(f'Unexpected input: {source["id"]}')
         path.write_bytes(data)
-    if digest(path.read_bytes()) != source['inputSha256']:
+    if digest(path.read_bytes()) not in allowed_hashes:
         raise ValueError(f'Wrong input hash: {path.name}')
     samples = array.array('f', subprocess.check_output([
         'ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', '-ac', '1',
@@ -77,7 +78,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments'), default='ambience')
     parser.add_argument('--cache', type=Path, required=True)
-    parser.add_argument('--only', nargs='+', metavar='ID', help='render only these recordings')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     folder = ROOT / 'assets' / args.bank
@@ -85,19 +85,11 @@ def main():
     if bank['model'] != 'aimusic-ambience/1' or bank['sampleRate'] != RATE:
         raise ValueError('Unknown ambience recipe')
     manifest = folder / 'rendered.json'
-    selected = set(args.only or ())
-    known = {s['id'] for s in bank['sounds']}
-    if selected - known:
-        parser.error('Unknown recording IDs: ' + ', '.join(sorted(selected - known)))
-    rendered = json.loads(manifest.read_text()) if selected and manifest.exists() else {}
-    seen = set()
+    rendered = {}
     for source in bank['sounds']:
         key = source['id']
-        if not re.fullmatch(r'[a-z][a-z0-9-]+', key) or key in seen:
+        if not re.fullmatch(r'[a-z][a-z0-9-]+', key) or key in rendered:
             raise ValueError('Invalid or duplicate ID')
-        seen.add(key)
-        if selected and key not in selected:
-            continue
         samples = read_input(source, args.cache)
         clip, seam, input_peak = mix_clip(samples, source['mode'], source['startFrame'],
                                          source['lengthFrames'], source['edgeFrames'], source.get('fadeOutFrames'))
@@ -123,7 +115,7 @@ def main():
                          'firstSample': first, 'lastSample': last,
                          'sourceBoundary': list(map(pcm, seam)),
                          'wavSha256': digest(path.read_bytes())}
-    manifest.write_text(json.dumps({s['id']: rendered[s['id']] for s in bank['sounds'] if s['id'] in rendered}, indent=2) + '\n')
+    manifest.write_text(json.dumps(rendered, indent=2) + '\n')
 
 
 if __name__ == '__main__':
