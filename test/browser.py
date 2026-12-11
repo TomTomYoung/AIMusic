@@ -505,6 +505,60 @@ class BrowserTests(unittest.TestCase):
             self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
         self.assertEqual(self.errors,[])
 
+    def test_30_new_sound_catalog(self):
+        p = self.page
+        p.locator('a[href="./catalog.html"]').click()
+        wait(p, '() => document.querySelectorAll("audio").length === 161')
+        p.set_viewport_size({'width': 375, 'height': 790})
+        self.assertTrue(p.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        p.locator('#family').select_option('木管楽器')
+        p.locator('#search').fill('フルート 持続')
+        self.assertEqual(p.locator('article:visible').count(), 2)
+        p.locator('#listen').click()
+        wait(p, '() => document.querySelector("#playing").textContent.includes("低音")')
+        wait(p, '() => document.querySelector("#playing").textContent.includes("高音")')
+        self.assertEqual(p.locator('audio').evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        p.locator('#listen').click()
+        self.assertTrue(p.locator('audio').evaluate_all('(all) => all.every(a=>a.paused)'))
+        p.locator('#search').fill('123456')
+        self.assertTrue(p.locator('#listen').is_disabled())
+        p.locator('#family').select_option('')
+        for folder, name in [('orchestra','claves'),('effects','rise-hold'),
+                             ('effects','ward-break'),('effects','skill-registered')]:
+            p.locator('#search').fill(name)
+            rel = f'assets/{folder}/{name}.wav'
+            audio = p.locator(f'audio[src="./{rel}"]')
+            self.assertTrue(audio.is_visible())
+            audio.evaluate('a => a.play()')
+            with p.expect_download() as got:
+                p.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+        self.assertEqual(self.errors, [])
+
+    def test_31_orchestra_in_worker_and_fixed_percussion_row(self):
+        self.new()
+        p = self.page
+        p.locator('#range').select_option('24')
+        p.locator('#instrument').select_option('claves')
+        p.locator('#applyTrack').click()
+        self.assertIn('75', p.locator('#instrumentHint').inner_text())
+        self.assertEqual(p.locator('#range').input_value(), '48')
+        p.locator('#pianoRoll').click(position={'x':85, 'y':30 + (83-75)*12 + 6})
+        self.assertEqual(p.evaluate('() => musicAgent.getProject().tracks[0].notes[0].pitch'), 75)
+        hashes = set()
+        for key in ('claves', 'violinSustain', 'violinPizzicato', 'fluteShort'):
+            p.locator('#instrument').select_option(key)
+            p.locator('#applyTrack').click()
+            self.assertEqual(p.evaluate('() => musicAgent.getProject().tracks[0].instrument'), key)
+            with p.expect_download() as got:
+                p.locator('#saveWav').click()
+            with wave.open(str(got.value.path()), 'rb') as wav:
+                samples = wav.readframes(wav.getnframes())
+            self.assertTrue(any(samples))
+            hashes.add(hashlib.sha256(samples).digest())
+        self.assertEqual(len(hashes), 4)
+        self.assertEqual(self.errors, [])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)
