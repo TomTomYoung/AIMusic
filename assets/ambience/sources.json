@@ -58,6 +58,32 @@
       "gainDb": -1.21
     },
     {
+      "id": "tin-roof-rain-loop",
+      "source": "https://freesound.org/people/Sassaby/sounds/771981/",
+      "download": "https://cdn.freesound.org/previews/771/771981_2771755-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "a8a6391f3debb1a4b320f54896145aa7dc52c4cf69d0a0a62bd24996e2b6581a",
+      "mode": "loop",
+      "startFrame": 767963,
+      "lengthFrames": 256000,
+      "edgeFrames": 17600,
+      "gainDb": 9
+    },
+    {
+      "id": "coastal-surf-loop",
+      "source": "https://freesound.org/people/amholma/sounds/376795/",
+      "download": "https://cdn.freesound.org/previews/376/376795_6128004-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "f77b81b66f3a5ea3dcd0ff502a3b0b76bea1b77833d47321220c15205dec2551",
+      "mode": "loop",
+      "startFrame": 1200039,
+      "lengthFrames": 288000,
+      "edgeFrames": 24000,
+      "gainDb": 17
+    },
+    {
       "id": "cave-drip-once",
       "source": "https://freesound.org/people/mentos987/sounds/818888/",
       "download": "https://cdn.freesound.org/previews/818/818888_15684938-hq.mp3",

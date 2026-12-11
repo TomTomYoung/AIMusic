@@ -43,6 +43,28 @@
     ],
     "wavSha256": "81ab0e48c78a0326efa8af7a114df8ff85d65e39ddb00dfd00bb62ce16c0928c"
   },
+  "tin-roof-rain-loop": {
+    "frames": 256000,
+    "inputPeak": 0.145425,
+    "firstSample": 728,
+    "lastSample": 744,
+    "sourceBoundary": [
+      744,
+      728
+    ],
+    "wavSha256": "320261a4bff412bf8da358a4aa930dc6375f019081ad791e0b9885092bcfba9a"
+  },
+  "coastal-surf-loop": {
+    "frames": 288000,
+    "inputPeak": 0.102604,
+    "firstSample": 331,
+    "lastSample": 328,
+    "sourceBoundary": [
+      328,
+      331
+    ],
+    "wavSha256": "14dc631daa4b87dc0d1716dec5ad8b5f6b7f739668f97ea92c68496afd10e0c9"
+  },
   "cave-drip-once": {
     "frames": 17920,
     "inputPeak": 0.064674,

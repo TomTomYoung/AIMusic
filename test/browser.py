@@ -314,15 +314,15 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(), 5)
-        ids = ('wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'brook-loop', 'cave-drip-once')
+        self.assertEqual(players.count(), 7)
+        ids = ('wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'brook-loop', 'tin-roof-rain-loop', 'coastal-surf-loop', 'cave-drip-once')
         for i, name in enumerate(ids):
             player = players.nth(i)
-            self.assertEqual(player.get_attribute('loop') is not None, i < 4)
+            self.assertEqual(player.get_attribute('loop') is not None, i < 6)
             player.evaluate('(audio) => audio.play()')
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
             self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
-            if i < 4:
+            if i < 6:
                 player.evaluate('(audio) => { audio.currentTime = audio.duration - 0.12 }')
                 wait(self.page, f'() => {{const a=document.querySelectorAll("audio")[{i}];return !a.seeking && a.currentTime > 0 && a.currentTime < .8 && !a.paused}}')
             else:

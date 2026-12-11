@@ -7,3 +7,7 @@
 小川は Yoyodaman234「Trickling Water 1」（CC0）の公開HQプレビューから7秒を取り、250 msのクロスフェードでループ化しました。[録音ページ](https://freesound.org/people/Yoyodaman234/sounds/349074/)
 
 洞窟の水滴の公開MP3には、ファイルのSHA-256が異なる配信版があります。今回取得した版から切り出したループと一滴のWAVは、どちらも従来版と全バイト一致しました。検証済みの入力ハッシュを追加し、両版から再生成できます。
+
+トタン屋根の雨は Sassaby「Medium rain on a tin roof」（[録音ページ](https://freesound.org/people/Sassaby/sounds/771981/)）。約24秒から、雨粒の強さが比較的そろった区間を8秒のループにしました。重ね合わせは550 msです。
+
+波は Andrew Holman (amholma)「Gentle Waves - Quiet Beach」（[録音ページ](https://freesound.org/people/amholma/sounds/376795/)）。米国フロリダ州デスティンの砂浜で録音。約37.5秒から寄せ引きの強弱を含む9秒のループにしました。重ね合わせは750 msです。いずれもCC0の公開HQ MP3から作成し、人工残響は追加していません。
