@@ -14,7 +14,7 @@
 
 [M01 真鍮の鈴のピコーン↑](brass-pikoon.html) では、原音と10通りのアレンジを聴き比べられます。[個別WAVとオフライン試聴室](examples/brass-pikoon-10.zip)。再生成は `python scripts/render-brass-variations.py`。
 
-[軽く高い真鍮のピコーン↑](brass-light.html) には、M01と各10案の全音上げ、M01の変更前後を続けたWAVがあります。[個別WAV一式](examples/brass-light.zip)
+[軽く高い真鍮のピコーン↑](brass-light.html) には、M01と各10案の全音上げ、M01の変更前後を続けたWAVがあります。[残響が昇るM01](examples/se/brass-light/M01-rising-room.wav) と [前回との比較WAV](examples/se/brass-light/M01-room-compare.wav) も試聴できます。[個別WAV一式](examples/brass-light.zip)
 
 ## まず使う
 
