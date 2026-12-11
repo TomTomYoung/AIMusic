@@ -27,6 +27,50 @@
       "lengthFrames": 62720,
       "edgeFrames": 1600,
       "gainDb": -5
+    },
+    {
+      "id": "glass-bottle-break",
+      "source": "https://freesound.org/people/Sanderboah/sounds/735633/",
+      "download": "https://cdn.freesound.org/previews/735/735633_13017680-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "880f42f1eeeb8878b98b17b9985cda516fc08b21dd447f661bd7138d032ab4ff",
+      "mode": "once",
+      "monoMix": "stereo-average",
+      "startFrame": 0,
+      "lengthFrames": 24852,
+      "edgeFrames": 160,
+      "fadeOutFrames": 1280,
+      "gainDb": 3.58
+    },
+    {
+      "id": "ceramic-pot-break",
+      "source": "https://freesound.org/people/anna_bliss/sounds/810043/",
+      "download": "https://cdn.freesound.org/previews/810/810043_17435303-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "2f57ae3fbc1287bfafbeda9f70e9489e0c9247ac8e2c1b93b737b979990db8be",
+      "mode": "once",
+      "startFrame": 4139,
+      "lengthFrames": 81195,
+      "edgeFrames": 160,
+      "fadeOutFrames": 1280,
+      "gainDb": -2.3
+    },
+    {
+      "id": "ice-tray-crack",
+      "source": "https://freesound.org/people/getwecked/sounds/764657/",
+      "download": "https://cdn.freesound.org/previews/764/764657_16538157-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "3d7e8948c1a4d550d9c178f68f6d3755648b599670c409c439822db4517b9cb0",
+      "mode": "once",
+      "monoMix": "stereo-average",
+      "startFrame": 15224,
+      "lengthFrames": 20877,
+      "edgeFrames": 160,
+      "fadeOutFrames": 1280,
+      "gainDb": 16.63
     }
   ]
 }

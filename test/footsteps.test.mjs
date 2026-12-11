@@ -61,11 +61,12 @@ test('exploration objects are distinct credited one-shots with bounded PCM', asy
   }
 });
 
-test('balloon pop and falling stones stay reproducible as separate field recordings', async () => {
+test('impacts and three types of fractures stay distinct and match credited PCM', async () => {
   const root = new URL('../assets/impact/', import.meta.url);
   const src = JSON.parse(await fs.readFile(new URL('sources.json',root),'utf8'));
   const meta = JSON.parse(await fs.readFile(new URL('rendered.json',root),'utf8'));
-  assert.deepEqual(src.sounds.map(s=>s.id), ['balloon-pop','small-stones-fall']);
+  assert.deepEqual(src.sounds.map(s=>s.id), ['balloon-pop','small-stones-fall','glass-bottle-break','ceramic-pot-break','ice-tray-crack']);
+  assert.equal(new Set(Object.values(meta).map(s=>s.wavSha256)).size, src.sounds.length);
   for (const s of src.sounds) {
     const wav = await fs.readFile(new URL(s.id+'.wav',root));
     assert.equal(s.license,'CC0-1.0');
@@ -76,6 +77,10 @@ test('balloon pop and falling stones stay reproducible as separate field recordi
     assert.equal(wav.readInt16LE(44),0);
     assert.equal(wav.readInt16LE(wav.length-2),0);
     assert.equal(createHash('sha256').update(wav).digest('hex'),meta[s.id].wavSha256);
-    assert.ok(meta[s.id].inputPeak > .2 && meta[s.id].inputPeak < 1);
+    assert.match(s.inputSha256, /^[a-f0-9]{64}$/);
+    assert.ok(meta[s.id].inputPeak > .01 && meta[s.id].inputPeak < 1);
+    let peak = 0;
+    for (let i=44; i<wav.length; i+=2) peak = Math.max(peak, Math.abs(wav.readInt16LE(i)));
+    assert.ok(peak > 6000 && peak < 31000, s.id);
   }
 });

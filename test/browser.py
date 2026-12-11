@@ -425,7 +425,8 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        paths = ['impact/balloon-pop.wav','primitives/thump-low.wav','impact/small-stones-fall.wav']
+        paths = ['impact/balloon-pop.wav','primitives/thump-low.wav','impact/small-stones-fall.wav',
+                 'impact/glass-bottle-break.wav','impact/ceramic-pot-break.wav','impact/ice-tray-crack.wav']
         self.assertEqual(players.count(),len(paths))
         for i,name in enumerate(paths):
             rel = 'assets/'+name
