@@ -216,6 +216,35 @@
       "fadeOutFrames": 1600,
       "gainDb": 0,
       "monoMix": "stereo-average"
+    },
+    {
+      "id": "sand-pour-pile",
+      "source": "https://freesound.org/people/nicoproson/sounds/627070/",
+      "download": "https://cdn.freesound.org/previews/627/627070_457982-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "38438739c0629066a92803c507172180f4745fb8c4e9ac709f8809b9bfe60226",
+      "mode": "once",
+      "startFrame": 19840,
+      "lengthFrames": 59520,
+      "edgeFrames": 480,
+      "fadeOutFrames": 4480,
+      "gainDb": 12
+    },
+    {
+      "id": "sand-pour-wood",
+      "source": "https://freesound.org/people/martinimeniscus/sounds/199334/",
+      "download": "https://cdn.freesound.org/previews/199/199334_2320755-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "774d333b369c479fa3ba059c4edf34ba5d15359407d3910c6a6f885c34e40643",
+      "mode": "once",
+      "startFrame": 2880,
+      "lengthFrames": 20160,
+      "edgeFrames": 480,
+      "fadeOutFrames": 1760,
+      "gainDb": 4,
+      "monoMix": "stereo-average"
     }
   ]
 }

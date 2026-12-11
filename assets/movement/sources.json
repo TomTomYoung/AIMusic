@@ -245,6 +245,21 @@
       "fadeOutFrames": 1280,
       "gainDb": 0,
       "monoMix": "stereo-average"
+    },
+    {
+      "id": "step-beach-sand",
+      "source": "https://freesound.org/people/amholma/sounds/376797/",
+      "download": "https://cdn.freesound.org/previews/376/376797_6128004-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "866481beb18b7ed4950e01d67ba8f9a9ecf6cf19eec6fc61c70091c8d2c84c33",
+      "mode": "once",
+      "startFrame": 269440,
+      "lengthFrames": 20800,
+      "edgeFrames": 480,
+      "fadeOutFrames": 1760,
+      "gainDb": 15,
+      "monoMix": "stereo-average"
     }
   ]
 }

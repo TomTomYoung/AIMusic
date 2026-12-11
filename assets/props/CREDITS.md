@@ -9,3 +9,7 @@
 4素材ともCC0の公開HQ MP3を使用。両端のフェードと個別のゲイン以外に追加処理はなく、ステレオ素材は左右平均でモノラル化。鎖と鍵束は機構のクリックではなく小物同士の接触音、硬貨は操作成功の合図音ではなく物音として独立させています。
 
 縄の張り2音は[実際の縄が張る録音（dansotak）](https://freesound.org/people/dansotak/sounds/137711/)。藁2音は[乾いた穀物の茎を扱った録音（Vrymaa）](https://freesound.org/people/Vrymaa/sounds/734643/)。乾いた葉と花は[花瓶の中身をつぶした録音（lolamadeus）](https://freesound.org/people/lolamadeus/sounds/179338/)。いずれもCC0。各音は独立した切り出しで、録音やゲインは統一していません。追加の残響はありません。出典とフレーム位置は sources.json、配布WAVのハッシュは rendered.json に保存しています。
+
+砂素材はCC0の別々の録音。切り出し・ゲイン・入力と出力のハッシュを保存し、環境音成分の分離や人工残響の追加はしていません。
+- 砂を砂の上に注ぐ：[録音者 nicoproson](https://freesound.org/people/nicoproson/sounds/627070/)
+- 砂を木に落とす：[録音者 martinimeniscus](https://freesound.org/people/martinimeniscus/sounds/199334/)

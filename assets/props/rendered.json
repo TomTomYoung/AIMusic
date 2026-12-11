@@ -118,5 +118,21 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "d84fc41cef473af5c96fa56b53591919004825b919559d9a775232f15eb99c2c"
+  },
+  "sand-pour-pile": {
+    "frames": 59520,
+    "inputPeak": 0.102259,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "dfc8286f545338a09eda70b2dc155353f7237a09a5559666b65c072a554c80e5"
+  },
+  "sand-pour-wood": {
+    "frames": 20160,
+    "inputPeak": 0.276456,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "107466cb9f28477e068446203f93acdadeff772363a8d2dbd4addb0f1238576e"
   }
 }

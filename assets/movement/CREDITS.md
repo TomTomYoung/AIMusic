@@ -14,3 +14,6 @@
 - 落ち葉の積もった柔らかい道を踏む：[録音者 jackcursham](https://freesound.org/people/jackcursham/sounds/444278/)
 - 深く積もった新雪を踏む：[録音者 Kinoton](https://freesound.org/people/Kinoton/sounds/419708/)
 - 硬い雪を踏む：[録音者 JRWEntertainment](https://freesound.org/people/JRWEntertainment/sounds/614137/)
+
+砂素材はCC0の別々の録音。切り出し・ゲイン・入力と出力のハッシュを保存し、環境音成分の分離や人工残響の追加はしていません。
+- 砂浜を靴で歩く：[録音者 amholma](https://freesound.org/people/amholma/sounds/376797/)

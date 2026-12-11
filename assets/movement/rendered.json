@@ -126,5 +126,13 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "78fc37cb3af9babf722e102c2e36b56ead8e6ff67c441d30137f5065cce3d025"
+  },
+  "step-beach-sand": {
+    "frames": 20800,
+    "inputPeak": 0.047971,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "cb820f18e8c00c57a7165cecc29da559432cb1caf4d22f2256c3eb9195c4a488"
   }
 }

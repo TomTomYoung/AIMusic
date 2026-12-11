@@ -8,7 +8,7 @@ const manifest = JSON.parse(await fs.readFile(new URL('sources.json',root),'utf8
 const rendered = JSON.parse(await fs.readFile(new URL('rendered.json',root),'utf8'));
 
 test('movement groups retain independently placeable takes', async () => {
-  assert.deepEqual(manifest.sounds.map(s=>s.id), ['step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2','step-bare-wood-1','step-bare-wood-2','step-boots-wood-1','step-boots-wood-2','horse-grass-1','horse-grass-2','armor-move-1','armor-move-2','step-dry-leaves','step-leafy-path','step-fresh-snow','step-hard-snow']);
+  assert.deepEqual(manifest.sounds.map(s=>s.id), ['step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2','step-bare-wood-1','step-bare-wood-2','step-boots-wood-1','step-boots-wood-2','horse-grass-1','horse-grass-2','armor-move-1','armor-move-2','step-dry-leaves','step-leafy-path','step-fresh-snow','step-hard-snow','step-beach-sand']);
   const hashes = new Set();
   for (const surface of ['mud','cloth','bare-wood','boots-wood','horse-grass','armor']) {
     const [a,b] = manifest.sounds.filter(s=>s.sourceGroup===surface);
@@ -16,8 +16,8 @@ test('movement groups retain independently placeable takes', async () => {
     assert.equal(a.gainDb,b.gainDb);
     assert.ok(a.startFrame+a.lengthFrames<b.startFrame);
   }
-  const ground = manifest.sounds.slice(-4);
-  assert.equal(new Set(ground.map(s=>s.inputSha256)).size,4);
+  const ground = manifest.sounds.filter(s => ['step-dry-leaves','step-leafy-path','step-fresh-snow','step-hard-snow','step-beach-sand'].includes(s.id));
+  assert.equal(new Set(ground.map(s=>s.inputSha256)).size,5);
   for (const s of manifest.sounds) {
     const wave=await fs.readFile(new URL(s.id+'.wav',root));
     assert.equal(s.license,'CC0-1.0');
@@ -34,5 +34,5 @@ test('movement groups retain independently placeable takes', async () => {
     assert.ok(peak>3000 && peak<23000);
     hashes.add(hash);
   }
-  assert.equal(hashes.size,16);
+  assert.equal(hashes.size,17);
 });
