@@ -65,6 +65,17 @@
     ],
     "wavSha256": "14dc631daa4b87dc0d1716dec5ad8b5f6b7f739668f97ea92c68496afd10e0c9"
   },
+  "cabin-room-tone-loop": {
+    "frames": 224000,
+    "inputPeak": 0.007411,
+    "firstSample": -133,
+    "lastSample": -133,
+    "sourceBoundary": [
+      -133,
+      -133
+    ],
+    "wavSha256": "a8095a5b7c6c169538e3a5b9fcede9806a6b0ce36f36c2f9aa6905aef5166bf2"
+  },
   "cave-drip-once": {
     "frames": 17920,
     "inputPeak": 0.064674,
@@ -72,5 +83,13 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "fc913e539b4e6092cf333104269b23660ab8b07e4ff1d7e0c5e9a1dd46e5e5a6"
+  },
+  "thunder-clap-once": {
+    "frames": 332800,
+    "inputPeak": 0.941329,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9ad717e5cf8db343d47f6b573429928fa690fee330f59069a791ad95da01f380"
   }
 }

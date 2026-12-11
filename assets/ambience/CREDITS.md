@@ -11,3 +11,7 @@
 トタン屋根の雨は Sassaby「Medium rain on a tin roof」（[録音ページ](https://freesound.org/people/Sassaby/sounds/771981/)）。約24秒から、雨粒の強さが比較的そろった区間を8秒のループにしました。重ね合わせは550 msです。
 
 波は Andrew Holman (amholma)「Gentle Waves - Quiet Beach」（[録音ページ](https://freesound.org/people/amholma/sounds/376795/)）。米国フロリダ州デスティンの砂浜で録音。約37.5秒から寄せ引きの強弱を含む9秒のループにしました。重ね合わせは750 msです。いずれもCC0の公開HQ MP3から作成し、人工残響は追加していません。
+
+小屋の室内音は callmethefoo「Soft Room Tone」（[録音ページ](https://freesound.org/people/callmethefoo/sounds/744447/)）。森の小屋でのステレオ録音から、音量変化の少ない区間を7秒でループ化しました。700 msのクロスフェードで、会話の下にも敷ける低めのレベルまでゲインを調整しました。
+
+雷一発は jzielke011「Thunder Clap 1」（[録音ページ](https://freesound.org/people/jzielke011/sounds/338091/)）。出典側でEQ済み。雷の頭から余韻までを10.4秒に収め、先頭80 msと末尾1.3秒だけをフェードしました。左右の平均でモノラルにし、同相成分が通常のダウンミックスでフルスケールを超えないようにしています。いずれもCC0の公開HQ MP3を使用し、新たな残響を加えていません。

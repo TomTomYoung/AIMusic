@@ -32,8 +32,12 @@ def read_input(source, cache):
         path.write_bytes(data)
     if digest(path.read_bytes()) not in allowed_hashes:
         raise ValueError(f'Wrong input hash: {path.name}')
+    mix = source.get('monoMix', 'ffmpeg-default')
+    if mix not in ('ffmpeg-default', 'stereo-average'):
+        raise ValueError('Unknown mono mix')
+    filters = ['-af', 'pan=mono|c0=0.5*c0+0.5*c1'] if mix == 'stereo-average' else []
     samples = array.array('f', subprocess.check_output([
-        'ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', '-ac', '1',
+        'ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', *filters, '-ac', '1',
         '-ar', str(RATE), '-c:a', 'pcm_f32le', '-f', 'f32le', 'pipe:1']))
     if sys.byteorder != 'little':
         samples.byteswap()

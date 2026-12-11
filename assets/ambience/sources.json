@@ -84,6 +84,19 @@
       "gainDb": 17
     },
     {
+      "id": "cabin-room-tone-loop",
+      "source": "https://freesound.org/people/callmethefoo/sounds/744447/",
+      "download": "https://cdn.freesound.org/previews/744/744447_14793871-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "0c0e38e634bae6e954c2cc451d331800cfb0b3c97cef5276d596f3e2aca9e1ec",
+      "mode": "loop",
+      "startFrame": 368109,
+      "lengthFrames": 224000,
+      "edgeFrames": 22400,
+      "gainDb": 14
+    },
+    {
       "id": "cave-drip-once",
       "source": "https://freesound.org/people/mentos987/sounds/818888/",
       "download": "https://cdn.freesound.org/previews/818/818888_15684938-hq.mp3",
@@ -98,6 +111,21 @@
       "alternateInputSha256": [
         "32c870200a863234c0c5732a4b48b119337144eb7b0b8dc3b045646323c1d904"
       ]
+    },
+    {
+      "id": "thunder-clap-once",
+      "source": "https://freesound.org/people/jzielke011/sounds/338091/",
+      "download": "https://cdn.freesound.org/previews/338/338091_4535165-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "e6ff5d3350bac81b751f45fda1a1872ffd6cdf3d86ff7aff5d9b848cfad10168",
+      "mode": "once",
+      "startFrame": 5760,
+      "lengthFrames": 332800,
+      "edgeFrames": 2560,
+      "gainDb": -4,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 41600
     }
   ]
 }
