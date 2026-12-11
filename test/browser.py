@@ -309,7 +309,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(self.errors, [])
 
     def test_22_ambience_loops_once_and_downloads(self):
-        self.page.locator('a[href="./se-lab.html"]').first.click()
+        self.page.goto(self.url + 'se-lab.html')
         self.page.locator('a[href="./ambience.html"]').click()
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
@@ -364,6 +364,25 @@ class BrowserTests(unittest.TestCase):
                     self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
             finally:
                 tab.close()
+        self.assertEqual(self.errors, [])
+
+    def test_24_props_are_separate_one_shots(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./props.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), 3)
+        for i, name in enumerate(('latch-click','single-splash','match-extinguish')):
+            player = players.nth(i)
+            self.assertIsNone(player.get_attribute('loop'))
+            player.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
+            rel = f'assets/props/{name}.wav'
+            with self.page.expect_download(timeout=7000) as got:
+                self.page.locator(f'a[download][href="./{rel}"]').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
         self.assertEqual(self.errors, [])
 
 if __name__=='__main__':

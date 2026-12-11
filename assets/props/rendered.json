@@ -1,0 +1,26 @@
+{
+  "latch-click": {
+    "frames": 14720,
+    "inputPeak": 0.917294,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "80b2b5d0f47c22d0ccf289b0a1c70e067afbf65a55c721b23497c844edced1ab"
+  },
+  "single-splash": {
+    "frames": 37120,
+    "inputPeak": 0.663528,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b503477b6a3bc89e0d78ce6886a3e9666a11bcba3cef111f863dccf6fcff6f4f"
+  },
+  "match-extinguish": {
+    "frames": 86400,
+    "inputPeak": 0.214994,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "392f2b15eed40cfd21965d4e40cae1224a3172062203580b8c841ea0be854dda"
+  }
+}

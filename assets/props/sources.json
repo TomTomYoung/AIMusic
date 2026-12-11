@@ -1,0 +1,45 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "latch-click",
+      "source": "https://freesound.org/people/xkeril/sounds/815492/",
+      "download": "https://cdn.freesound.org/previews/815/815492_13504080-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "879abc8f6ca31065204c4a2e9af213feac32764db6178cf8cd8d2f4116ba6b21",
+      "mode": "once",
+      "startFrame": 5760,
+      "lengthFrames": 14720,
+      "edgeFrames": 400,
+      "gainDb": -4
+    },
+    {
+      "id": "single-splash",
+      "source": "https://freesound.org/people/Zabuhailo/sounds/143257/",
+      "download": "https://cdn.freesound.org/previews/143/143257_2580450-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "1941476e691fed1d1e884b27489783e220918e557e55486c0e092dc196eb61a9",
+      "mode": "once",
+      "startFrame": 2080,
+      "lengthFrames": 37120,
+      "edgeFrames": 640,
+      "gainDb": -3
+    },
+    {
+      "id": "match-extinguish",
+      "source": "https://freesound.org/people/squareal/sounds/237402/",
+      "download": "https://cdn.freesound.org/previews/237/237402_1502374-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "b12c44654440cc212ceadfd9d9e5903777312fe6298edd526bafe2bd06d3a241",
+      "mode": "once",
+      "startFrame": 23040,
+      "lengthFrames": 86400,
+      "edgeFrames": 2560,
+      "gainDb": 5
+    }
+  ]
+}
