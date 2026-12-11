@@ -113,6 +113,34 @@
       "edgeFrames": 192,
       "fadeOutFrames": 1920,
       "gainDb": 11.38
+    },
+    {
+      "id": "wine-glass-finger-tap",
+      "source": "https://freesound.org/people/fleurescence/sounds/573160/",
+      "download": "https://cdn.freesound.org/previews/573/573160_12947664-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "15dd2239b316d41f1e1ebb05aaf302960ca546555086e5f2c007033cc4244f75",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 31360,
+      "edgeFrames": 48,
+      "fadeOutFrames": 2240,
+      "gainDb": -1.2
+    },
+    {
+      "id": "glass-jar-set-wood",
+      "source": "https://freesound.org/people/ekfink/sounds/235488/",
+      "download": "https://cdn.freesound.org/previews/235/235488_4255182-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "6b389f92db9b4c0b15772db586217513ead0b097ef2e46d23056ab9fbaa15c7d",
+      "mode": "once",
+      "startFrame": 7232,
+      "lengthFrames": 23168,
+      "edgeFrames": 48,
+      "fadeOutFrames": 2240,
+      "gainDb": 5.6
     }
   ]
 }

@@ -61,11 +61,11 @@ test('exploration objects are distinct credited one-shots with bounded PCM', asy
   }
 });
 
-test('impacts and three types of fractures stay distinct and match credited PCM', async () => {
+test('contact, impacts and fractures stay distinct and match credited PCM', async () => {
   const root = new URL('../assets/impact/', import.meta.url);
   const src = JSON.parse(await fs.readFile(new URL('sources.json',root),'utf8'));
   const meta = JSON.parse(await fs.readFile(new URL('rendered.json',root),'utf8'));
-  assert.deepEqual(src.sounds.map(s=>s.id), ['balloon-pop','small-stones-fall','glass-bottle-break','ceramic-pot-break','ice-tray-crack','glass-pieces-contact','wood-sticks-snap','wood-sticks-crunch']);
+  assert.deepEqual(src.sounds.map(s=>s.id), ['balloon-pop','small-stones-fall','glass-bottle-break','ceramic-pot-break','ice-tray-crack','glass-pieces-contact','wood-sticks-snap','wood-sticks-crunch','wine-glass-finger-tap','glass-jar-set-wood']);
   assert.equal(new Set(Object.values(meta).map(s=>s.wavSha256)).size, src.sounds.length);
   for (const s of src.sounds) {
     const wav = await fs.readFile(new URL(s.id+'.wav',root));

@@ -62,5 +62,21 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "3a5ae4a03108cc88d8297125b6722003a8fe895d08b3759a5ca2e4b6186a4d13"
+  },
+  "wine-glass-finger-tap": {
+    "frames": 31360,
+    "inputPeak": 0.723109,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "996371330c44e8713323bef9270e06d697935a3efd54cfc91bebbc34ca037192"
+  },
+  "glass-jar-set-wood": {
+    "frames": 23168,
+    "inputPeak": 0.324364,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f4d7f9fca5aa8a68d8f181fc0d4fe4bfaa16e627923bac22ee0ecd1bb0556589"
   }
 }

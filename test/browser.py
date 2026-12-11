@@ -428,10 +428,11 @@ class BrowserTests(unittest.TestCase):
         paths = ['impact/balloon-pop.wav','primitives/thump-low.wav','impact/small-stones-fall.wav',
                  'impact/glass-bottle-break.wav','impact/ceramic-pot-break.wav','impact/ice-tray-crack.wav',
                  'impact/glass-pieces-contact.wav','impact/wood-sticks-snap.wav','impact/wood-sticks-crunch.wav',
-                 'impact/glass-break-then-pieces.wav']
+                 'impact/glass-break-then-pieces.wav','impact/wine-glass-finger-tap.wav',
+                 'impact/glass-jar-set-wood.wav']
         self.assertEqual(players.count(),len(paths))
         for i,name in enumerate(paths):
-            if i == 5:
+            if i in (5, 10):
                 self.page.reload()
             rel = 'assets/'+name
             player = players.nth(i)
