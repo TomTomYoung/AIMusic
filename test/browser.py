@@ -375,8 +375,10 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(), 6)
-        for i, name in enumerate(('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike')):
+        self.assertEqual(players.count(), 10)
+        for i, name in enumerate(('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop')):
+            if i == 5:
+                self.page.reload()
             player = players.nth(i)
             self.assertIsNone(player.get_attribute('loop'))
             player.evaluate('(audio) => audio.play()')

@@ -37,12 +37,14 @@ test('each surface keeps two distinct, nonoverlapping footsteps from the same so
   assert.equal(fingerprints.size, 14);
 });
 
-test('latch, splash and extinguish are separate, non-clipping one-shots', async () => {
+test('exploration objects are distinct credited one-shots with bounded PCM', async () => {
   const props = new URL('../assets/props/', import.meta.url);
   const pack = JSON.parse(await fs.readFile(new URL('sources.json', props)));
   const meta = JSON.parse(await fs.readFile(new URL('rendered.json', props)));
-  assert.deepEqual(pack.sounds.map(x => x.id), ['latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike']);
+  assert.deepEqual(pack.sounds.map(x => x.id), ['latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop']);
+  assert.equal(new Set(Object.values(meta).map(s => s.wavSha256)).size, pack.sounds.length);
   for (const s of pack.sounds) {
+    assert.match(s.inputSha256, /^[a-f0-9]{64}$/);
     const wave = await fs.readFile(new URL(s.id + '.wav', props));
     assert.equal(s.mode, 'once');
     assert.equal(s.license, 'CC0-1.0');

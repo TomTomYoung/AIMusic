@@ -79,6 +79,65 @@
       "lengthFrames": 16000,
       "edgeFrames": 220,
       "gainDb": -1.92
+    },
+    {
+      "id": "lock-turn",
+      "source": "https://freesound.org/people/jcdecha/sounds/235467/",
+      "download": "https://cdn.freesound.org/previews/235/235467_3843719-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "a6a9b7ad7d60701768da65b4e8d18a5bb203b01765b71f084dcba4b1fe606c8d",
+      "mode": "once",
+      "monoMix": "stereo-average",
+      "startFrame": 0,
+      "lengthFrames": 142902,
+      "edgeFrames": 160,
+      "fadeOutFrames": 1280,
+      "gainDb": 18.71
+    },
+    {
+      "id": "light-chain",
+      "source": "https://freesound.org/people/loganzsound/sounds/874471/",
+      "download": "https://cdn.freesound.org/previews/874/874471_16682330-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "faaacdf1e0889c46e4491c3b712bcfa744fafa80a1f7010e5762e069b12c0c47",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 73293,
+      "edgeFrames": 160,
+      "fadeOutFrames": 1280,
+      "gainDb": 12.31
+    },
+    {
+      "id": "keyring-jingle",
+      "source": "https://freesound.org/people/Huglex/sounds/879765/",
+      "download": "https://cdn.freesound.org/previews/879/879765_12419669-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "3a9f245606dabd0f68aa995ea5487d001b15f7918970500405e5418beaaa6481",
+      "mode": "once",
+      "monoMix": "stereo-average",
+      "startFrame": 2400,
+      "lengthFrames": 17486,
+      "edgeFrames": 160,
+      "fadeOutFrames": 1280,
+      "gainDb": -1.46
+    },
+    {
+      "id": "coins-drop",
+      "source": "https://freesound.org/people/Rickmk2/sounds/162195/",
+      "download": "https://cdn.freesound.org/previews/162/162195_2407533-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "5ca64694926f40d949320cd3860f63cb7930a866318d98293e4b35db55c8da71",
+      "mode": "once",
+      "monoMix": "stereo-average",
+      "startFrame": 23525,
+      "lengthFrames": 43350,
+      "edgeFrames": 160,
+      "fadeOutFrames": 1280,
+      "gainDb": 0.9
     }
   ]
 }
