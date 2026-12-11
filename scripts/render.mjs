@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { renderPCM,encodeWAV,encodeMIDI } from '../src/audio.mjs';
+import { renderProjectPCM,encodeWAV,encodeMIDI } from '../src/audio.mjs';
 import { executeJob } from '../src/agent.mjs';
 import { validateProject } from '../src/core.mjs';
 const [input,output]=process.argv.slice(2);
@@ -11,7 +11,7 @@ try {
   const parsed=JSON.parse(await fs.readFile(input,'utf8'));
   const {project,options}=parsed.format==='aimusic-job'?executeJob(parsed):{project:validateProject(parsed),options:{sampleRate:44100,mode:'tail'}};
   // Finish all computation before creating a new, never-overwritten output directory.
-  const pcm=renderPCM(project,options),wav=encodeWAV(pcm),midi=encodeMIDI(project),score=JSON.stringify(project,null,2)+'\n';
+  const pcm=await renderProjectPCM(project,options),wav=encodeWAV(pcm),midi=encodeMIDI(project),score=JSON.stringify(project,null,2)+'\n';
   const files={'song.wav':wav,'song.mid':midi,'project.music.json':new TextEncoder().encode(score)};
   const inventory=Object.entries(files).map(([file,bytes])=>({file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')}));
   const report={format:'aimusic-render-report',version:1,projectId:project.id,...pcm.report,files:inventory,githubStored:false,reviewStatus:'candidate'};
