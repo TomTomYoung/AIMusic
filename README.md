@@ -12,6 +12,8 @@
 
 [金属のピコーンとテレビ風電子音](cue-collection.html) で20種類を個別または連続で試聴できます。[オフライン試聴室とWAV一式](examples/metal-tv-20.zip)。音源の再生成は NumPy・SciPy のある Python で `python scripts/render-cue-collection.py` を実行します。
 
+[M01 真鍮の鈴のピコーン↑](brass-pikoon.html) では、原音と10通りのアレンジを聴き比べられます。[個別WAVとオフライン試聴室](examples/brass-pikoon-10.zip)。再生成は `python scripts/render-brass-variations.py`。
+
 ## まず使う
 
 リポジトリのルートで、次を実行します。Pythonは開発時の静的HTTP配信に使うだけで、アプリのバックエンドではありません。

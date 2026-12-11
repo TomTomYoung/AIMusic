@@ -1,21 +1,13 @@
 """Rebuild the audition WAVs, HTML and offline ZIP. Requires NumPy and SciPy."""
-from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import base64
 import html
-import io
 import json
-import struct
-import wave
 
 import numpy as np
-from scipy import signal
+from cue_audio import ROOT, SOURCE, RATE, TAU, clock, ease, put, fade_end, light_room, metal_source, metal_note, master, wav_bytes
 
-ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'assets/metal-sources'
 OUT = ROOT / 'examples/se/cue-collection'
-RATE = 32000
-TAU = 2*np.pi
 TV = [
     ('correct', '正解のピンポーン', '短いピンから、一段高いポーンへ。'),
     ('buzzer', '不正解のブブー', '低いブザーが短く、長く、二度うなる。'),
@@ -30,76 +22,12 @@ TV = [
 ]
 
 
-def clock(seconds):
-    return np.arange(round(seconds*RATE)) / RATE
-
-
-def ease(value):
-    x=np.clip(value,0,1)
-    return x*x*(3-2*x)
-
-
-def put(mix, when, note):
-    start=round(when*RATE)
-    assert start+len(note)<=len(mix)
-    mix[start:start+len(note)]+=note
-
-
-def fade_end(x, seconds):
-    n=min(len(x), round(seconds*RATE))
-    x[-n:]*=ease(np.linspace(1,0,n))
-    return x
-
-
-def light_room(dry, depth):
-    # Short, irregular early reflections, followed by a damped, diffuse tail.
-    late=signal.sosfilt(signal.butter(2,4200,fs=RATE,output='sos'),dry)
-    out=dry.copy()
-    for ms,weight in ((29,.47),(43,.38),(61,-.33),(83,.24),(108,.18),(139,-.13),(177,.10),(223,.07),(281,-.05)):
-        shift=round(RATE*ms/1000)
-        out[shift:]+=depth*weight*late[:-shift]
-    return out
-
-
 def metal(m):
-    with wave.open(str(SOURCE/(m['key']+'.wav')),'rb') as w:
-        assert w.getparams()[:3]==(1,2,RATE)
-        sample=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768
-    anchor=m['anchorHz']
-    sample=signal.sosfilt(signal.butter(2,100,fs=RATE,btype='highpass',output='sos'),sample)
-    # Antialias the recording for the highest playback rate used in this cue.
-    max_step=max(1,m['upperHz']/anchor)
-    sample=signal.sosfilt(signal.butter(6,14200/max_step,fs=RATE,output='sos'),sample)
-    sample/=max(1e-9,np.max(np.abs(sample)))
-
-    # Extend the actual resonances once the short recording runs out. Preserve their
-    # relative frequencies and strengths, including close beating pairs when resolved.
-    nfft=16384
-    window=sample[round(.009*RATE):round(.113*RATE)]
-    spectrum=abs(np.fft.rfft(window*np.hanning(len(window)),nfft))
-    bins,_=signal.find_peaks(spectrum,distance=7)
-    bins=bins[(bins*RATE/nfft>max(105,anchor*.16))&(bins*RATE/nfft<13900)]
-    bins=sorted(bins,key=lambda i:-spectrum[i])[:12]
-    modes=[(i*RATE/nfft/anchor,spectrum[i]/spectrum[bins[0]]) for i in bins]
+    source=metal_source(m,m['upperHz'])
     decay=m['decay']
     dry=clock(1.0+decay*.86)*0
     for when,length,target,short in [(0,.090,m['upperHz']*.64,True),(.111,.53+decay*.52,m['upperHz'],False)]:
-        t=clock(length)
-        freq=target*(.93 if short else .78)**(1-ease(t/(.025 if short else .102)))
-        cycles=np.cumsum(freq)/RATE
-        pos=round(.006*RATE)+cycles/anchor*RATE
-        recorded=np.interp(pos,np.arange(len(sample)),sample,right=0)
-        recorded*=ease((len(sample)-pos)/(.014*RATE))
-        ringing=np.zeros_like(t)
-        for j,(ratio,weight) in enumerate(modes):
-            if target*ratio >= RATE*.45: continue
-            tau=decay/(.77+.22*ratio)
-            ringing+=weight*np.sin(TAU*cycles*ratio+.72*j)*np.exp(-t/tau)
-        ringing/=np.sqrt(sum(w*w for _,w in modes))
-        guide=.17*np.sin(TAU*cycles)*np.exp(-t/.46)
-        note=.83*recorded+ringing*(.47+.40*ease(t/.115))+guide
-        env=ease(t/(.009 if short else .016))*ease((length-t)/(.025 if short else .135))
-        put(dry,when,note*env*(.62 if short else 1.0))
+        put(dry,when,metal_note(source,m['anchorHz'],decay,length,target,short))
     return fade_end(light_room(dry,.35),.048)
 
 
@@ -159,27 +87,6 @@ def television(key):
     return fade_end(light_room(mix,.12)[:last+round(.18*RATE)],.037)
 
 
-def master(x):
-    # Match an active 100 ms window across the set; preserve the relative note levels.
-    energy=signal.fftconvolve(x*x,np.ones(round(.1*RATE))/round(.1*RATE),mode='valid')
-    gain=min(.215/np.sqrt(max(energy)),.82/np.max(abs(x)))
-    return np.asarray(np.rint(np.clip(x*gain,-1,1)*32767),dtype='<i2')
-
-
-def riff_chunk(tag, payload):
-    return tag+struct.pack('<I',len(payload))+payload+(b'\0' if len(payload)%2 else b'')
-
-
-def wav_bytes(pcm, title, credit):
-    body=io.BytesIO()
-    with wave.open(body,'wb') as w:
-        w.setparams((1,2,RATE,0,'NONE','not compressed'));w.writeframes(pcm.tobytes())
-    data=body.getvalue()
-    info=b'INFO'+riff_chunk(b'INAM',title.encode()+b'\0')+riff_chunk(b'ICMT',credit.encode()+b'\0')
-    data=data[8:]+riff_chunk(b'LIST',info)
-    return b'RIFF'+struct.pack('<I',len(data))+data
-
-
 def render_all():
     OUT.mkdir(parents=True,exist_ok=True)
     materials=json.loads((SOURCE/'sources.json').read_text())
@@ -219,7 +126,7 @@ def render_all():
     (OUT/'CREDITS.md').write_text('\n'.join(credits),encoding='utf-8')
 
     path='./examples/se/cue-collection/'
-    nav='<nav><a href="./se-lab.html">効果音工房</a></nav>'
+    nav='<nav><a href="./brass-pikoon.html">M01 真鍮の鈴の10種</a>　<a href="./se-lab.html">効果音工房</a></nav>'
     page=['<!doctype html><html lang="ja"><head><meta charset="utf-8">',
           '<meta name="viewport" content="width=device-width,initial-scale=1">',
           '<title>金属のピコーンとテレビ風電子音 | AIMusic</title>',

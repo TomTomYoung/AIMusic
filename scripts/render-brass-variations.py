@@ -1,0 +1,146 @@
+"""Render ten versions of M01 and package the audition. Requires NumPy and SciPy."""
+from dataclasses import dataclass
+from html import escape
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import json
+import wave
+
+import numpy as np
+from scipy import signal
+
+from cue_audio import ROOT, SOURCE, RATE, clock, ease, put, fade_end, light_room, metal_source, metal_note, master, wav_bytes
+
+OUT = ROOT / 'examples/se/brass-variations'
+ORIGINAL = ROOT / 'examples/se/cue-collection/m01-brass.wav'
+SOURCE_RECORD = next(r for r in json.loads((SOURCE/'sources.json').read_text()) if r['key']=='brass')
+
+
+@dataclass(frozen=True)
+class Variation:
+    name: str
+    detail: str
+    lead_length: float = .090
+    start: float = .111
+    lead_hz: float = 1480*.64
+    top_hz: float = 1480
+    length: float = .53+.54*.52
+    start_ratio: float = .78
+    glide: float = .102
+    hold: float = 0
+    attack: float = .016
+    offset: float = .006
+    colour_hz: float = 0
+    interval_cents: float = 0
+    room: float = .35
+    hall: bool = False
+
+
+VERSIONS = [
+    Variation('すぐ跳ねる', '「ピ」を45 msに詰め、55 msでもう「コーン」に入る。',lead_length=.045,start=.055),
+    Variation('間を置く', '最初の「ピ」の後を130 ms空け、高音を独立させる。',start=.220),
+    Variation('ひと息でせり上がる', '「ピ」の高さから220 msかけて切れ目なく上がる。',lead_length=.115,start=.085,start_ratio=.64,glide=.220),
+    Variation('一拍ためて跳ねる', '二音目の低い入りを90 ms保ち、次の27 msで上に跳ねる。',start_ratio=.69,hold=.090,glide=.027),
+    Variation('高く抜ける', '最初の高さは原音どおり。後ろだけ約5半音上げて1,976 Hzに抜ける。',top_hz=1976),
+    Variation('低く丸く響く', '二音をまとめて約4半音下げ、高い倍音を和らげる。',lead_hz=751,top_hz=1175,colour_hz=2400),
+    Variation('柔らかく立つ', '鈴を叩いた直後を飛ばし、二音目を68 msでふくらませる。',offset=.054,attack=.068),
+    Variation('うなりが残る', '同じ鈴の高音を7セントずらして重ね、余韻を細かく揺らす。',interval_cents=7,length=1.02),
+    Variation('短く止める', '二音目を260 msで収め、部屋の反射を足さずに止める。',length=.26,room=0),
+    Variation('遠くまで響く', '二音の音程と間は原音どおり。高音が消えた後に長い反射が残る。',hall=True),
+]
+
+
+def hall_return(dry):
+    time=clock(1.45)
+    noise=np.random.default_rng(417).standard_normal(len(time))
+    field=signal.sosfilt(signal.butter(2,3300,fs=RATE,output='sos'),noise)
+    field*=ease((time-.032)/.070)*np.exp(-np.maximum(0,time-.032)/.25)
+    field=fade_end(field,.09)
+    field/=np.linalg.norm(field)
+    wet=signal.fftconvolve(dry,field)
+    wet[:len(dry)]+=light_room(dry,.30)
+    return fade_end(wet,.12)
+
+
+def render(version):
+    m=SOURCE_RECORD
+    pitch_ratio=2**(version.interval_cents/1200)
+    source=metal_source(m,version.top_hz*pitch_ratio)
+    def voice(length,hz,short,**kwargs):
+        return metal_note(source,m['anchorHz'],m['decay'],length,hz,short,**kwargs)
+    lead=voice(version.lead_length,version.lead_hz,True,source_offset=version.offset)
+    def upper(hz):
+        return voice(version.length,hz,False,attack=version.attack,source_offset=version.offset,
+                     start_ratio=version.start_ratio,glide=version.glide,hold=version.hold)
+    body=upper(version.top_hz)
+    if version.interval_cents:
+        body=.57*body+.43*upper(version.top_hz*pitch_ratio)
+    dry=clock(version.start+version.length+(.30 if version.room else .015))*0
+    put(dry,0,lead)
+    put(dry,version.start,body)
+    if version.colour_hz:
+        dry=signal.sosfilt(signal.butter(2,version.colour_hz,fs=RATE,output='sos'),dry)
+    if version.hall:
+        return master(hall_return(dry))
+    return master(fade_end(light_room(dry,version.room),.025))
+
+
+def read_pcm(path):
+    with wave.open(str(path),'rb') as w:
+        assert w.getparams()[:3]==(1,2,RATE)
+        return np.frombuffer(w.readframes(w.getnframes()),'<i2')
+
+
+def make_page(rows, reel, offline=False):
+    folder='' if offline else './examples/se/brass-variations/'
+    original='M01.wav' if offline else './examples/se/cue-collection/m01-brass.wav'
+    css=(ROOT/'src/bells.css').read_text()
+    js=(ROOT/'src/bells-preview.js').read_text()
+    nav='' if offline else '<nav><a href="./cue-collection.html">金属・テレビ音の試聴室</a></nav>'
+    def player(label,filename):
+        audio=f'<audio controls preload="none" aria-label="{escape(label)}" src="{filename}"></audio>'
+        if offline: return audio
+        return audio+f'<a download href="{filename}" aria-label="{escape(label)}を保存">WAVを保存</a>'
+    blocks=['<!doctype html><html lang="ja"><head><meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width,initial-scale=1">',
+            '<title>M01 真鍮の鈴のピコーン↑ | AIMusic</title>',f'<style>{css}</style></head><body>',
+            '<header><strong>AIMusic</strong>'+nav+'</header><main><h1>真鍮の鈴のピコーン↑</h1>',
+            '<section class="sequence"><div><h2>原音 → B01〜B10</h2></div>'+player('原音と10種の連続試聴',folder+reel)+'</section>',
+            '<article><div><h2>M01 原音</h2><p>真鍮の鈴。比較の基準。</p></div>'+player('M01 原音',original)+'</article>']
+    for code,v,file,at in rows:
+        label=code+' '+v.name
+        blocks.append('<article><div><h2>'+escape(label)+'</h2><p>'+escape(v.detail)+f'</p><p class="fine">連続WAV {at:.1f}秒から</p></div>'+player(label,folder+file)+'</article>')
+    if offline: blocks.append('<p>原音と各案のWAVは、このHTMLと同じフォルダーにあります。</p>')
+    blocks.extend(['<p class="fine">元録音 <a href="'+SOURCE_RECORD['source']+'">bell.wav · UncleSigmund</a> / <a href="'+SOURCE_RECORD['license']+'">CC BY 4.0</a>。音程・音の立ち上がり・余韻を編集。</p>',
+                   '</main><script>'+js+'</script></body></html>'])
+    return '\n'.join(blocks)+'\n'
+
+
+def main():
+    OUT.mkdir(parents=True,exist_ok=True)
+    credit='Derived from '+SOURCE_RECORD['title']+' by '+SOURCE_RECORD['author']+' · '+SOURCE_RECORD['source']+' · '+SOURCE_RECORD['license']+'. Excerpt, pitch contour, envelope, modal sustain and reflections edited.'
+    rows=[]
+    sequence=[read_pcm(ORIGINAL)]
+    gap=np.zeros(round(.38*RATE),dtype='<i2')
+    position=len(sequence[0])
+    for index,version in enumerate(VERSIONS,1):
+        code=f'B{index:02d}'
+        pcm=render(version)
+        file=f'{code}.wav'
+        (OUT/file).write_bytes(wav_bytes(pcm,code+' '+version.name,credit))
+        rows.append((code,version,file,(position+len(gap))/RATE))
+        sequence.extend((gap,pcm))
+        position+=len(gap)+len(pcm)
+    reel='M01-B01-B10.wav'
+    (OUT/reel).write_bytes(wav_bytes(np.concatenate(sequence),'M01 + B01–B10',credit))
+    (ROOT/'brass-pikoon.html').write_text(make_page(rows,reel),encoding='utf-8')
+    members={'index.html':make_page(rows,reel,True).encode(),'M01.wav':ORIGINAL.read_bytes()}
+    for file in [r[2] for r in rows]+[reel]:
+        members[file]=(OUT/file).read_bytes()
+    with ZipFile(ROOT/'examples/brass-pikoon-10.zip','w') as archive:
+        for file,data in members.items():
+            archive.writestr(ZipInfo(file),data,compress_type=ZIP_DEFLATED)
+
+
+if __name__=='__main__':
+    main()
