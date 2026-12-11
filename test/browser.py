@@ -277,17 +277,19 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('a[href="./rise.html"]').click()
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
-        self.assertEqual(self.page.locator('audio').count(), 3)
-        for i, name in enumerate(['sine-rise', 'bright-rise', 'metal-fm-rise']):
+        self.assertEqual(self.page.locator('audio').count(), 6)
+        entries = [('rise', n) for n in ('sine-rise', 'bright-rise', 'metal-fm-rise')]
+        entries += [('friction', n) for n in ('bowed-cylinder', 'bowed-cymbal', 'wine-glass-rim')]
+        for i, (group, name) in enumerate(entries):
             player = self.page.locator('audio').nth(i)
             player.evaluate('(audio) => audio.play()')
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
             self.assertEqual(self.page.locator('audio').evaluate_all(
                 '(list) => list.filter(audio => !audio.paused).length'), 1)
-            for ext in ('wav', 'json'):
+            for ext in (('wav', 'json') if group == 'rise' else ('wav',)):
                 with self.page.expect_download() as got:
                     self.page.locator(f'a[download][href$="{name}.{ext}"]').click()
-                self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets/rise' / f'{name}.{ext}').read_bytes())
+                self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / 'assets' / group / f'{name}.{ext}').read_bytes())
         self.assertEqual(self.errors, [])
 
 if __name__=='__main__':
