@@ -18,6 +18,17 @@
       "onsetPeakBefore": 7451,
       "gain": 1.0554288015031539,
       "wavSha256": "92d4c3b16a00214be4d318dfe2c8b7dd02c2a5433fc98e50c8ec4dffbae55394"
+    },
+    "glockenspiel-c7": {
+      "frames": 48000,
+      "onsetPeakBefore": 1286,
+      "gain": 6.115085536547434,
+      "wavSha256": "145a69b0c80d62e63ea44b20ea4bf43a868729757f9d36306c1ec558f2ddd23c"
+    },
+    "glockenspiel-reverse": {
+      "frames": 48000,
+      "reverseOf": "glockenspiel-c7",
+      "wavSha256": "71797488395c9c71ab16871d4206533216b5eb621c1f156430dca86aa6828a7c"
     }
   }
 }

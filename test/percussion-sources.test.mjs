@@ -15,7 +15,7 @@ const load = async id => {
 const rms = (pcm, a, b) => Math.sqrt(pcm.slice(a,b).reduce((s,x) => s + x*x,0) / (b-a));
 
 test('real percussion WAVs match source provenance, pinned bytes and onset levels', async () => {
-  assert.deepEqual(bank.sources.map(x => x.id), ['triangle-open', 'triangle-muted', 'finger-cymbal']);
+  assert.deepEqual(bank.sources.map(x => x.id), ['triangle-open', 'triangle-muted', 'finger-cymbal', 'glockenspiel-c7']);
   for (const source of bank.sources) {
     const meta = rendered.files[source.id];
     const {wav, pcm} = await load(source.id);
@@ -43,4 +43,17 @@ test('same-instrument triangle comparison preserves the muted and free decay', a
   assert.ok(rms(a, 19200, 28800) > 5 * rms(b, 19200, 28800));
   assert.ok(rms(a, 19200, 28800) > 30);
   assert.match(bank.sources[2].inputFormat, /MP3/);
+});
+
+test('reverse glockenspiel is the exact PCM reverse of the dry one-shot', async () => {
+  const {pcm: one} = await load('glockenspiel-c7');
+  const {wav, pcm: reversed} = await load('glockenspiel-reverse');
+  const meta = rendered.files['glockenspiel-reverse'];
+  assert.equal(meta.reverseOf, 'glockenspiel-c7');
+  assert.equal(one.length, 48000);
+  assert.equal(meta.frames, reversed.length);
+  assert.equal(createHash('sha256').update(wav).digest('hex'), meta.wavSha256);
+  assert.ok(Math.abs(one[0]) < 32 && Math.abs(one.at(-1)) < 32);
+  assert.deepEqual(reversed, one.slice().reverse());
+  assert.ok(rms(reversed, 36000, 48000) > 5 * rms(reversed, 0, 12000));
 });

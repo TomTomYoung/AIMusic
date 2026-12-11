@@ -37,6 +37,25 @@
       "onsetFrame": 5993,
       "onsetWindowFrames": 1280,
       "fadeOutFrames": 2560
+    },
+    {
+      "id": "glockenspiel-c7",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_C7_01.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "WAV: PCM 16-bit, 44100 Hz, stereo",
+      "inputSha256": "b2ecbe0e60c983bbfaa49a1f45f8a11559f7dba27b8c8a032eb2cb7366a36910",
+      "startFrame": 0,
+      "endFrame": 48000,
+      "onsetFrame": 217,
+      "onsetWindowFrames": 1280,
+      "fadeOutFrames": 0,
+      "fadeInFrames": 120
+    }
+  ],
+  "reverse": [
+    {
+      "id": "glockenspiel-reverse",
+      "source": "glockenspiel-c7"
     }
   ]
 }

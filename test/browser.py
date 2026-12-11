@@ -277,11 +277,11 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('a[href="./rise.html"]').click()
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
-        self.assertEqual(self.page.locator('audio').count(), 13)
+        self.assertEqual(self.page.locator('audio').count(), 15)
         entries = [('rise', n) for n in ('sine-rise', 'bright-rise', 'metal-fm-rise')]
         entries += [('gestures', n) for n in ('soft-two-notes', 'top-short', 'tail-fixed', 'tail-rising')]
         entries += [('friction', n) for n in ('bowed-cylinder', 'bowed-cymbal', 'wine-glass-rim')]
-        entries += [('percussion', n) for n in ('triangle-open', 'triangle-muted', 'finger-cymbal')]
+        entries += [('percussion', n) for n in ('triangle-open', 'triangle-muted', 'finger-cymbal', 'glockenspiel-c7', 'glockenspiel-reverse')]
         for i, (group, name) in enumerate(entries):
             player = self.page.locator('audio').nth(i)
             player.evaluate('(audio) => audio.play()')

@@ -46,7 +46,8 @@ def render(source, samples, target):
     onset = source['onsetFrame']
     window = source['onsetWindowFrames']
     fade = source['fadeOutFrames']
-    if not 0 <= start <= onset < onset + window <= end - fade <= end <= len(samples) or fade == 1:
+    fade_in = source.get('fadeInFrames', 0)
+    if not 0 <= start <= onset < onset + window <= end - fade <= end <= len(samples) or fade == 1 or fade_in == 1 or not 0 <= fade_in <= onset - start:
         raise ValueError('Invalid source windows')
     onset_peak = max(map(abs, samples[onset:onset + window]))
     if not onset_peak:
@@ -56,6 +57,8 @@ def render(source, samples, target):
     for i in range(start, end):
         weight = (.5 - .5 * math.cos(math.pi * (end - 1 - i) / (fade - 1))
                   if fade and i >= end - fade else 1)
+        if fade_in and i < start + fade_in:
+            weight *= .5 - .5 * math.cos(math.pi * (i - start) / (fade_in - 1))
         value = round(samples[i] * gain * weight)
         if not -32768 <= value <= 32767:
             raise ValueError('Clipping after onset gain')
@@ -71,21 +74,36 @@ def main():
     bank = json.loads((DIR / 'sources.json').read_text())
     if bank['model'] != 'aimusic-percussion/1':
         raise ValueError('Unknown percussion model')
-    outputs = {}
-    for source in bank['sources']:
-        key = source['id']
+    def write_wav(key, samples):
+        path = DIR / f'{key}.wav'
+        payload = array.array('h', samples)
+        if sys.byteorder != 'little':
+            payload.byteswap()
+        with wave.open(str(path), 'wb') as wav:
+            wav.setparams((1, 2, RATE, len(payload), 'NONE', 'not compressed'))
+            wav.writeframes(payload.tobytes())
+        return sha(path.read_bytes())
+
+    def check_id(key):
         if not re.fullmatch(r'[a-z][a-z0-9-]+', key) or key in outputs:
             raise ValueError('Invalid or repeated source ID')
+
+    outputs = {}
+    rendered_pcm = {}
+    for source in bank['sources']:
+        key = source['id']
+        check_id(key)
         samples = load(source, args.cache)
         out, onset_peak, gain = render(source, samples, bank['targetOnsetPeak'])
-        path = DIR / f'{key}.wav'
-        if sys.byteorder != 'little':
-            out.byteswap()
-        with wave.open(str(path), 'wb') as wav:
-            wav.setparams((1, 2, RATE, len(out), 'NONE', 'not compressed'))
-            wav.writeframes(out.tobytes())
+        rendered_pcm[key] = out
         outputs[key] = {'frames': len(out), 'onsetPeakBefore': onset_peak,
-                        'gain': gain, 'wavSha256': sha(path.read_bytes())}
+                        'gain': gain, 'wavSha256': write_wav(key, out)}
+    for derivative in bank.get('reverse', []):
+        key = derivative['id']
+        check_id(key)
+        reversed_audio = rendered_pcm[derivative['source']][::-1]
+        outputs[key] = {'frames': len(reversed_audio), 'reverseOf': derivative['source'],
+                        'wavSha256': write_wav(key, reversed_audio)}
     (DIR / 'rendered.json').write_text(json.dumps(
         {'sampleRate': RATE, 'files': outputs}, indent=2) + '\n')
 
