@@ -1,0 +1,51 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "stone-on-stone-granular",
+      "source": "https://freesound.org/people/NikoletB/sounds/846425/",
+      "download": "https://cdn.freesound.org/previews/846/846425_1856262-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "e6887fd65429d5787f812667e200a763f0c3b4639955b03f022cedeb9d8d710f",
+      "mode": "once",
+      "startFrame": 84800,
+      "lengthFrames": 47360,
+      "edgeFrames": 1472,
+      "gainDb": 9,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3840
+    },
+    {
+      "id": "stone-on-stone-low-resonance",
+      "source": "https://freesound.org/people/NikoletB/sounds/846434/",
+      "download": "https://cdn.freesound.org/previews/846/846434_1856262-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "571af210c6a3468873c46029e5be70a2c8f0c759e059acd98eaa73aa39610a88",
+      "mode": "once",
+      "startFrame": 54720,
+      "lengthFrames": 50560,
+      "edgeFrames": 1600,
+      "gainDb": 10,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "heavy-stone-sliding-on-concrete",
+      "source": "https://freesound.org/people/Vrymaa/sounds/802691/",
+      "download": "https://cdn.freesound.org/previews/802/802691_13973196-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "95e0a7b97fd6096565ea7486b53a6e07b4d9bd3eb5995ea155170b96a574146d",
+      "mode": "once",
+      "startFrame": 59200,
+      "lengthFrames": 44160,
+      "edgeFrames": 1248,
+      "gainDb": 6,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 4160
+    }
+  ]
+}
