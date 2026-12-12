@@ -1,0 +1,26 @@
+{
+  "skin-gel-hand-squeeze": {
+    "frames": 17600,
+    "inputPeak": 0.840474,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "62b1e6e8e4c5f0ef9172956b5d3780b28c91c77ac3e06a49a3ab11229351a5cf"
+  },
+  "slime-wet-surface-impact": {
+    "frames": 15680,
+    "inputPeak": 0.746451,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a07c78fc27a692f2ff35b78947227c711e8e0a5cae5b1837260ef9998d7db348"
+  },
+  "suction-cup-glass-release": {
+    "frames": 9440,
+    "inputPeak": 0.649408,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3838438c045a9d97c58f51fcd9d8355f225d15bed2d265aaf57d758cd85184cd"
+  }
+}
