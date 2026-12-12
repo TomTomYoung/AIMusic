@@ -496,7 +496,13 @@ class BrowserTests(unittest.TestCase):
                  'impact/glass-bottle-break.wav','impact/ceramic-pot-break.wav','impact/ice-tray-crack.wav',
                  'impact/glass-pieces-contact.wav','impact/wood-sticks-snap.wav','impact/wood-sticks-crunch.wav',
                  'impact/glass-break-then-pieces.wav','impact/wine-glass-finger-tap.wav',
-                 'impact/glass-jar-set-wood.wav']
+                 'impact/glass-jar-set-wood.wav',
+                 'impact/ceramic-cup-nail-tap.wav',
+                 'impact/ceramic-lid-scrape.wav',
+                 'impact/porcelain-shards-contact.wav',
+                 'impact/pottery-fragments-drop.wav',
+                 'impact/ice-cube-into-glass.wav',
+                 'impact/ice-surface-scrape.wav']
         self.assertEqual(players.count(),len(paths))
         for i, name in enumerate(paths):
             player = players.nth(i)
