@@ -363,6 +363,49 @@
       "fadeOutFrames": 2400,
       "gainDb": -3,
       "monoMix": "stereo-average"
+    },
+    {
+      "id": "shoe-scuff-concrete",
+      "source": "https://freesound.org/people/LPA134/sounds/329514/",
+      "download": "https://cdn.freesound.org/previews/329/329514_424694-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "1a71e04fc17e1401b38d103893573380edc85af9ff2946e5c445fb13d440aef0",
+      "mode": "once",
+      "startFrame": 142400,
+      "lengthFrames": 15680,
+      "edgeFrames": 384,
+      "fadeOutFrames": 1920,
+      "gainDb": 4
+    },
+    {
+      "id": "sneaker-sole-screech",
+      "source": "https://freesound.org/people/olivierklein/sounds/712789/",
+      "download": "https://cdn.freesound.org/previews/712/712789_685620-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "5bceb2fe806e2f5ca41d7c85634306c45297f2201f00e314e9cd52d7f5fe4332",
+      "mode": "once",
+      "startFrame": 8640,
+      "lengthFrames": 17600,
+      "edgeFrames": 384,
+      "fadeOutFrames": 2240,
+      "gainDb": 4
+    },
+    {
+      "id": "running-wood-floor",
+      "source": "https://freesound.org/people/ralph.whitehead/sounds/565713/",
+      "download": "https://cdn.freesound.org/previews/565/565713_1971023-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "0409271f19c7f7ffbad63fa8b0f25004f7250c4da56417a3c4c37b0c744e0120",
+      "mode": "once",
+      "startFrame": 133760,
+      "lengthFrames": 57280,
+      "edgeFrames": 832,
+      "fadeOutFrames": 2880,
+      "gainDb": 5,
+      "monoMix": "stereo-average"
     }
   ]
 }

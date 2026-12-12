@@ -190,5 +190,29 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "1206f694ed2c223f860b136048b6e210f09f7f123a37afde6e6bc5de97b56dc8"
+  },
+  "shoe-scuff-concrete": {
+    "frames": 15680,
+    "inputPeak": 0.328943,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3facdbe96bd31b6ab44e448add84a8376fec59103b24fb1a5d6809a06d5071ad"
+  },
+  "sneaker-sole-screech": {
+    "frames": 17600,
+    "inputPeak": 0.275562,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "555e13a7ca4dd8e879102676ef1af20f911bd6abe1d5672b8ec6947af27b5ad1"
+  },
+  "running-wood-floor": {
+    "frames": 57280,
+    "inputPeak": 0.262739,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "92847508a71c912df830016c74de915fbae07e4927e23d22745952e6b102bdfb"
   }
 }

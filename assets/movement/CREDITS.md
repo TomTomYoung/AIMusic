@@ -30,3 +30,9 @@
 - ヒールでコンクリートの階段を下りる：[録音者 georgisound](https://freesound.org/people/georgisound/sounds/368835/)。下りの連続した足音。録音場所の自然な響きを残しています。
 - アスファルトに短く着地する：[録音者 m7med807](https://freesound.org/people/m7med807/sounds/792766/)。ジャンプ後の短い着地音。歩行や踏み切りとは別の素材です。
 - 硬い面に着地する：[録音者 elynch0901](https://freesound.org/people/elynch0901/sounds/464489/)。両足の着地に使える衝撃音。録音の床材は特定されていません。
+
+下記の動作音は実録（すべてCC0）。切り出し・ゲイン・入出力ハッシュを記録し、人工残響は付けていません。
+
+- 靴底がコンクリートを擦る：[録音者 LPA134](https://freesound.org/people/LPA134/sounds/329514/)。地面に靴底を短く擦る音。滑りやすい場面で足音に重ねられます。
+- スニーカーの靴底が鳴る：[録音者 olivierklein](https://freesound.org/people/olivierklein/sounds/712789/)。硬い路面にスニーカーを擦った近接録音。歩行や転倒そのものの音ではありません。
+- 木の床を駆ける：[録音者 ralph.whitehead](https://freesound.org/people/ralph.whitehead/sounds/565713/)。木床に続けて当たる足音。歩く一歩と走るリズムを使い分けられます。

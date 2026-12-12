@@ -505,13 +505,14 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(),24)
+        self.assertEqual(players.count(),27)
         names = ('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2',
                  'step-bare-wood-1','step-bare-wood-2','step-boots-wood-1','step-boots-wood-2',
                  'horse-grass-1','horse-grass-2','armor-move-1','armor-move-2',
                  'step-dry-leaves','step-leafy-path','step-fresh-snow','step-hard-snow','step-beach-sand',
                  'cloth-clothesline-flap','leather-jacket-creak','leather-jacket-buckle',
-                 'heels-up-concrete-stairs','heels-down-concrete-stairs','landing-asphalt','landing-hard-surface')
+                 'heels-up-concrete-stairs','heels-down-concrete-stairs','landing-asphalt','landing-hard-surface',
+                 'shoe-scuff-concrete','sneaker-sole-screech','running-wood-floor')
         for i, name in enumerate(names):
             rel = f'assets/movement/{name}.wav'
             player = players.nth(i)
