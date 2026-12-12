@@ -26,3 +26,10 @@
 - 紙の束を落とす：[録音者 Sheyvan](https://freesound.org/people/Sheyvan/sounds/524752/)。重なった紙が落ちる音。紙一枚をめくる素材とは別録音。
 - 木箱のふたを開ける：[録音者 The_Frisbee_of_Peace](https://freesound.org/people/The_Frisbee_of_Peace/sounds/573654/)。留め金単体とは別に、木箱を開ける動作を切り出した音。
 - 木箱の留め金を下ろす：[録音者 The_Frisbee_of_Peace](https://freesound.org/people/The_Frisbee_of_Peace/sounds/573650/)。留め具の短い金属音。ふた全体を閉める音ではありません。
+
+下記の動作音は実録（すべてCC0）。切り出し・ゲイン・入出力ハッシュを記録し、人工残響は付けていません。
+
+- 古い木の床がきしむ 1：[録音者 TheBuilder15](https://freesound.org/people/TheBuilder15/sounds/367053/)。古い木床を踏んだときの軋み。床のたわみを足音に重ねられます。
+- 古い木の床がきしむ 2：[録音者 TheBuilder15](https://freesound.org/people/TheBuilder15/sounds/367053/)。同じ録音から切り出した別テイク。
+- 洞窟の水滴：[録音者 radioscoopfi](https://freesound.org/people/radioscoopfi/sounds/607071/)。洞窟で録った水滴の短い区間。部屋全体の背景音とは別です。
+- 地下室の水滴：[録音者 antwerpsounddesign](https://freesound.org/people/antwerpsounddesign/sounds/547253/)。地下室で録った水滴一回分。録音に含まれる尾を残しています。

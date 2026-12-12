@@ -378,7 +378,8 @@ class BrowserTests(unittest.TestCase):
         names = ('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop',
                  'rope-tight-long','rope-tight-short','straw-rustle','straw-crunch','dry-leaves-crunch','sand-pour-pile','sand-pour-wood',
                  'paper-page-flip','book-page-turn','paper-tear','pencil-write-short',
-                 'paper-stack-drop','wooden-chest-open','wooden-chest-latch-down')
+                 'paper-stack-drop','wooden-chest-open','wooden-chest-latch-down',
+                 'old-floorboard-creak-1','old-floorboard-creak-2','cave-water-drop','basement-water-drop')
         self.assertEqual(players.count(), len(names))
         for i, name in enumerate(names):
             player = players.nth(i)

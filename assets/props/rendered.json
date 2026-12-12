@@ -190,5 +190,37 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "7fa97896197e3f82e79e775d61bf967cecf7660c2bca95464945f08892c5db87"
+  },
+  "old-floorboard-creak-1": {
+    "frames": 23680,
+    "inputPeak": 0.174708,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6e0836773134d2eb5eded1c56e97f25a6a23669b913f69c4932dea19f1634541"
+  },
+  "old-floorboard-creak-2": {
+    "frames": 25280,
+    "inputPeak": 0.169679,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e716a5564c20671905364660fa13ce2f2dabe744f8308129b0025251f3380892"
+  },
+  "cave-water-drop": {
+    "frames": 17600,
+    "inputPeak": 0.095423,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d3d8880f0232d77b97bd531c15d3a49d92cd3d52d30722db558d7c1907ec931f"
+  },
+  "basement-water-drop": {
+    "frames": 23040,
+    "inputPeak": 0.424717,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6ccc9d609ddeaf3740a0fb14add3bbef29794118e03e0a1da9bfd1547ec22eb8"
   }
 }

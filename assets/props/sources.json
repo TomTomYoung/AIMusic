@@ -347,6 +347,65 @@
       "fadeOutFrames": 1600,
       "gainDb": -1,
       "monoMix": "stereo-average"
+    },
+    {
+      "id": "old-floorboard-creak-1",
+      "source": "https://freesound.org/people/TheBuilder15/sounds/367053/",
+      "download": "https://cdn.freesound.org/previews/367/367053_6090639-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "0dd2acebe1b3bb22305f089d13422b38951326685cc8e305bf925d7b051eefbf",
+      "mode": "once",
+      "startFrame": 1920,
+      "lengthFrames": 23680,
+      "edgeFrames": 320,
+      "fadeOutFrames": 1600,
+      "gainDb": 8,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "old-floorboard-creak-2",
+      "source": "https://freesound.org/people/TheBuilder15/sounds/367053/",
+      "download": "https://cdn.freesound.org/previews/367/367053_6090639-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "0dd2acebe1b3bb22305f089d13422b38951326685cc8e305bf925d7b051eefbf",
+      "mode": "once",
+      "startFrame": 46080,
+      "lengthFrames": 25280,
+      "edgeFrames": 320,
+      "fadeOutFrames": 1600,
+      "gainDb": 8,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "cave-water-drop",
+      "source": "https://freesound.org/people/radioscoopfi/sounds/607071/",
+      "download": "https://cdn.freesound.org/previews/607/607071_12181695-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "a836e3cf16b124e1c345697aa16c401472279abf6bbd378d82b2b7c64a165c96",
+      "mode": "once",
+      "startFrame": 7680,
+      "lengthFrames": 17600,
+      "edgeFrames": 320,
+      "fadeOutFrames": 2560,
+      "gainDb": 12
+    },
+    {
+      "id": "basement-water-drop",
+      "source": "https://freesound.org/people/antwerpsounddesign/sounds/547253/",
+      "download": "https://cdn.freesound.org/previews/547/547253_11512256-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "e404739af2b3e781240db9db5f66c64751d30aa69c9418f4a3989085d880c4a6",
+      "mode": "once",
+      "startFrame": 1920,
+      "lengthFrames": 23040,
+      "edgeFrames": 320,
+      "fadeOutFrames": 3520,
+      "gainDb": 0,
+      "monoMix": "stereo-average"
     }
   ]
 }
