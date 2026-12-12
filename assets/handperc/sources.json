@@ -1,0 +1,92 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "castanet-single",
+      "source": "https://freesound.org/people/suonisordi/sounds/737094/",
+      "download": "https://cdn.freesound.org/previews/737/737094_1480880-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "18ceef5f7f0ee60b2ac06e163951af66625888827e33e4ff76fe98581e62ea67",
+      "mode": "once",
+      "startFrame": 106240,
+      "lengthFrames": 6400,
+      "edgeFrames": 224,
+      "gainDb": 3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1216
+    },
+    {
+      "id": "castanet-cluster",
+      "source": "https://freesound.org/people/suonisordi/sounds/737094/",
+      "download": "https://cdn.freesound.org/previews/737/737094_1480880-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "18ceef5f7f0ee60b2ac06e163951af66625888827e33e4ff76fe98581e62ea67",
+      "mode": "once",
+      "startFrame": 220160,
+      "lengthFrames": 24320,
+      "edgeFrames": 256,
+      "gainDb": -1,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1664
+    },
+    {
+      "id": "egg-shaker-short",
+      "source": "https://freesound.org/people/Tokoloshe-1/sounds/842250/",
+      "download": "https://cdn.freesound.org/previews/842/842250_18351705-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "5c590f0097425be8a2b96c2a522208fb0e2018dbaed444b309189484700a5e5b",
+      "mode": "once",
+      "startFrame": 296320,
+      "lengthFrames": 13120,
+      "edgeFrames": 384,
+      "gainDb": 6,
+      "fadeOutFrames": 1184
+    },
+    {
+      "id": "egg-shaker-rhythm-phrase",
+      "source": "https://freesound.org/people/Ainigmat/sounds/404841/",
+      "download": "https://cdn.freesound.org/previews/404/404841_2033613-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "24fa2c1f7f0e4d6eb677c94433d7e4651fcf987f479f0d74e34fb562e6c915fd",
+      "mode": "once",
+      "startFrame": 56320,
+      "lengthFrames": 123200,
+      "edgeFrames": 928,
+      "gainDb": -1,
+      "fadeOutFrames": 3104
+    },
+    {
+      "id": "frame-drum-round-hit",
+      "source": "https://freesound.org/people/cabled_mess/sounds/345632/",
+      "download": "https://cdn.freesound.org/previews/345/345632_5450487-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "f550927ef179c654669776beb4ab8d4705af081879ff0825959b67388a523178",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 44800,
+      "edgeFrames": 32,
+      "gainDb": -1,
+      "fadeOutFrames": 6400
+    },
+    {
+      "id": "bodhran-dry-hit",
+      "source": "https://freesound.org/people/Teh_Bucket/sounds/521586/",
+      "download": "https://cdn.freesound.org/previews/521/521586_2492921-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "eb064c83eea29f52b119e368cc5dcc870b93389ad6e9610fe1dbe4fa196761eb",
+      "mode": "once",
+      "startFrame": 100160,
+      "lengthFrames": 18240,
+      "edgeFrames": 192,
+      "gainDb": 5,
+      "fadeOutFrames": 3040
+    }
+  ]
+}
