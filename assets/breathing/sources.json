@@ -1,0 +1,65 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "single-deep-breath",
+      "source": "https://freesound.org/people/Sadiquecat/sounds/855831/",
+      "download": "https://cdn.freesound.org/previews/855/855831_5287430-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "27a1970f9512e61d46a4499dc65ea190c2d994cae247c35365a718bbb1183735",
+      "mode": "once",
+      "startFrame": 17280,
+      "lengthFrames": 86400,
+      "edgeFrames": 896,
+      "gainDb": -3,
+      "fadeOutFrames": 4000
+    },
+    {
+      "id": "running-breath-performed",
+      "source": "https://freesound.org/people/SPAudiobooks/sounds/843335/",
+      "download": "https://cdn.freesound.org/previews/843/843335_16019975-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "495da1694ccdfcbf99deb19b09f6daf8af12ca889aa8f85cb69fcb65f52e8201",
+      "mode": "once",
+      "startFrame": 98240,
+      "lengthFrames": 154880,
+      "edgeFrames": 2048,
+      "gainDb": 0,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 4000
+    },
+    {
+      "id": "rapid-heavy-breathing",
+      "source": "https://freesound.org/people/OwlStorm/sounds/151206/",
+      "download": "https://cdn.freesound.org/previews/151/151206_140737-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "e509b1ff3165b79de03a71940e390f8c51c30dcd604641c3b841d62d6605da55",
+      "mode": "once",
+      "startFrame": 47040,
+      "lengthFrames": 98880,
+      "edgeFrames": 1952,
+      "gainDb": 11,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3360
+    },
+    {
+      "id": "push-up-effort-breath",
+      "source": "https://freesound.org/people/TSP-Talk/sounds/844843/",
+      "download": "https://cdn.freesound.org/previews/844/844843_14079354-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "9e7b2b0b1c5a2de3e3fc1a8e053cae6e44ba79617952e0c309b8804940630753",
+      "mode": "once",
+      "startFrame": 390080,
+      "lengthFrames": 120320,
+      "edgeFrames": 1728,
+      "gainDb": 10,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3328
+    }
+  ]
+}
