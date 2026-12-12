@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
+<title>機械室の試聴 | AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a>　<a href="./rise.html">上昇音・打音素材</a>　<a href="./footsteps.html">足音素材</a>　<a href="./props.html">探索道具素材</a>　<a href="./ambience.html">環境音素材</a></nav></header>
+<main>
+<h1>機械室の試聴</h1>
+<p>起動、定常音、手元の操作を独立した素材として試聴できます。操作音は別の設備で録った演出用の素材で、停止音や故障音ではありません。</p>
+<article>
+<div><h2>給湯機が立ち上がる</h2><p>実際の給湯機の起動。無音に近い状態から低いうなりが立ち上がる部分。</p></div>
+<audio controls preload="none" aria-label="給湯機が立ち上がる" src="./assets/equipment/heater-start.wav"></audio>
+<a href="./assets/equipment/heater-start.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>給湯機の運転音</h2><p>同じ給湯機の定常区間。起動とは切り離してループで再生。</p></div>
+<audio controls preload="none" loop aria-label="給湯機の運転音" src="./assets/equipment/heater-steady-loop.wav"></audio>
+<a href="./assets/equipment/heater-steady-loop.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>暖房機械室の配管まわり</h2><p>旧校舎のコンクリート造の暖房室で配管の近くを録音。ポンプ単体ではありません。</p></div>
+<audio controls preload="none" loop aria-label="暖房機械室の配管まわり" src="./assets/equipment/heating-room-pipes-loop.wav"></audio>
+<a href="./assets/equipment/heating-room-pipes-loop.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>バルブの取っ手がきしむ</h2><p>シャワーのバルブを回した録音。少量の水音が含まれます。</p></div>
+<audio controls preload="none" aria-label="バルブの取っ手がきしむ" src="./assets/equipment/shower-valve-handle.wav"></audio>
+<a href="./assets/equipment/shower-valve-handle.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>機器から空気が抜ける</h2><p>掘削設備で録った空気放出。温水配管のエア抜きではなく、演出用の素材です。</p></div>
+<audio controls preload="none" aria-label="機器から空気が抜ける" src="./assets/equipment/equipment-air-release.wav"></audio>
+<a href="./assets/equipment/equipment-air-release.wav" download>WAV</a>
+</article>
+<p class="fine">32 kHz・モノラル。<a href="./assets/equipment/CREDITS.md">録音の出典</a> · <a href="./assets/equipment/sources.json" download>再生成用JSON</a></p>
+</main>
+<script src="./src/bells-preview.js" defer></script>
+</body>
+</html>

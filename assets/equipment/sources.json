@@ -1,0 +1,78 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "heater-start",
+      "source": "https://freesound.org/people/WavJunction.com/sounds/553529/",
+      "download": "https://cdn.freesound.org/previews/553/553529_9514571-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "07efa036af4a434f3ac10925256430a352dcd9e48c4aed7a4dab79439cb56ff5",
+      "mode": "once",
+      "startFrame": 640,
+      "lengthFrames": 56640,
+      "edgeFrames": 480,
+      "gainDb": 12,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 2880
+    },
+    {
+      "id": "heater-steady-loop",
+      "source": "https://freesound.org/people/WavJunction.com/sounds/553529/",
+      "download": "https://cdn.freesound.org/previews/553/553529_9514571-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "07efa036af4a434f3ac10925256430a352dcd9e48c4aed7a4dab79439cb56ff5",
+      "mode": "loop",
+      "startFrame": 195200,
+      "lengthFrames": 104000,
+      "edgeFrames": 11200,
+      "gainDb": 12,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "heating-room-pipes-loop",
+      "source": "https://freesound.org/people/RutgerMuller/sounds/104086/",
+      "download": "https://cdn.freesound.org/previews/104/104086_179538-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "6995555acae3f740401b48252344657416eba822617b339119b4aa399cbbb71c",
+      "mode": "loop",
+      "startFrame": 192320,
+      "lengthFrames": 104000,
+      "edgeFrames": 11520,
+      "gainDb": 0,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "shower-valve-handle",
+      "source": "https://freesound.org/people/CHallSmith/sounds/870874/",
+      "download": "https://cdn.freesound.org/previews/870/870874_18412227-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "350580cebb78b89b57b23e60421ff9b687809fef982a64058aeafd468fbf3ae5",
+      "mode": "once",
+      "startFrame": 132800,
+      "lengthFrames": 20800,
+      "edgeFrames": 416,
+      "gainDb": -2,
+      "fadeOutFrames": 2080
+    },
+    {
+      "id": "equipment-air-release",
+      "source": "https://freesound.org/people/mcpable/sounds/131932/",
+      "download": "https://cdn.freesound.org/previews/131/131932_1542102-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "9c4e18a2513174c84da7a3be57cc4f05537e91a07e4892bfa4c49d1a80341f98",
+      "mode": "once",
+      "startFrame": 1920,
+      "lengthFrames": 58560,
+      "edgeFrames": 320,
+      "gainDb": 0,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 2880
+    }
+  ]
+}

@@ -340,6 +340,25 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
         self.assertEqual(self.errors, [])
 
+    def test_equipment_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./equipment.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        names = ('heater-start','heater-steady-loop','heating-room-pipes-loop',
+                 'shower-valve-handle','equipment-air-release')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/equipment/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), i in (1,2))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'),1)
+        self.check_audio_downloads('equipment.html', [f'assets/equipment/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
     def test_23_distinct_footsteps_play_and_download(self):
         self.page.goto(self.url + 'ambience.html')
         self.page.locator('a[href="./footsteps.html"]').click()
