@@ -134,5 +134,61 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "107466cb9f28477e068446203f93acdadeff772363a8d2dbd4addb0f1238576e"
+  },
+  "paper-page-flip": {
+    "frames": 20800,
+    "inputPeak": 0.367704,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "93a25d780d4f6e074fcd3def8fdc49712b6b6bf2a470f8dca81c9b60fa151873"
+  },
+  "book-page-turn": {
+    "frames": 28800,
+    "inputPeak": 0.091857,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d5d018e1036eaa53b54689c4ce05375d72640248cd6b40294373c4c7838a65a5"
+  },
+  "paper-tear": {
+    "frames": 88000,
+    "inputPeak": 0.6151,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "62e36346c338ef63a1e8dc7eee9f0a6482a00f34747858a25a662b79a769fd51"
+  },
+  "pencil-write-short": {
+    "frames": 22080,
+    "inputPeak": 0.263433,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a7d6d7198ddfffcbc31a35cd4e65d9807226662a1c91be43fad5d9bb7bac575a"
+  },
+  "paper-stack-drop": {
+    "frames": 16320,
+    "inputPeak": 0.750008,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "23c6ec393a490e7d2397b666f3079368ee3d3e577ce798e7fe9518c55aad1e05"
+  },
+  "wooden-chest-open": {
+    "frames": 42560,
+    "inputPeak": 0.184697,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d227e3fe51f9d7fe0ad353452f382778c8b7dc1eb5e5fcf13ecd419971bbc26d"
+  },
+  "wooden-chest-latch-down": {
+    "frames": 15680,
+    "inputPeak": 0.619525,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "7fa97896197e3f82e79e775d61bf967cecf7660c2bca95464945f08892c5db87"
   }
 }

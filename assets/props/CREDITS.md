@@ -13,3 +13,16 @@
 砂素材はCC0の別々の録音。切り出し・ゲイン・入力と出力のハッシュを保存し、環境音成分の分離や人工残響の追加はしていません。
 - 砂を砂の上に注ぐ：[録音者 nicoproson](https://freesound.org/people/nicoproson/sounds/627070/)
 - 砂を木に落とす：[録音者 martinimeniscus](https://freesound.org/people/martinimeniscus/sounds/199334/)
+
+下記の動作音は実録（すべてCC0）。切り出し・ゲイン・入出力ハッシュを記録し、人工残響は付けていません。
+
+- 紙一枚をめくる：[録音者 Beussa](https://freesound.org/people/Beussa/sounds/749880/)。本のページを再現するために、一枚の紙をめくった録音。
+- 本のページを一枚めくる：[録音者 pierreluclandry](https://freesound.org/people/pierreluclandry/sounds/840192/)。本のページを近くで録った音。紙一枚をめくった素材とは別録音。
+- 紙を裂く：[録音者 florianreichelt](https://freesound.org/people/florianreichelt/sounds/447385/)。裂け始めから強い破れまでを含む短い区間。
+- 鉛筆で短く書く：[録音者 ani_music](https://freesound.org/people/ani_music/sounds/632475/)。鉛筆を紙に走らせる短い抜粋。
+
+下記の動作音は実録（すべてCC0）。切り出し・ゲイン・入出力ハッシュを記録し、人工残響は付けていません。
+
+- 紙の束を落とす：[録音者 Sheyvan](https://freesound.org/people/Sheyvan/sounds/524752/)。重なった紙が落ちる音。紙一枚をめくる素材とは別録音。
+- 木箱のふたを開ける：[録音者 The_Frisbee_of_Peace](https://freesound.org/people/The_Frisbee_of_Peace/sounds/573654/)。留め金単体とは別に、木箱を開ける動作を切り出した音。
+- 木箱の留め金を下ろす：[録音者 The_Frisbee_of_Peace](https://freesound.org/people/The_Frisbee_of_Peace/sounds/573650/)。留め具の短い金属音。ふた全体を閉める音ではありません。

@@ -376,7 +376,9 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
         names = ('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop',
-                 'rope-tight-long','rope-tight-short','straw-rustle','straw-crunch','dry-leaves-crunch','sand-pour-pile','sand-pour-wood')
+                 'rope-tight-long','rope-tight-short','straw-rustle','straw-crunch','dry-leaves-crunch','sand-pour-pile','sand-pour-wood',
+                 'paper-page-flip','book-page-turn','paper-tear','pencil-write-short',
+                 'paper-stack-drop','wooden-chest-open','wooden-chest-latch-down')
         self.assertEqual(players.count(), len(names))
         for i, name in enumerate(names):
             player = players.nth(i)

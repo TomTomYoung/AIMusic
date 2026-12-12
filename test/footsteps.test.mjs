@@ -41,7 +41,7 @@ test('exploration objects are distinct credited one-shots with bounded PCM', asy
   const props = new URL('../assets/props/', import.meta.url);
   const pack = JSON.parse(await fs.readFile(new URL('sources.json', props)));
   const meta = JSON.parse(await fs.readFile(new URL('rendered.json', props)));
-  assert.deepEqual(pack.sounds.map(x => x.id), ['latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop','rope-tight-long','rope-tight-short','straw-rustle','straw-crunch','dry-leaves-crunch','sand-pour-pile','sand-pour-wood']);
+  assert.deepEqual(pack.sounds.map(x => x.id), ['latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop','rope-tight-long','rope-tight-short','straw-rustle','straw-crunch','dry-leaves-crunch','sand-pour-pile','sand-pour-wood','paper-page-flip','book-page-turn','paper-tear','pencil-write-short','paper-stack-drop','wooden-chest-open','wooden-chest-latch-down']);
   assert.equal(new Set(Object.values(meta).map(s => s.wavSha256)).size, pack.sounds.length);
   for (const group of ['rope-tension','straw']) {
     const takes = pack.sounds.filter(s => s.sourceGroup === group);
