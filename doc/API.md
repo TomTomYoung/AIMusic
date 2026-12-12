@@ -94,6 +94,24 @@ MusicErrorのcodeとmessageを確認します。REVISION_CONFLICTは状態を読
 
 失敗時に自動で制限を外したり、不正ノートを無断削除して成功扱いにしたりしません。
 
+## ギター、ベース、リュート、滑音
+
+[弦の奏法と材質の音](../strings.html) のIDをトラックの `instrument` に指定します。表示された鍵盤位置で原速になり、それ以外では最寄りの録音を移調します。音域のちょうど中間では低い側を優先します。
+
+`nylonGuitar` は強さ1〜54で指弾き、55〜95で中程度のピック、96〜127で強いピックを選びます。`steelGuitar` は同じ境界で弱・中・強を切り替えます。`nylonFinger` は全域で指弾き、`nylonPick` と `jazzGuitar` は79と80の間で2段階に切り替えます。
+
+ベースは `bassFinger` と `bassPick` の強弱がそれぞれ2段階です。切り替えは79と80の間です。`bassShort` はスタッカートで `bassGhost` は音程を弱めたゴーストノートです。原音の位置は23、28、33、38、43、48。ミュートや弦を放す音は試聴室で単独保存できます。`luteCourse` と `guitarHarmonic` は合成音です。
+
+`violinSlideUp`、`violaSlideUp`、`celloSlideUp`、`contrabassSlideUp` は、原速では発音から235 ms後に完全五度上へ移動し始めます。末尾の `Up` を `Down` に替えると完全五度下に移動します。各音色の原速は順に69、59、57、40です。移調すると長さと移動時間も変わり、短い音符では到達前に音が切れることがあります。原速なら1.4秒以上の音符で末尾まで確認できます。MIDIは開始音と近いGM音色を出力します。速度変化を含む音そのものはWAVを使ってください。
+
+試聴室の「奏法を試す」から保存したJSONは `node scripts/render-techniques.mjs output custom.json` でWAVに戻せます。ストロークはEm・E・Am・C・D・Dm・G、上下2方向、弦の間隔6〜180 msに対応します。滑音は上下12半音まで、移動時間100〜1400 msで設定できます。収録例の再生成は次の順番です。録音から作り直す場合はPython 3とFFmpegが必要です。既存の録音WAVを使う場合は最後のコマンドだけで済みます。
+
+```sh
+python scripts/render-string-recordings.py --bank strings --cache /tmp/aimusic-string-input
+python scripts/render-string-recordings.py --bank materials --cache /tmp/aimusic-material-input
+node scripts/render-techniques.mjs
+```
+
 ## 実録の鐘
 
 トラックの `instrument` に `handbell`、`templeBell`、`tubularBell` を指定できます。原音の鍵盤位置は順に85、48、60です。作曲室・Worker・エージェント・CLIは発音するトラックのWAVだけを読み込みます。Nodeで音声モジュールを直接使う場合は `await renderProjectPCM(project, options)` を呼びます。WAVは実録から再生し、MIDIでは対応するGM音色を指定します。[録音の出典と加工](../assets/bells/CREDITS.md)。

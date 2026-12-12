@@ -19,7 +19,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def read_input(source, cache):
+def read_input(source, cache, *, stop_after=None):
     suffix = Path(source['download']).suffix
     path = cache / (source['id'] + suffix)
     allowed_hashes = {source['inputSha256'], *source.get('alternateInputSha256', [])}
@@ -36,8 +36,9 @@ def read_input(source, cache):
     if mix not in ('ffmpeg-default', 'stereo-average'):
         raise ValueError('Unknown mono mix')
     filters = ['-af', 'pan=mono|c0=0.5*c0+0.5*c1'] if mix == 'stereo-average' else []
+    duration = [] if stop_after is None else ['-t', str(stop_after)]
     samples = array.array('f', subprocess.check_output([
-        'ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', *filters, '-ac', '1',
+        'ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', *duration, *filters, '-ac', '1',
         '-ar', str(RATE), '-c:a', 'pcm_f32le', '-f', 'f32le', 'pipe:1']))
     if sys.byteorder != 'little':
         samples.byteswap()

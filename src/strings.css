@@ -1,0 +1,39 @@
+[hidden]{display:none!important}
+header,main{max-width:68rem}
+.studio{margin:1.4rem 0 1rem;padding:1rem 1.25rem;background:#1a2630;border-radius:.75rem;border:1px solid #37505a}
+.fields{display:grid;grid-template-columns:1fr 1.5fr .85fr 1.25fr 1.2fr;gap:.8rem;margin:.85rem 0;align-items:end}
+label{display:grid;font-size:.88rem;gap:.3rem;color:#b5c8d5;min-width:0}
+label:has(output){grid-template-columns:minmax(0,1fr) auto}
+label output{grid-row:1;grid-column:2;color:#9fe8d0;justify-self:end}
+input,select,button{min-width:0;font:inherit;line-height:1.3;border:1px solid #46586b;border-radius:.45rem;background:#131d28;color:#eef5fa;padding:.53rem .55rem}
+.fields select,.fields input{grid-column:1/-1;width:100%}
+input[type=range]{padding:0;accent-color:#94dcc3;height:2.25rem;margin:0}
+button{cursor:pointer;font-weight:600}
+button:disabled{opacity:.5;cursor:auto}
+#preview,#sequence{background:#94dcc3;color:#10151d;border-color:#94dcc3}
+summary{color:#94dcc3;cursor:pointer}
+details a{display:inline-block;margin:.4rem 1rem .25rem 0}
+.actions,.filters,.state{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+#message{font-size:.86rem;margin:.65rem 0 0}
+.tools{position:sticky;top:0;z-index:1;background:#10151d;padding:1rem 0 .5rem;border-bottom:1px solid #34414f}
+#search{flex:1 1 13rem}
+.state{justify-content:space-between;color:#b8c5d0;margin-top:.45rem;font-size:.86rem}
+#now,section.bank h2{color:#94dcc3}
+section.bank h2{padding:1.75rem 0 .75rem;font-size:1.24rem}
+h3{font-size:1.04rem;margin:0}
+small{color:#9bb2c6;overflow-wrap:anywhere}
+article.active{background:#192f31;box-shadow:-.4rem 0 #94dcc3}
+article{scroll-margin-top:11rem}
+@media(min-width:921px){.fields:has([data-mode=slide]:not([hidden])){grid-template-columns:1fr 1.5fr 1.5fr 1.5fr}}
+@media(max-width:920px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields label:has(output){grid-column:1/-1}}
+@media(max-width:690px){
+  .studio{padding:.9rem;margin:1rem 0}
+  .actions,.fields,.filters{gap:.5rem}
+  .actions,.state{font-size:.83rem}
+  #search{order:3;flex-basis:100%}
+  #group{flex:1}
+  .fields{grid-template-columns: .87fr 1.13fr}
+  .tools{padding-top:.55rem}
+  article{gap:.5rem}
+  .fields select{padding-inline:.2rem}
+}
