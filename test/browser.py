@@ -505,20 +505,28 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(),20)
+        self.assertEqual(players.count(),24)
         names = ('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2',
                  'step-bare-wood-1','step-bare-wood-2','step-boots-wood-1','step-boots-wood-2',
                  'horse-grass-1','horse-grass-2','armor-move-1','armor-move-2',
                  'step-dry-leaves','step-leafy-path','step-fresh-snow','step-hard-snow','step-beach-sand',
-                 'cloth-clothesline-flap','leather-jacket-creak','leather-jacket-buckle')
+                 'cloth-clothesline-flap','leather-jacket-creak','leather-jacket-buckle',
+                 'heels-up-concrete-stairs','heels-down-concrete-stairs','landing-asphalt','landing-hard-surface')
         for i, name in enumerate(names):
             rel = f'assets/movement/{name}.wav'
             player = players.nth(i)
             self.assertEqual(player.get_attribute('src'), './'+rel)
             self.assertIsNone(player.get_attribute('loop'))
-            player.evaluate('(a) => a.play()')
+            playing = player.evaluate('''async a => {
+                await a.play();
+                return a.duration > 0 && !a.error &&
+                    [...document.querySelectorAll("audio")].every(b => b === a || b.paused);
+            }''')
+            self.assertTrue(playing, name)
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
-            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+            if name == 'landing-asphalt':
+                # This one-shot finishes in under 100 ms; verify it reaches the end.
+                wait(self.page, f'() => document.querySelectorAll("audio")[{i}].ended')
         self.check_audio_downloads('movement.html', [f'assets/movement/{name}.wav' for name in names])
         self.assertEqual(self.errors,[])
 

@@ -303,6 +303,66 @@
       "edgeFrames": 320,
       "fadeOutFrames": 1600,
       "gainDb": -2
+    },
+    {
+      "id": "heels-up-concrete-stairs",
+      "source": "https://freesound.org/people/georgisound/sounds/368832/",
+      "download": "https://cdn.freesound.org/previews/368/368832_6790631-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "5cc1fb48b39a3e00e3e3993d973091e10e3e5056e0c19d4e90dee61baaa9b48c",
+      "mode": "once",
+      "startFrame": 210240,
+      "lengthFrames": 58560,
+      "edgeFrames": 832,
+      "fadeOutFrames": 3520,
+      "gainDb": -1,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "heels-down-concrete-stairs",
+      "source": "https://freesound.org/people/georgisound/sounds/368835/",
+      "download": "https://cdn.freesound.org/previews/368/368835_6790631-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "9c3a1041043beb2426076688dd7d4aac5f652b0065422bd7d665f3268f42314a",
+      "mode": "once",
+      "startFrame": 142080,
+      "lengthFrames": 61120,
+      "edgeFrames": 1024,
+      "fadeOutFrames": 4160,
+      "gainDb": 1,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "landing-asphalt",
+      "source": "https://freesound.org/people/m7med807/sounds/792766/",
+      "download": "https://cdn.freesound.org/previews/792/792766_16582660-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "e05e8fce39ffabcc5a947265583e496477c26cdf5a4d9f3fbe1cc2dc14a5e094",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 3024,
+      "edgeFrames": 64,
+      "fadeOutFrames": 160,
+      "gainDb": 0,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "landing-hard-surface",
+      "source": "https://freesound.org/people/elynch0901/sounds/464489/",
+      "download": "https://cdn.freesound.org/previews/464/464489_4814007-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "c555b6d524fd92210834dd4f9d684646e75d33f7f872fbeae3925a2f62a2ce58",
+      "mode": "once",
+      "startFrame": 5120,
+      "lengthFrames": 16000,
+      "edgeFrames": 320,
+      "fadeOutFrames": 2400,
+      "gainDb": -3,
+      "monoMix": "stereo-average"
     }
   ]
 }

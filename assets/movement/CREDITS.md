@@ -23,3 +23,10 @@
 - 物干しの布がはためく：[録音者 leonelmail](https://freesound.org/people/leonelmail/sounds/330638/)。物干しに掛けた布の短いはためき。歩くときの衣擦れとは別です。
 - 革の上着がきしむ：[録音者 Vrymaa](https://freesound.org/people/Vrymaa/sounds/734598/)。重い革の上着を着けたときの軋み。金属の留め具の録音とは分けています。
 - 革の上着のバックルを扱う：[録音者 Vrymaa](https://freesound.org/people/Vrymaa/sounds/734599/)。金属バックルの短い操作。革のきしみも録音に含まれます。
+
+下記の動作音は実録（すべてCC0）。切り出し・ゲイン・入出力ハッシュを記録し、人工残響は付けていません。
+
+- ヒールでコンクリートの階段を上る：[録音者 georgisound](https://freesound.org/people/georgisound/sounds/368832/)。階段を上る連続した足音。平らな面での一歩とは別の素材です。
+- ヒールでコンクリートの階段を下りる：[録音者 georgisound](https://freesound.org/people/georgisound/sounds/368835/)。下りの連続した足音。録音場所の自然な響きを残しています。
+- アスファルトに短く着地する：[録音者 m7med807](https://freesound.org/people/m7med807/sounds/792766/)。ジャンプ後の短い着地音。歩行や踏み切りとは別の素材です。
+- 硬い面に着地する：[録音者 elynch0901](https://freesound.org/people/elynch0901/sounds/464489/)。両足の着地に使える衝撃音。録音の床材は特定されていません。
