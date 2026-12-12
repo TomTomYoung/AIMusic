@@ -1,0 +1,49 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "flame-transfer-to-match",
+      "source": "https://freesound.org/people/cookies+policy/sounds/556210/",
+      "download": "https://cdn.freesound.org/previews/556/556210_10713160-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "613bf9342682bd590ca9026c420326153493142cfdbedcf8c20276cced7846b7",
+      "mode": "once",
+      "startFrame": 3840,
+      "lengthFrames": 18880,
+      "edgeFrames": 352,
+      "gainDb": 8,
+      "fadeOutFrames": 2176
+    },
+    {
+      "id": "firestarter-first-crackle",
+      "source": "https://freesound.org/people/loganzsound/sounds/872959/",
+      "download": "https://cdn.freesound.org/previews/872/872959_16682330-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "d4a4eb447ade96a7196b53759578ad2e3ec9c197fb356c84bbc6b582c83bee00",
+      "mode": "once",
+      "startFrame": 39360,
+      "lengthFrames": 64640,
+      "edgeFrames": 992,
+      "gainDb": 24,
+      "fadeOutFrames": 3584
+    },
+    {
+      "id": "fire-extinguished-by-water-hiss",
+      "source": "https://freesound.org/people/15GKovacovaJulie/sounds/461080/",
+      "download": "https://cdn.freesound.org/previews/461/461080_9676039-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "981545a34a7cd00eba86ad5a9db75454d5a993eae30aaf9329aa46d8d32b07f2",
+      "mode": "once",
+      "startFrame": 4800,
+      "lengthFrames": 76800,
+      "edgeFrames": 704,
+      "gainDb": 9,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 6080
+    }
+  ]
+}
