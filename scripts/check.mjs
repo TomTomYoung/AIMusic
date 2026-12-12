@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 for(const dir of ['src','scripts','test'])for(const name of await fs.readdir(dir))if(name.endsWith('.mjs')){
  const r=spawnSync(process.execPath,['--check',`${dir}/${name}`],{encoding:'utf8'});if(r.status!==0)throw Error(r.stderr);
 }
-for(const page of ['index.html','se.html','se-lab.html','bells.html','rise.html','primitives.html','impact.html','ambience.html','boats.html','kitchen.html','workshop.html','insects.html','foley.html','fauna.html','wheels.html','footsteps.html','movement.html','props.html','sound-room.html','cue-collection.html','brass-pikoon.html','brass-light.html','brass-l05.html']){
+for(const page of ['index.html','se.html','se-lab.html','bells.html','rise.html','primitives.html','impact.html','ambience.html','boats.html','kitchen.html','workshop.html','vehicles.html','insects.html','foley.html','fauna.html','wheels.html','footsteps.html','movement.html','props.html','sound-room.html','cue-collection.html','brass-pikoon.html','brass-light.html','brass-l05.html']){
   const html=await fs.readFile(page,'utf8');
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);if(new Set(ids).size!==ids.length)throw Error('Duplicate HTML IDs');
   for(const m of html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g))await fs.access(m[1]);
