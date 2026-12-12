@@ -1,0 +1,81 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "upright-f4-quiet",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_F4.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_F4.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Versilian Community Sample Library WAV, 44100 Hz, stereo",
+      "inputSha256": "84fe87bd24dc93d354213f730517a29f485c40715d5959af97976b364110b70a",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 136000,
+      "edgeFrames": 8,
+      "gainDb": 6,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 10240
+    },
+    {
+      "id": "upright-f4-firm",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl2_rr1_F4.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl2_rr1_F4.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Versilian Community Sample Library WAV, 44100 Hz, stereo",
+      "inputSha256": "bf6c7d1bbf94b66e4167ecafef413835eee568f6f750dae30c2f3b9250fd89f5",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 136000,
+      "edgeFrames": 8,
+      "gainDb": 6,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 10240
+    },
+    {
+      "id": "upright-f4-key-release",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_F4.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_F4.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Versilian Community Sample Library WAV, 44100 Hz, stereo",
+      "inputSha256": "d049500fcd6204aee5d7bcbd359365e2b0d2bea99287ea65007f113afd416df0",
+      "mode": "once",
+      "startFrame": 800,
+      "lengthFrames": 42240,
+      "edgeFrames": 448,
+      "gainDb": 24,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 4800
+    },
+    {
+      "id": "upright-pedal-depress",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/On/Player_PedOn_000.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/On/Player_PedOn_000.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Versilian Community Sample Library WAV, 44100 Hz, stereo",
+      "inputSha256": "951504c9e91efd69208dbbed3140256efaa8feb0ae6a59d898a4b13626d7192d",
+      "mode": "once",
+      "startFrame": 800,
+      "lengthFrames": 59200,
+      "edgeFrames": 448,
+      "gainDb": 16,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5440
+    },
+    {
+      "id": "upright-pedal-release",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/Off/Player_PedOff_000.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/Off/Player_PedOff_000.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Versilian Community Sample Library WAV, 44100 Hz, stereo",
+      "inputSha256": "b7e365c9ed532358e57e3cf6fc5991a74c947ed428174250d0113f83b0b3b611",
+      "mode": "once",
+      "startFrame": 800,
+      "lengthFrames": 59200,
+      "edgeFrames": 448,
+      "gainDb": 16,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5440
+    }
+  ]
+}
