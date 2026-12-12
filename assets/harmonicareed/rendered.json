@@ -1,0 +1,66 @@
+{
+  "harmonicareed-normal": {
+    "frames": 218880,
+    "inputPeak": 0.079767,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "67b922b082fa32c0c386c773104b54690f95f780af7d39dcee72cc8c98abc933"
+  },
+  "harmonicareed-accent": {
+    "frames": 177280,
+    "inputPeak": 0.164969,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "2b2478df79008f0771b1ba831ae0fa0ec1cab35a3cc043ce6a1e780343adf267"
+  },
+  "harmonicareed-hand-vibrato": {
+    "frames": 220160,
+    "inputPeak": 0.102594,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9f65442ebf5bc35eb9aaadc70fc171c1afb2bd173f2bfc24d7264252ee100857"
+  },
+  "harmonicareed-vibrato": {
+    "frames": 211200,
+    "inputPeak": 0.263203,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e8beda838ed8cd2a9c15d3a698b837fcc2bd87a5e0a7b7f37dcbf7898298daf4"
+  },
+  "harmonicareed-staccato-one": {
+    "frames": 13760,
+    "inputPeak": 0.235192,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a1c5cc26fb95ad6cda59417b500082488d99a4731e6b24650e4d9d3d3a77ff38"
+  },
+  "harmonicareed-staccato-two": {
+    "frames": 13760,
+    "inputPeak": 0.268025,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "792ea85f4a43bd528a2d10f86374ec5691467977309522692a9ea5d466ee61b9"
+  },
+  "harmonicareed-normal-release": {
+    "frames": 17280,
+    "inputPeak": 0.048622,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "323f3cbab71b0b32932fcd810f880aa53d0d6f36d91a54d49b0aafa86c6c7044"
+  },
+  "harmonicareed-hand-release": {
+    "frames": 10880,
+    "inputPeak": 0.028534,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b47cdafeca1a29b45253a352f7912ce7fc674d3adb527eae296c2948a8dc657a"
+  }
+}
