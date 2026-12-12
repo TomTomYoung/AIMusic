@@ -1,0 +1,49 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "raven-call",
+      "source": "https://freesound.org/people/KiddoFish86/sounds/274439/",
+      "download": "https://cdn.freesound.org/previews/274/274439_3363151-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "22904686200732d64c10e88cbfb69737c1e1ea47380246d9afd227457165f56b",
+      "mode": "once",
+      "startFrame": 60800,
+      "lengthFrames": 20160,
+      "edgeFrames": 384,
+      "gainDb": -4,
+      "fadeOutFrames": 2400
+    },
+    {
+      "id": "house-sparrows-loop",
+      "source": "https://freesound.org/people/straget/sounds/404663/",
+      "download": "https://cdn.freesound.org/previews/404/404663_7707368-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "5eeb3ee9d4414e330008214358a7699bce880b43e0b78f3b1c407cbb3583d187",
+      "mode": "loop",
+      "startFrame": 196160,
+      "lengthFrames": 103680,
+      "edgeFrames": 10240,
+      "gainDb": 8,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "pigeon-flock-takeoff",
+      "source": "https://freesound.org/people/TRP/sounds/616623/",
+      "download": "https://cdn.freesound.org/previews/616/616623_97550-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "ddba73882144baa46e002d3d393d3169b149134544d4b4ead976ea1f07bdcf73",
+      "mode": "once",
+      "startFrame": 30720,
+      "lengthFrames": 68800,
+      "edgeFrames": 832,
+      "gainDb": 3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 4800
+    }
+  ]
+}
