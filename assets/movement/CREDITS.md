@@ -17,3 +17,9 @@
 
 砂素材はCC0の別々の録音。切り出し・ゲイン・入力と出力のハッシュを保存し、環境音成分の分離や人工残響の追加はしていません。
 - 砂浜を靴で歩く：[録音者 amholma](https://freesound.org/people/amholma/sounds/376797/)
+
+下記の動作音は実録（すべてCC0）。切り出し・ゲイン・入出力ハッシュを記録し、人工残響は付けていません。
+
+- 物干しの布がはためく：[録音者 leonelmail](https://freesound.org/people/leonelmail/sounds/330638/)。物干しに掛けた布の短いはためき。歩くときの衣擦れとは別です。
+- 革の上着がきしむ：[録音者 Vrymaa](https://freesound.org/people/Vrymaa/sounds/734598/)。重い革の上着を着けたときの軋み。金属の留め具の録音とは分けています。
+- 革の上着のバックルを扱う：[録音者 Vrymaa](https://freesound.org/people/Vrymaa/sounds/734599/)。金属バックルの短い操作。革のきしみも録音に含まれます。

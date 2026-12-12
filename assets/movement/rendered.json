@@ -134,5 +134,29 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "cb820f18e8c00c57a7165cecc29da559432cb1caf4d22f2256c3eb9195c4a488"
+  },
+  "cloth-clothesline-flap": {
+    "frames": 16000,
+    "inputPeak": 0.630444,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "cc7bdc6e2274f17e8c409059d3d07d9080995819f4b7120636c87a94630b48b6"
+  },
+  "leather-jacket-creak": {
+    "frames": 32640,
+    "inputPeak": 0.158591,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "63827d68a3654ac7d45e00ab8b3da2bdc15046560885ae8965c27aa1ad7ccf45"
+  },
+  "leather-jacket-buckle": {
+    "frames": 16960,
+    "inputPeak": 0.602095,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6b1d04b135ced3b301733575b7addd02239b006ba6c16957203604f1b24e0c86"
   }
 }
