@@ -1,0 +1,49 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "isolated-small-frog-call",
+      "source": "https://freesound.org/people/clif_creates/sounds/802737/",
+      "download": "https://cdn.freesound.org/previews/802/802737_3530854-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "9ebfe9893a5008b0088c60011dba2ff9fbbd5d30cf71e9356b39ff2d5daac7ff",
+      "mode": "once",
+      "startFrame": 10560,
+      "lengthFrames": 16960,
+      "edgeFrames": 864,
+      "gainDb": 3,
+      "fadeOutFrames": 2784
+    },
+    {
+      "id": "boana-creek-night-calls",
+      "source": "https://freesound.org/people/Oseledchik_Sergey/sounds/833854/",
+      "download": "https://cdn.freesound.org/previews/833/833854_14043328-lq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public LQ preview MP3, 24000 Hz, stereo",
+      "inputSha256": "4764825f1e055bb8fb7c7a6f1242d822d9eec0cfcb3a9a1c0150dc98984ea9a3",
+      "mode": "once",
+      "startFrame": 556800,
+      "lengthFrames": 96640,
+      "edgeFrames": 2816,
+      "gainDb": -3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 6080
+    },
+    {
+      "id": "night-wetland-frogs-and-birds-loop",
+      "source": "https://freesound.org/people/RealSquink/sounds/826445/",
+      "download": "https://cdn.freesound.org/previews/826/826445_12262933-lq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public LQ preview MP3, 24000 Hz, stereo",
+      "inputSha256": "5a9490053a45253889cedadafe2ee5a7822955ca9427d54262d56302370e89c9",
+      "mode": "loop",
+      "startFrame": 448640,
+      "lengthFrames": 261440,
+      "edgeFrames": 12800,
+      "gainDb": -2,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

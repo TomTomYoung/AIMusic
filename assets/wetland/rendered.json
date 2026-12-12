@@ -1,0 +1,29 @@
+{
+  "isolated-small-frog-call": {
+    "frames": 16960,
+    "inputPeak": 0.24065,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3d78b9f589eea77717988f1002731501faba80c18237aed69a8554f7c0c97e4a"
+  },
+  "boana-creek-night-calls": {
+    "frames": 96640,
+    "inputPeak": 0.379087,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "cd8628a5e183f7879bd7e11ff8f221a0f69d9b9d2c042424b5e3a5aef07d1884"
+  },
+  "night-wetland-frogs-and-birds-loop": {
+    "frames": 261440,
+    "inputPeak": 0.278427,
+    "firstSample": 68,
+    "lastSample": 108,
+    "sourceBoundary": [
+      108,
+      68
+    ],
+    "wavSha256": "c3ef65018caaea48177d5c028efd01f78ceb230ce8e806901e27ce2d25e84ac9"
+  }
+}
