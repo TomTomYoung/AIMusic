@@ -1,0 +1,29 @@
+{
+  "bryce-dawn-chorus": {
+    "frames": 310400,
+    "inputPeak": 0.066033,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "06918791cbd5fdb8bb30f26121af1c6acd744059ef7d36d09340442375f6a036"
+  },
+  "mojave-crickets-loop": {
+    "frames": 288000,
+    "inputPeak": 0.012224,
+    "firstSample": -1094,
+    "lastSample": -1892,
+    "sourceBoundary": [
+      -1892,
+      -1094
+    ],
+    "wavSha256": "85608a0c19903b09ee3364711d3cdd9439dcb191b4a03b4db13abecdfe65b88a"
+  },
+  "yosemite-spotted-owl": {
+    "frames": 165120,
+    "inputPeak": 0.996072,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0500b3bd2f601429b4e874ff9ded7b93968e4b6840efb2ba83d11b64d27fb165"
+  }
+}
