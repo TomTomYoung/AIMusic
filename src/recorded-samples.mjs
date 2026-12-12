@@ -6,6 +6,8 @@ export const BELL_SAMPLES = Object.freeze({
   tubularBell: {name:'チューブラーベル（実録）', file:'tubular-bell.wav', root:60, midi:14}
 });
 
+import { STRING_VOICES } from './string-bank.mjs';
+
 // MIDI roots follow concert pitch (MIDI 60 = middle C). Source file octave names
 // vary among libraries. Each sample is fetched only when a note selects it.
 function take(id, root, maxVelocity = 127) {
@@ -21,6 +23,7 @@ export const RECORDED_INSTRUMENTS = Object.freeze({
       {id, root: bell.root, maxVelocity: 127, path: 'bells/' + bell.file}
     ]}
   ])),
+  ...STRING_VOICES,
   grandPiano: {name: 'グランドピアノ（実録）', midi: 0, takes: [
     ...pair('piano-low', 36), ...pair('piano-mid', 60), ...pair('piano-high', 84)
   ]},

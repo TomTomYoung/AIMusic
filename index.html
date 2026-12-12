@@ -19,7 +19,7 @@
 <button id="applyScore">曲設定を適用</button><button id="undo" title="Ctrl+Z">↶ 戻す</button><button id="redo" title="Ctrl+Shift+Z">↷ 進める</button><span id="revision" class="badge"></span>
 </section>
 <main>
-<aside class="tracks panel"><div class="section-title"><h2>TRACKS</h2><button id="addTrack" aria-label="トラックを追加">＋</button></div><p class="hint">選択して音符を編集します。M＝消音、S＝単独試聴。</p><div id="trackList"></div><p class="hint">音符・音色・音量を変更すると再生は停止します。再生し直すと変更が反映されます。</p></aside>
+<aside class="tracks panel"><div class="section-title"><h2>TRACKS</h2><button id="addTrack" aria-label="トラックを追加">＋</button></div><p class="hint">選択して音符を編集します。M＝消音、S＝単独試聴。</p><p class="hint"><a href="./strings.html">弦の奏法・材質音を試聴</a></p><div id="trackList"></div><p class="hint">音符・音色・音量を変更すると再生は停止します。再生し直すと変更が反映されます。</p></aside>
 <section class="roll-panel panel">
 <div class="section-title"><div><span class="eyebrow">PIANO ROLL</span><h2 id="rollTitle">旋律</h2></div><span id="noteCount" class="badge"></span></div>
 <div class="roll-tools"><label>開始小節<input id="viewBar" type="number" min="1" value="1"></label><label>グリッド<select id="snap"><option value="120">1/16</option><option value="240" selected>1/8</option><option value="480">1/4</option><option value="160">1/8 三連</option></select></label><label>表示音域<select id="range"><option value="24">C1 – B3</option><option value="36">C2 – B4</option><option value="48" selected>C3 – B5</option><option value="60">C4 – B6</option><option value="72">C5 – B7</option></select></label><span class="hint">4小節ずつ表示</span></div>

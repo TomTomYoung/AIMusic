@@ -20,6 +20,8 @@
 [合成の元素材](primitives.html)では、色の異なるノイズ3種、吸い込みと突風、330 Hzにそろえた基本波形5種を個別に試聴し、WAVと再生成用JSONを保存できます。
 [破裂・低音・小石](impact.html)は、風船の実録、低音の合成、小石落下の実録を別々に試せる素材です。
 
+[弦の奏法と材質の音](strings.html) には、楽器の原音111テイク、材質と火の18素材、ストローク・滑音・リュート・自然倍音32種があります。奏法を変更して試聴し、WAVと再生成用JSONを保存できます。作曲室の追加19音色の指定は [音色API](doc/API.md)、入力の出典は [クレジット](assets/strings/CREDITS.md) にあります。
+
 [技能の閃き・金属のピコーン↑](se-lab.html#metal-pikoon) は実録チューブラーベルの響きと上昇する電子音を重ねた効果音です。[試聴用WAV](examples/se/metal-pikoon.wav)
 
 [金属のピコーンとテレビ風電子音](cue-collection.html) で20種類を個別または連続で試聴できます。[オフライン試聴室とWAV一式](examples/metal-tv-20.zip)。音源の再生成は NumPy・SciPy のある Python で `python scripts/render-cue-collection.py` を実行します。

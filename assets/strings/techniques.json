@@ -1,0 +1,362 @@
+{
+  "model": "aimusic-techniques/1",
+  "sampleRate": 32000,
+  "presets": [
+    {
+      "id": "violin-slide-up",
+      "kind": "slide",
+      "name": "ヴァイオリン・完全五度上行",
+      "source": "bow-violin",
+      "root": 69,
+      "semitones": 7,
+      "startMs": 235,
+      "travelMs": 670,
+      "holdMs": 410
+    },
+    {
+      "id": "violin-slide-down",
+      "kind": "slide",
+      "name": "ヴァイオリン・完全五度下行",
+      "source": "bow-violin",
+      "root": 69,
+      "semitones": -7,
+      "startMs": 235,
+      "travelMs": 670,
+      "holdMs": 410
+    },
+    {
+      "id": "violin-slide-octave",
+      "kind": "slide",
+      "name": "ヴァイオリン・オクターブ上行",
+      "source": "bow-violin",
+      "root": 69,
+      "semitones": 12,
+      "startMs": 235,
+      "travelMs": 930,
+      "holdMs": 410
+    },
+    {
+      "id": "viola-slide-up",
+      "kind": "slide",
+      "name": "ヴィオラ・完全五度上行",
+      "source": "bow-viola",
+      "root": 59,
+      "semitones": 7,
+      "startMs": 235,
+      "travelMs": 670,
+      "holdMs": 410
+    },
+    {
+      "id": "viola-slide-down",
+      "kind": "slide",
+      "name": "ヴィオラ・完全五度下行",
+      "source": "bow-viola",
+      "root": 59,
+      "semitones": -7,
+      "startMs": 235,
+      "travelMs": 670,
+      "holdMs": 410
+    },
+    {
+      "id": "viola-slide-octave",
+      "kind": "slide",
+      "name": "ヴィオラ・オクターブ上行",
+      "source": "bow-viola",
+      "root": 59,
+      "semitones": 12,
+      "startMs": 235,
+      "travelMs": 930,
+      "holdMs": 410
+    },
+    {
+      "id": "cello-slide-up",
+      "kind": "slide",
+      "name": "チェロ・完全五度上行",
+      "source": "bow-cello",
+      "root": 57,
+      "semitones": 7,
+      "startMs": 235,
+      "travelMs": 670,
+      "holdMs": 410
+    },
+    {
+      "id": "cello-slide-down",
+      "kind": "slide",
+      "name": "チェロ・完全五度下行",
+      "source": "bow-cello",
+      "root": 57,
+      "semitones": -7,
+      "startMs": 235,
+      "travelMs": 670,
+      "holdMs": 410
+    },
+    {
+      "id": "cello-slide-octave",
+      "kind": "slide",
+      "name": "チェロ・オクターブ上行",
+      "source": "bow-cello",
+      "root": 57,
+      "semitones": 12,
+      "startMs": 235,
+      "travelMs": 930,
+      "holdMs": 410
+    },
+    {
+      "id": "contrabass-slide-up",
+      "kind": "slide",
+      "name": "コントラバス・完全五度上行",
+      "source": "bow-contrabass",
+      "root": 40,
+      "semitones": 7,
+      "startMs": 235,
+      "travelMs": 670,
+      "holdMs": 410
+    },
+    {
+      "id": "contrabass-slide-down",
+      "kind": "slide",
+      "name": "コントラバス・完全五度下行",
+      "source": "bow-contrabass",
+      "root": 40,
+      "semitones": -7,
+      "startMs": 235,
+      "travelMs": 670,
+      "holdMs": 410
+    },
+    {
+      "id": "contrabass-slide-octave",
+      "kind": "slide",
+      "name": "コントラバス・オクターブ上行",
+      "source": "bow-contrabass",
+      "root": 40,
+      "semitones": 12,
+      "startMs": 235,
+      "travelMs": 930,
+      "holdMs": 410
+    },
+    {
+      "id": "nylon-strum-medium-down",
+      "kind": "strum",
+      "name": "ナイロン弦・ダウン・中",
+      "sources": [
+        "nylon-40-medium",
+        "nylon-47-medium",
+        "nylon-52-medium",
+        "nylon-55-medium",
+        "nylon-59-medium",
+        "nylon-64-medium"
+      ],
+      "chord": "Em",
+      "direction": "down",
+      "stepMs": 29
+    },
+    {
+      "id": "nylon-strum-medium-up",
+      "kind": "strum",
+      "name": "ナイロン弦・アップ・中",
+      "sources": [
+        "nylon-40-medium",
+        "nylon-47-medium",
+        "nylon-52-medium",
+        "nylon-55-medium",
+        "nylon-59-medium",
+        "nylon-64-medium"
+      ],
+      "chord": "Em",
+      "direction": "up",
+      "stepMs": 29
+    },
+    {
+      "id": "nylon-strum-strong-down",
+      "kind": "strum",
+      "name": "ナイロン弦・ダウン・強",
+      "sources": [
+        "nylon-40-strong",
+        "nylon-47-strong",
+        "nylon-52-strong",
+        "nylon-55-strong",
+        "nylon-59-strong",
+        "nylon-64-strong"
+      ],
+      "chord": "Em",
+      "direction": "down",
+      "stepMs": 16
+    },
+    {
+      "id": "nylon-strum-strong-up",
+      "kind": "strum",
+      "name": "ナイロン弦・アップ・強",
+      "sources": [
+        "nylon-40-strong",
+        "nylon-47-strong",
+        "nylon-52-strong",
+        "nylon-55-strong",
+        "nylon-59-strong",
+        "nylon-64-strong"
+      ],
+      "chord": "Em",
+      "direction": "up",
+      "stepMs": 16
+    },
+    {
+      "id": "steel-strum-medium-down",
+      "kind": "strum",
+      "name": "スチール弦・ダウン・中",
+      "sources": [
+        "steel-40-medium",
+        "steel-47-medium",
+        "steel-52-medium",
+        "steel-55-medium",
+        "steel-59-medium",
+        "steel-64-medium"
+      ],
+      "chord": "Em",
+      "direction": "down",
+      "stepMs": 29
+    },
+    {
+      "id": "steel-strum-medium-up",
+      "kind": "strum",
+      "name": "スチール弦・アップ・中",
+      "sources": [
+        "steel-40-medium",
+        "steel-47-medium",
+        "steel-52-medium",
+        "steel-55-medium",
+        "steel-59-medium",
+        "steel-64-medium"
+      ],
+      "chord": "Em",
+      "direction": "up",
+      "stepMs": 29
+    },
+    {
+      "id": "steel-strum-strong-down",
+      "kind": "strum",
+      "name": "スチール弦・ダウン・強",
+      "sources": [
+        "steel-40-strong",
+        "steel-47-strong",
+        "steel-52-strong",
+        "steel-55-strong",
+        "steel-59-strong",
+        "steel-64-strong"
+      ],
+      "chord": "Em",
+      "direction": "down",
+      "stepMs": 16
+    },
+    {
+      "id": "steel-strum-strong-up",
+      "kind": "strum",
+      "name": "スチール弦・アップ・強",
+      "sources": [
+        "steel-40-strong",
+        "steel-47-strong",
+        "steel-52-strong",
+        "steel-55-strong",
+        "steel-59-strong",
+        "steel-64-strong"
+      ],
+      "chord": "Em",
+      "direction": "up",
+      "stepMs": 16
+    },
+    {
+      "id": "lute-43",
+      "name": "リュート・オクターブ複弦",
+      "kind": "lute",
+      "pitch": 43,
+      "pluckPosition": 0.17,
+      "decaySeconds": 0.76
+    },
+    {
+      "id": "lute-48",
+      "name": "リュート・オクターブ複弦",
+      "kind": "lute",
+      "pitch": 48,
+      "pluckPosition": 0.17,
+      "decaySeconds": 0.76
+    },
+    {
+      "id": "lute-53",
+      "name": "リュート・同度複弦",
+      "kind": "lute",
+      "pitch": 53,
+      "pluckPosition": 0.17,
+      "decaySeconds": 0.76
+    },
+    {
+      "id": "lute-57",
+      "name": "リュート・同度複弦",
+      "kind": "lute",
+      "pitch": 57,
+      "pluckPosition": 0.17,
+      "decaySeconds": 0.76
+    },
+    {
+      "id": "lute-62",
+      "name": "リュート・同度複弦",
+      "kind": "lute",
+      "pitch": 62,
+      "pluckPosition": 0.17,
+      "decaySeconds": 0.76
+    },
+    {
+      "id": "lute-67",
+      "name": "リュート・単弦",
+      "kind": "lute",
+      "pitch": 67,
+      "pluckPosition": 0.17,
+      "decaySeconds": 0.76
+    },
+    {
+      "id": "harmonic-52",
+      "name": "ギター・12フレット自然倍音",
+      "kind": "harmonic",
+      "pitch": 52,
+      "pluckPosition": 0.148,
+      "decaySeconds": 1.44
+    },
+    {
+      "id": "harmonic-57",
+      "name": "ギター・12フレット自然倍音",
+      "kind": "harmonic",
+      "pitch": 57,
+      "pluckPosition": 0.148,
+      "decaySeconds": 1.44
+    },
+    {
+      "id": "harmonic-62",
+      "name": "ギター・12フレット自然倍音",
+      "kind": "harmonic",
+      "pitch": 62,
+      "pluckPosition": 0.148,
+      "decaySeconds": 1.44
+    },
+    {
+      "id": "harmonic-67",
+      "name": "ギター・12フレット自然倍音",
+      "kind": "harmonic",
+      "pitch": 67,
+      "pluckPosition": 0.148,
+      "decaySeconds": 1.44
+    },
+    {
+      "id": "harmonic-71",
+      "name": "ギター・12フレット自然倍音",
+      "kind": "harmonic",
+      "pitch": 71,
+      "pluckPosition": 0.148,
+      "decaySeconds": 1.44
+    },
+    {
+      "id": "harmonic-76",
+      "name": "ギター・12フレット自然倍音",
+      "kind": "harmonic",
+      "pitch": 76,
+      "pluckPosition": 0.148,
+      "decaySeconds": 1.44
+    }
+  ]
+}

@@ -62,6 +62,70 @@ class BrowserTests(unittest.TestCase):
         wait(self.page, '() => musicAgent.getState().notes === 0')
     def click_note(self):
         self.page.locator('#pianoRoll').click(position={'x': 85, 'y': 310})
+    def test_string_studio_editing_and_downloads(self):
+        p = self.page
+        p.locator('a[href="./strings.html"]').click()
+        wait(p, '() => document.querySelectorAll("audio").length===161')
+        p.set_viewport_size({'width':375,'height':800})
+        self.assertTrue(p.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1'))
+        for mode, example in [('strum','nylon-strum-medium-down'),('slide','violin-slide-up')]:
+            p.locator('#mode').select_option(mode)
+            p.locator('#preview').click()
+            wait(p, '() => !document.querySelector("#takeWav").hidden')
+            with p.expect_download() as got:
+                p.locator('#takeWav').click()
+            expected = ROOT / 'assets/strings' / (example+'.wav')
+            self.assertEqual(Path(got.value.path()).read_bytes(), expected.read_bytes())
+            with p.expect_download() as got:
+                p.locator('#takeJson').click()
+            config = json.loads(Path(got.value.path()).read_text())
+            self.assertEqual(config['presets'][0]['kind'], mode)
+            p.locator('#stop').click()
+        p.locator('#voice').select_option('cello')
+        self.assertTrue(p.locator('#takeWav').is_hidden())
+        p.locator('#interval').press('Home')
+        p.locator('#travel').press('End')
+        p.locator('#preview').click()
+        wait(p,'() => !document.querySelector("#takeJson").hidden')
+        with p.expect_download() as got:
+            p.locator('#takeJson').click()
+        edit = json.loads(Path(got.value.path()).read_text())['presets'][0]
+        self.assertEqual((edit['source'],edit['semitones'],edit['travelMs']), ('bow-cello',-12,1400))
+        p.locator('#group').select_option('骨')
+        self.assertEqual(p.locator('article:visible').count(),2)
+        p.locator('#sequence').click()
+        wait(p,'() => document.querySelector("#now").textContent.includes("骨同士")')
+        p.locator('#sequence').click()
+        p.locator('#group').select_option('')
+        for name in ('steel-64-soft', 'bass-ghost-e2', 'board-rip', 'torch-bed'):
+            p.locator('#search').fill(name)
+            row = p.locator('article:visible')
+            self.assertEqual(row.count(),1)
+            self.assertEqual(row.locator('audio').get_attribute('loop') is not None,name=='torch-bed')
+            row.locator('audio').evaluate('a=>a.play()')
+            rel = row.locator('audio').get_attribute('src')
+            self.assertEqual(p.locator('audio').evaluate_all('a=>a.filter(x=>!x.paused).length'),1)
+            with p.expect_download() as got:
+                row.locator('a').click()
+            self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
+        self.assertEqual(self.errors,[])
+
+    def test_string_voices_render_in_worker(self):
+        self.new()
+        self.click_note()
+        outputs = set()
+        for key in ('nylonFinger','steelGuitar','bassPick','celloSlideUp','luteCourse'):
+            self.page.locator('#instrument').select_option(key)
+            self.page.locator('#applyTrack').click()
+            with self.page.expect_download() as got:
+                self.page.locator('#saveWav').click()
+            with wave.open(str(got.value.path()), 'rb') as wav:
+                data = wav.readframes(wav.getnframes())
+            self.assertTrue(any(data))
+            outputs.add(hashlib.sha256(data).digest())
+        self.assertEqual(len(outputs),5)
+        self.assertEqual(self.errors,[])
+
     def test_01_boot_subpath_and_screenshot(self):
         self.assertGreater(self.state()['notes'], 100)
         self.assertEqual(self.page.locator('.track').count(), 6)
@@ -239,6 +303,7 @@ class BrowserTests(unittest.TestCase):
 
     def test_19_recorded_bell_audition_and_downloads(self):
         self.page.locator('a[href="./bells.html"],a[href="bells.html"]').first.click()
+        self.page.wait_for_url('**/bells.html', wait_until='load')
         players = self.page.locator('audio')
         self.assertEqual(players.count(), 4)
         for i, name in enumerate(['three-bells', 'handbell', 'temple-bell', 'tubular-bell']):
