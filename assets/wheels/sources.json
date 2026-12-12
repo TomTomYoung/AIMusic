@@ -1,0 +1,48 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "wooden-wagon-roll-loop",
+      "source": "https://freesound.org/people/craigsmith/sounds/437085/",
+      "download": "https://cdn.freesound.org/previews/437/437085_2524442-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "39899409af7b11e408476ddcb45e5c1c7258e122548bcaba0f121f50e3256481",
+      "mode": "loop",
+      "startFrame": 234240,
+      "lengthFrames": 160000,
+      "edgeFrames": 18880,
+      "gainDb": 1
+    },
+    {
+      "id": "ox-cart-rattle-once",
+      "source": "https://freesound.org/people/craigsmith/sounds/437078/",
+      "download": "https://cdn.freesound.org/previews/437/437078_2524442-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "18771ecc13b69b8bddfe98197bb9a2cfd8f89ff71e8850fddd6c950aaf050e41",
+      "mode": "once",
+      "startFrame": 276480,
+      "lengthFrames": 66880,
+      "edgeFrames": 4480,
+      "gainDb": -1,
+      "fadeOutFrames": 6720
+    },
+    {
+      "id": "shopping-cart-concrete-once",
+      "source": "https://freesound.org/people/danielad/sounds/529076/",
+      "download": "https://cdn.freesound.org/previews/529/529076_1228273-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "a3c1aa3bc65bfdf3dcf5d8a39614231245ba4b345e5231f57fdbad5c9c8810f6",
+      "mode": "once",
+      "startFrame": 244800,
+      "lengthFrames": 108160,
+      "edgeFrames": 5120,
+      "gainDb": 8,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 9280
+    }
+  ]
+}
