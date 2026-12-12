@@ -9,3 +9,8 @@
 - 機器から空気が抜ける：[録音者 mcpable](https://freesound.org/people/mcpable/sounds/131932/)。掘削設備で録った空気放出。温水配管のエア抜きではなく、演出用の素材です。
 
 再生成：`python scripts/render-ambience.py --bank equipment --cache <保存先>`。元録音は配布WAVと区別し、切り出しやハッシュは sources.json と rendered.json に保存。
+
+停止の2音もCC0の実録。
+
+- 排水ポンプの停止：[録音者 craigsmith](https://freesound.org/people/craigsmith/sounds/482747/)。金属容器を排水するポンプを切る部分。古い録音のため水音と背景ノイズも残っています。
+- 空気圧縮機の停止と余韻：[録音者 The-Sacha-Rush](https://freesound.org/people/The-Sacha-Rush/sounds/455305/)。モーターが止まり、空気音が弱くなる実録の抜粋。給湯機の停止音ではありません。

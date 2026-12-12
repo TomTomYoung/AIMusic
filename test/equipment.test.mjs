@@ -9,9 +9,9 @@ const read = name => readFile(new URL(name, root));
 test('equipment sources preserve separate gestures and adjacent loop seams', async () => {
   const source = JSON.parse(await read('sources.json'));
   const rendered = JSON.parse(await read('rendered.json'));
-  const expected = ['heater-start', 'heater-steady-loop', 'heating-room-pipes-loop', 'shower-valve-handle', 'equipment-air-release'];
+  const expected = ['heater-start', 'heater-steady-loop', 'heating-room-pipes-loop', 'shower-valve-handle', 'equipment-air-release', 'drain-pump-click-off', 'air-compressor-stop'];
   assert.deepEqual(source.sounds.map(s => s.id), expected);
-  assert.deepEqual(source.sounds.map(s => s.mode), ['once','loop','loop','once','once']);
+  assert.deepEqual(source.sounds.map(s => s.mode), ['once','loop','loop','once','once','once','once']);
   const [start, steady] = source.sounds;
   assert.equal(start.inputSha256, steady.inputSha256);
   assert.ok(start.startFrame + start.lengthFrames < steady.startFrame);

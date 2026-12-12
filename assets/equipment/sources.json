@@ -73,6 +73,35 @@
       "gainDb": 0,
       "monoMix": "stereo-average",
       "fadeOutFrames": 2880
+    },
+    {
+      "id": "drain-pump-click-off",
+      "source": "https://freesound.org/people/craigsmith/sounds/482747/",
+      "download": "https://cdn.freesound.org/previews/482/482747_2524442-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "c898287d83ba88439ec5de7a5e200957830717b8062d97c607878651223501f9",
+      "mode": "once",
+      "startFrame": 903360,
+      "lengthFrames": 38080,
+      "edgeFrames": 1120,
+      "fadeOutFrames": 4160,
+      "gainDb": 3
+    },
+    {
+      "id": "air-compressor-stop",
+      "source": "https://freesound.org/people/The-Sacha-Rush/sounds/455305/",
+      "download": "https://cdn.freesound.org/previews/455/455305_685248-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "a99a727a8f0f6ff53c8753e31a99a4c12a039f18725652029e87acd66320845a",
+      "mode": "once",
+      "startFrame": 3759360,
+      "lengthFrames": 116480,
+      "edgeFrames": 1120,
+      "fadeOutFrames": 4160,
+      "gainDb": -3,
+      "monoMix": "stereo-average"
     }
   ]
 }
