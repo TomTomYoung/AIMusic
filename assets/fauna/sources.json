@@ -1,0 +1,50 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "labrador-low-growl",
+      "source": "https://freesound.org/people/Audiofisch/sounds/868756/",
+      "download": "https://cdn.freesound.org/previews/868/868756_16501964-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "70f7ba2556abed2664cfd571d488dad8294182bca3854515939d9d9ea55638d4",
+      "mode": "once",
+      "startFrame": 218240,
+      "lengthFrames": 76800,
+      "edgeFrames": 2400,
+      "gainDb": 3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 4800
+    },
+    {
+      "id": "dog-bark-single",
+      "source": "https://freesound.org/people/kwahmah_02/sounds/277058/",
+      "download": "https://cdn.freesound.org/previews/277/277058_4486188-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "af621c68568e6c5178d38e2a464eddd21be8b5822475b29f5ebfe10f5feb1a25",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 9152,
+      "edgeFrames": 128,
+      "gainDb": -3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1376
+    },
+    {
+      "id": "solitary-wolf-howl",
+      "source": "https://freesound.org/people/betchkal/sounds/500646/",
+      "download": "https://cdn.freesound.org/previews/500/500646_339183-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "e2d2eb3f8d16d2b34b8beb8a66ca14bdd5cde9c4fa039d0924578346fddd0c19",
+      "mode": "once",
+      "startFrame": 46400,
+      "lengthFrames": 309760,
+      "edgeFrames": 7680,
+      "gainDb": 6,
+      "fadeOutFrames": 14080
+    }
+  ]
+}

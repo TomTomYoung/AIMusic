@@ -80,7 +80,7 @@ def mix_clip(samples, mode, start, length, edge, fade_out=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments', 'movement', 'equipment', 'birds', 'boats', 'kitchen', 'workshop', 'wheels'), default='ambience')
+    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments', 'movement', 'equipment', 'birds', 'boats', 'kitchen', 'workshop', 'fauna', 'wheels'), default='ambience')
     parser.add_argument('--cache', type=Path, required=True)
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
