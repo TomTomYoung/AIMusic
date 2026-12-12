@@ -346,7 +346,8 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         names = ('heater-start','heater-steady-loop','heating-room-pipes-loop',
-                 'shower-valve-handle','equipment-air-release','drain-pump-click-off','air-compressor-stop')
+                 'shower-valve-handle','equipment-air-release','drain-pump-click-off','air-compressor-stop',
+                 'equipment-scene-early','equipment-scene-late')
         players = self.page.locator('audio')
         self.assertEqual(players.count(), len(names))
         for i, name in enumerate(names):

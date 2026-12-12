@@ -46,6 +46,19 @@
 <audio controls preload="none" aria-label="空気圧縮機の停止と余韻" src="./assets/equipment/air-compressor-stop.wav"></audio>
 <a href="./assets/equipment/air-compressor-stop.wav" download>WAV</a>
 </article>
+<h2>音の重ね方を比べる作例</h2>
+<p>架空の機械室。同じ起動音・運転音・音量の上に、同じ短い空気音を置きます。違うのは鳴る位置だけで、実機の操作や異常を再現したものではありません。</p>
+<article>
+<div><h3>A：起動の終わりに空気音</h3><p>開始から1.15秒。低いうなりの立ち上がりに重なります。</p></div>
+<audio controls preload="none" aria-label="A：起動の終わりに空気音" src="./assets/equipment/equipment-scene-early.wav"></audio>
+<a href="./assets/equipment/equipment-scene-early.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>B：一拍置いて空気音</h3><p>開始から2.35秒。落ち着いた運転音に後から重なります。</p></div>
+<audio controls preload="none" aria-label="B：一拍置いて空気音" src="./assets/equipment/equipment-scene-late.wav"></audio>
+<a href="./assets/equipment/equipment-scene-late.wav" download>WAV</a>
+</article>
+<p><a href="./assets/equipment/equipment-scenes.json" download>比較作例の再生成用JSON</a></p>
 <p class="fine">32 kHz・モノラル。<a href="./assets/equipment/CREDITS.md">録音の出典</a> · <a href="./assets/equipment/sources.json" download>再生成用JSON</a></p>
 </main>
 <script src="./src/bells-preview.js" defer></script>

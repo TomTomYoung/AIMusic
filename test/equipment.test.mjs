@@ -33,3 +33,31 @@ test('equipment sources preserve separate gestures and adjacent loop seams', asy
     assert.ok(peak > 5000 && peak < 31000);
   }
 });
+
+test('the paired machinery examples reproduce and differ only at the two air placements', async () => {
+  const { renderEquipmentScenes } = await import('../scripts/render-equipment-scenes.mjs');
+  const {output, manifest} = await renderEquipmentScenes();
+  assert.deepEqual(manifest, JSON.parse(await read('equipment-scenes-rendered.json')));
+  for (const [name, wav] of Object.entries(output)) assert.deepEqual(wav, await read(name+'.wav'));
+  const r = JSON.parse(await read('equipment-scenes.json'));
+  const a = output['equipment-scene-early'], b = output['equipment-scene-late'];
+  const raw = await read(r.accent.source + '.wav');
+  const at = Object.values(r.variants).map(ms => ms*32);
+  const len = r.accent.lengthMs*32;
+  const changed = [0,0];
+  for (let i=0; i<r.durationMs*32; i++) {
+    const actual = a.readInt16LE(44+2*i)-b.readInt16LE(44+2*i);
+    const mark = at.findIndex(start => i >= start && i < start+len);
+    if (mark < 0) {
+      assert.equal(actual, 0);
+    } else {
+      const j = i-at[mark];
+      const expected = raw.readInt16LE(44+2*j) * r.accent.gain *
+        Math.min(1,j/(r.accent.fadeInMs*32)) *
+        Math.min(1,(len-1-j)/(r.accent.fadeOutMs*32)) * (mark ? -1 : 1);
+      assert.ok(Math.abs(actual-expected) <= 1.000001);
+      if (actual) changed[mark]++;
+    }
+  }
+  assert.ok(changed.every(n => n > 1000));
+});

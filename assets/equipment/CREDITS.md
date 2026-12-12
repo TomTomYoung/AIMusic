@@ -14,3 +14,5 @@
 
 - 排水ポンプの停止：[録音者 craigsmith](https://freesound.org/people/craigsmith/sounds/482747/)。金属容器を排水するポンプを切る部分。古い録音のため水音と背景ノイズも残っています。
 - 空気圧縮機の停止と余韻：[録音者 The-Sacha-Rush](https://freesound.org/people/The-Sacha-Rush/sounds/455305/)。モーターが止まり、空気音が弱くなる実録の抜粋。給湯機の停止音ではありません。
+
+比較作例 A/B は機種の異なる既存素材を重ねたフィクション。空気音の位置以外、音量・切り出し・全体尺・背景は同じです。残響は追加していません。入出力ハッシュは equipment-scenes.json / equipment-scenes-rendered.json。再生成：`node scripts/render-equipment-scenes.mjs`。
