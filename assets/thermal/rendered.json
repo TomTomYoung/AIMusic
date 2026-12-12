@@ -1,0 +1,29 @@
+{
+  "paint-pots-mud-plops": {
+    "frames": 262400,
+    "inputPeak": 0.723811,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "de0e3e7ef646dd3a2d3d20fa3487ab36030bdbcb68315c32f7c4883ec292d130"
+  },
+  "norris-fumarole-steam-loop": {
+    "frames": 256000,
+    "inputPeak": 0.228667,
+    "firstSample": 2101,
+    "lastSample": 2474,
+    "sourceBoundary": [
+      2474,
+      2101
+    ],
+    "wavSha256": "3a24bb2099eff04588ab3f541e779844f0dfb0f162615f182283ea6f01b27d7a"
+  },
+  "dragons-mouth-steam-and-water": {
+    "frames": 281600,
+    "inputPeak": 0.111477,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "79ea3f26ac27a69823b34faed4f48643c77502b350362229a4c808bd5e46ad76"
+  }
+}
