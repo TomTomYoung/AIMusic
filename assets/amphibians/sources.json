@@ -1,0 +1,48 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "amphibians-couch-spadefoot",
+      "source": "https://www.nps.gov/subjects/sound/cspadefoottoad.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-CouchsSpadefootToadSaguaroNP.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "df691ff392470c3a9739205a4016da18a8edfbda84fb4b7d9c8d584ab1337837",
+      "mode": "once",
+      "startFrame": 59200,
+      "lengthFrames": 168000,
+      "edgeFrames": 1792,
+      "gainDb": 0,
+      "fadeOutFrames": 9920
+    },
+    {
+      "id": "amphibians-green-treefrog",
+      "source": "https://www.nps.gov/subjects/sound/sounds-green-treefrog.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-GreenTreeFrogEvergladesNP.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "3004b02bd1793db81f5e6ddfe2f805dbd587af3c0d03edbedec2ad23e92660dd",
+      "mode": "once",
+      "startFrame": 11520,
+      "lengthFrames": 192640,
+      "edgeFrames": 1120,
+      "gainDb": 6,
+      "fadeOutFrames": 6400
+    },
+    {
+      "id": "amphibians-pig-frog",
+      "source": "https://www.nps.gov/subjects/sound/sounds-pigfrog.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-PigFrogEvergladesNP.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "3b97ec3c01371f690dd4a54376fe0626ee2ad42d1fcc6f7e37e6f6241892f342",
+      "mode": "once",
+      "startFrame": 11520,
+      "lengthFrames": 50880,
+      "edgeFrames": 1280,
+      "gainDb": -3,
+      "fadeOutFrames": 5120
+    }
+  ]
+}
