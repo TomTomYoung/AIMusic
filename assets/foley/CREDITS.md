@@ -7,3 +7,5 @@
 - ガラスから吸盤が外れる：[出典 michorvath](https://freesound.org/people/michorvath/sounds/386885/)。実物の吸盤をガラスから剥がす音。ジェルそのものの録音ではありません。
 
 再生成：`python scripts/render-ambience.py --bank foley --cache <保存先>`。
+
+比較作例は、同一の着地・粘りの上で吸盤音を0.86秒／1.24秒に配置したものです。二つは位置だけが異なります。追加残響なし。作例の再生成は `node scripts/render-foley-scenes.mjs`。

@@ -1,0 +1,39 @@
+{
+  "model": "aimusic-foley-scene/1",
+  "sampleRate": 32000,
+  "durationMs": 1650,
+  "sources": {
+    "slime-wet-surface-impact": "a07c78fc27a692f2ff35b78947227c711e8e0a5cae5b1837260ef9998d7db348",
+    "skin-gel-hand-squeeze": "62b1e6e8e4c5f0ef9172956b5d3780b28c91c77ac3e06a49a3ab11229351a5cf",
+    "suction-cup-glass-release": "3838438c045a9d97c58f51fcd9d8355f225d15bed2d265aaf57d758cd85184cd"
+  },
+  "background": [
+    {
+      "source": "slime-wet-surface-impact",
+      "atMs": 0,
+      "lengthMs": 490,
+      "gain": 0.73,
+      "fadeInMs": 6,
+      "fadeOutMs": 49
+    },
+    {
+      "source": "skin-gel-hand-squeeze",
+      "atMs": 296,
+      "lengthMs": 550,
+      "gain": 0.66,
+      "fadeInMs": 18,
+      "fadeOutMs": 68
+    }
+  ],
+  "accent": {
+    "source": "suction-cup-glass-release",
+    "lengthMs": 295,
+    "gain": 0.68,
+    "fadeInMs": 5,
+    "fadeOutMs": 26
+  },
+  "variants": {
+    "gel-release-early": 860,
+    "gel-release-late": 1240
+  }
+}

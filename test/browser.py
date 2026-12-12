@@ -423,7 +423,8 @@ class BrowserTests(unittest.TestCase):
     def test_foley_recordings_play_and_download(self):
         self.page.goto(self.url + 'ambience.html')
         self.page.locator('a[href="./foley.html"]').click()
-        names = ('skin-gel-hand-squeeze', 'slime-wet-surface-impact', 'suction-cup-glass-release')
+        names = ('skin-gel-hand-squeeze', 'slime-wet-surface-impact', 'suction-cup-glass-release',
+                 'gel-release-early', 'gel-release-late')
         players = self.page.locator('audio')
         self.assertEqual(players.count(), len(names))
         for i, name in enumerate(names):

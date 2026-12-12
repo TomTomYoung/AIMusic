@@ -8,12 +8,16 @@ const frames = ms => ms * 32;
 const digest = b => createHash('sha256').update(b).digest('hex');
 const id = /^[a-z][a-z0-9-]+$/;
 
-export async function renderEquipmentScenes() {
-  const r = JSON.parse(await readFile(new URL('equipment-scenes.json', folder), 'utf8'));
-  if (r.model !== 'aimusic-equipment-scene/1' || r.sampleRate !== rate ||
+export function renderEquipmentScenes() {
+  return renderTimedComparison(folder, 'equipment-scenes.json', 'aimusic-equipment-scene/1');
+}
+
+export async function renderTimedComparison(folder, recipe, model) {
+  const r = JSON.parse(await readFile(new URL(recipe, folder), 'utf8'));
+  if (r.model !== model || r.sampleRate !== rate ||
       !Number.isInteger(r.durationMs) || r.durationMs < 1 || r.durationMs > 10000 ||
       !Array.isArray(r.background) || r.background.length !== 2 ||
-      Object.keys(r.variants).length !== 2) throw Error('Invalid equipment comparison');
+      Object.keys(r.variants).length !== 2) throw Error('Invalid timed comparison');
   const input = new Map();
   for (const [key, hash] of Object.entries(r.sources)) {
     if (!id.test(key)) throw Error('Invalid source name');
@@ -54,7 +58,7 @@ export async function renderEquipmentScenes() {
     let peak = 0;
     for (let i = 0; i < mix.length; i++) {
       peak = Math.max(peak, Math.abs(mix[i]));
-      if (peak > 0.94 * 32767) throw Error('Equipment mix exceeds peak limit');
+      if (peak > 0.94 * 32767) throw Error('Timed mix exceeds peak limit');
       wav.writeInt16LE(Math.round(mix[i]), 44 + i*2);
     }
     output[name] = wav;
