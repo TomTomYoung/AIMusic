@@ -1,0 +1,62 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "brush-cymbal-ride",
+      "source": "https://github.com/sfzinstruments/karoryfer.swirly-drums/blob/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/ride/ride_vl4_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.swirly-drums/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/ride/ride_vl4_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Karoryfer Swirly Drums WAV, 44100 Hz, mono",
+      "inputSha256": "9903f96b410603e931868af37cb1c1924b707e59d2b3a18bd8debec20de6b9f0",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 174720,
+      "edgeFrames": 6,
+      "gainDb": 18,
+      "fadeOutFrames": 6080
+    },
+    {
+      "id": "brush-cymbal-crash",
+      "source": "https://github.com/sfzinstruments/karoryfer.swirly-drums/blob/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/crash/crash_vl4_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.swirly-drums/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/crash/crash_vl4_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Karoryfer Swirly Drums WAV, 44100 Hz, mono",
+      "inputSha256": "ab741ff65b2154194c8797ac8cbec5aec707bff4c8139e0ff046f6605f686748",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 108160,
+      "edgeFrames": 6,
+      "gainDb": 18,
+      "fadeOutFrames": 4800
+    },
+    {
+      "id": "brush-cymbal-china",
+      "source": "https://github.com/sfzinstruments/karoryfer.swirly-drums/blob/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/china/china_vl4_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.swirly-drums/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/china/china_vl4_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Karoryfer Swirly Drums WAV, 44100 Hz, mono",
+      "inputSha256": "f2e702c8ea68f299fb6ed2c97d668b01cebcae134de046ca25b429ecee192319",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 139520,
+      "edgeFrames": 6,
+      "gainDb": 18,
+      "fadeOutFrames": 5440
+    },
+    {
+      "id": "brush-cymbal-splash",
+      "source": "https://github.com/sfzinstruments/karoryfer.swirly-drums/blob/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/splash/splash_vl4_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.swirly-drums/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/splash/splash_vl4_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Karoryfer Swirly Drums WAV, 44100 Hz, mono",
+      "inputSha256": "3130542a203122a93f5e06f74a7942ca40d95d4a821c63875f767b272bd8976e",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 69440,
+      "edgeFrames": 6,
+      "gainDb": 18,
+      "fadeOutFrames": 4160
+    }
+  ]
+}
