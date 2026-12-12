@@ -1,0 +1,34 @@
+{
+  "fieldmotors-motorboat": {
+    "frames": 120320,
+    "inputPeak": 0.092829,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "092da83934d239aa64ffc40e11d1c6c3c5940b931976a93a9a0a1ab28e559f2c"
+  },
+  "fieldmotors-chainsaw": {
+    "frames": 171520,
+    "inputPeak": 0.990233,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "92fddc812c94b9395558447e1272b715effb91b62324a47a36d8f28a8c61423a"
+  },
+  "fieldmotors-motorcycle": {
+    "frames": 127040,
+    "inputPeak": 0.995615,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3336ba79e1a9d6d3783b3a344824fb11f9f4f2907d1cd2c96c4e70927855b985"
+  },
+  "fieldmotors-propeller-plane": {
+    "frames": 263360,
+    "inputPeak": 0.99801,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d1489b58badafe966c868a84c3a079680d7aa69e7e62495eb58fd73504219ff6"
+  }
+}
