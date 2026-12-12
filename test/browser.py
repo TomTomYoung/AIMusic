@@ -1029,6 +1029,22 @@ class BrowserTests(unittest.TestCase):
         self.check_audio_downloads('recorderfamily.html', [f'assets/recorderfamily/{n}.wav' for n in names])
         self.assertEqual(self.errors, [])
 
+    def test_whistlecalls_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./whistlecalls.html"]').click()
+        names = ('whistlecalls-toy-short', 'whistlecalls-toy-double', 'whistlecalls-toy-fall', 'whistlecalls-toy-sustain', 'whistlecalls-ball-short', 'whistlecalls-ball-long', 'whistlecalls-siren-short', 'whistlecalls-siren-sweep')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/whistlecalls/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('whistlecalls.html', [f'assets/whistlecalls/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
     def test_workshop_recordings_play_and_download(self):
         self.page.goto(self.url + 'ambience.html')
         self.page.locator('a[href="./workshop.html"]').click()
