@@ -1,0 +1,65 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "bag-zipper-open",
+      "source": "https://freesound.org/people/OwlStorm/sounds/212180/",
+      "download": "https://cdn.freesound.org/previews/212/212180_140737-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "7f5110eca651810f8a376f0b9ace51e32d18015971f6c197be192a38de3e8c08",
+      "mode": "once",
+      "startFrame": 17920,
+      "lengthFrames": 18880,
+      "edgeFrames": 800,
+      "gainDb": 13,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1984
+    },
+    {
+      "id": "bag-zipper-close",
+      "source": "https://freesound.org/people/OwlStorm/sounds/212180/",
+      "download": "https://cdn.freesound.org/previews/212/212180_140737-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "7f5110eca651810f8a376f0b9ace51e32d18015971f6c197be192a38de3e8c08",
+      "mode": "once",
+      "startFrame": 167040,
+      "lengthFrames": 40960,
+      "edgeFrames": 864,
+      "gainDb": -1,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 2400
+    },
+    {
+      "id": "tablets-rattle-inside-container",
+      "source": "https://freesound.org/people/Gerent/sounds/669242/",
+      "download": "https://cdn.freesound.org/previews/669/669242_556505-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "7b962ccc5dcfd0624b547a6395a8732e3b6daa29dcf333e1b0261924e659ea43",
+      "mode": "once",
+      "startFrame": 2400,
+      "lengthFrames": 62240,
+      "edgeFrames": 896,
+      "gainDb": 5,
+      "fadeOutFrames": 2816
+    },
+    {
+      "id": "hard-tablets-spill-tail",
+      "source": "https://freesound.org/people/FOSSarts/sounds/762395/",
+      "download": "https://cdn.freesound.org/previews/762/762395_14631530-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "880f026dc09f68a8b32fb9f5bee49c86635168ca7edb6d373a58c0ec04c507a4",
+      "mode": "once",
+      "startFrame": 22400,
+      "lengthFrames": 22080,
+      "edgeFrames": 416,
+      "gainDb": -2,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1952
+    }
+  ]
+}

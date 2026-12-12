@@ -1,0 +1,64 @@
+{
+  "heater-start": {
+    "frames": 56640,
+    "inputPeak": 0.065012,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ccf89bc3b5cf9ce01c7850bca8fb1ac00e3cc2648bad266ebb25a42d58510b10"
+  },
+  "heater-steady-loop": {
+    "frames": 104000,
+    "inputPeak": 0.051975,
+    "firstSample": 4685,
+    "lastSample": 4641,
+    "sourceBoundary": [
+      4641,
+      4685
+    ],
+    "wavSha256": "80954380dcea23272a91261d0d43f0886faffb71c733874b306da6dde6f9aed1"
+  },
+  "heating-room-pipes-loop": {
+    "frames": 104000,
+    "inputPeak": 0.280705,
+    "firstSample": -2086,
+    "lastSample": -1467,
+    "sourceBoundary": [
+      -1467,
+      -2086
+    ],
+    "wavSha256": "8d92c653fec627103e0f4777d7af55b9c01623afa274b1d0684da9b25d9e6a81"
+  },
+  "shower-valve-handle": {
+    "frames": 20800,
+    "inputPeak": 0.579288,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f778a0dc65dc9d4c1c2dc4db0cf49979e6eeaf825d629837d9a13e5d3de01819"
+  },
+  "equipment-air-release": {
+    "frames": 58560,
+    "inputPeak": 0.507412,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "41f3542accffdda457a49c15d636bf897bda70291ef19fb7ce6f6ebce5ae88c9"
+  },
+  "drain-pump-click-off": {
+    "frames": 38080,
+    "inputPeak": 0.294383,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1712c61b63bed4e679e35bf72a8beb97caa6f81f1047051ae14e2a009101772b"
+  },
+  "air-compressor-stop": {
+    "frames": 116480,
+    "inputPeak": 0.804564,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "de28f15ab254e70adcc1a7240490e44c7f8bec796e7435c4c11a56ebec6394ea"
+  }
+}

@@ -38,5 +38,93 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "0cf7536f5eb7e0d0830570f6c698834a9964c20457fb25d404fe3819d99b96dc"
+  },
+  "glass-pieces-contact": {
+    "frames": 27840,
+    "inputPeak": 0.796768,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "93b7d15bf28f491a46d6491de76dd478a8de6537c92e427cac7b2815869fea02"
+  },
+  "wood-sticks-snap": {
+    "frames": 23360,
+    "inputPeak": 0.302735,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c3acbe58480acdb19cf7a413e6f9b095a780caa2587b29298cf0d0d6df4d999a"
+  },
+  "wood-sticks-crunch": {
+    "frames": 27200,
+    "inputPeak": 0.170046,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3a5ae4a03108cc88d8297125b6722003a8fe895d08b3759a5ca2e4b6186a4d13"
+  },
+  "wine-glass-finger-tap": {
+    "frames": 31360,
+    "inputPeak": 0.723109,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "996371330c44e8713323bef9270e06d697935a3efd54cfc91bebbc34ca037192"
+  },
+  "glass-jar-set-wood": {
+    "frames": 23168,
+    "inputPeak": 0.324364,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f4d7f9fca5aa8a68d8f181fc0d4fe4bfaa16e627923bac22ee0ecd1bb0556589"
+  },
+  "ceramic-cup-nail-tap": {
+    "frames": 11200,
+    "inputPeak": 0.208886,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3940338aec9a1afc9f52257418004c150dc8f28eb9817f32cb91e7843a9d51b7"
+  },
+  "ceramic-lid-scrape": {
+    "frames": 17920,
+    "inputPeak": 0.789141,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "8c155a761b8d44cd8dd793929a3c484374d474b05b03d9a6c2f8b009e6bd3422"
+  },
+  "porcelain-shards-contact": {
+    "frames": 27840,
+    "inputPeak": 0.638508,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "574896446e737dd276701a6d2462b109cbaca02880b6b8617a057a7af6f52bc0"
+  },
+  "pottery-fragments-drop": {
+    "frames": 17280,
+    "inputPeak": 0.944704,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "02658aa22c453e5ffde6ea6352ba2513ab6e65745f039b906db639908ac71e60"
+  },
+  "ice-cube-into-glass": {
+    "frames": 17600,
+    "inputPeak": 0.633222,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1ed1b0d1d415d9ff4369259695488947fa279f00bab2ca34989e93f75c7a23b3"
+  },
+  "ice-surface-scrape": {
+    "frames": 58560,
+    "inputPeak": 0.276019,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9326e3b7138551f11c01f3366e8ed4475de278fe4654d72d1c785a263dfb8ee9"
   }
 }

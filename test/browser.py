@@ -340,6 +340,251 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
         self.assertEqual(self.errors, [])
 
+    def test_birds_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./birds.html"]').click()
+        names = ('raven-call', 'house-sparrows-loop', 'pigeon-flock-takeoff')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/birds/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), i == 1)
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('birds.html', [f'assets/birds/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_boats_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./boats.html"]').click()
+        names = ('rowboat-oar-stroke', 'wooden-hull-water-slap', 'sailboat-interior-loop')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/boats/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('boats.html', [f'assets/boats/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_kitchen_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./kitchen.html"]').click()
+        names = ('potato-board-chop', 'pot-water-boil-loop', 'frying-pan-sizzle-loop')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/kitchen/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('kitchen.html', [f'assets/kitchen/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_wheels_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./wheels.html"]').click()
+        names = ('wooden-wagon-roll-loop', 'ox-cart-rattle-once', 'shopping-cart-concrete-once')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/wheels/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('wheels.html', [f'assets/wheels/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_fauna_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./fauna.html"]').click()
+        names = ('labrador-low-growl', 'dog-bark-single', 'solitary-wolf-howl')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/fauna/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('fauna.html', [f'assets/fauna/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_foley_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./foley.html"]').click()
+        names = ('skin-gel-hand-squeeze', 'slime-wet-surface-impact', 'suction-cup-glass-release',
+                 'gel-release-early', 'gel-release-late')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/foley/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('foley.html', [f'assets/foley/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_insects_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./insects.html"]').click()
+        names = ('housefly-window-buzz', 'single-bee-flight', 'mosquito-bathroom-buzz')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/insects/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('insects.html', [f'assets/insects/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_vehicles_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./vehicles.html"]').click()
+        names = ('car-interior-engine-start', 'car-interior-idle-loop', 'car-interior-engine-off', 'car-slowing-to-stop')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/vehicles/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('vehicles.html', [f'assets/vehicles/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_creatures_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./creatures.html"]').click()
+        names = ('crab-pincer-clack', 'seashell-pieces-contacts', 'bat-style-wing-foley', 'insect-leg-taps-foley')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/creatures/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('creatures.html', [f'assets/creatures/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_mechanisms_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./mechanisms.html"]').click()
+        names = ('heavy-chain-through-machine', 'small-chain-over-stone-loop', 'ratchet-spaced-clicks', 'ratchet-rapid-run', 'hinged-metal-gate-open', 'hinged-metal-gate-shut')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/mechanisms/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('mechanisms.html', [f'assets/mechanisms/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_lifts_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./lifts.html"]').click()
+        names = ('lift-doors-shut', 'lift-cabin-moving-loop', 'lift-doors-open', 'lift-button-beep', 'automatic-glass-door-opens', 'rope-pulley-travel')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/lifts/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('lifts.html', [f'assets/lifts/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_fire_care_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./fire-care.html"]').click()
+        names = ('flame-transfer-to-match', 'firestarter-first-crackle', 'fire-extinguished-by-water-hiss')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/fire-care/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('fire-care.html', [f'assets/fire-care/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_kit_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./kit.html"]').click()
+        names = ('bag-zipper-open', 'bag-zipper-close', 'tablets-rattle-inside-container', 'hard-tablets-spill-tail')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/kit/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('kit.html', [f'assets/kit/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_workshop_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./workshop.html"]').click()
+        names = ('hand-saw-wood-pass', 'hammer-nail-wood', 'knife-grindstone-pass', 'hand-bellows-air-once')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/workshop/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('workshop.html', [f'assets/workshop/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
+    def test_equipment_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./equipment.html"]').click()
+        self.page.set_viewport_size({'width': 390, 'height': 800})
+        self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
+        names = ('heater-start','heater-steady-loop','heating-room-pipes-loop',
+                 'shower-valve-handle','equipment-air-release','drain-pump-click-off','air-compressor-stop',
+                 'equipment-scene-early','equipment-scene-late')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/equipment/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), i in (1,2))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'),1)
+        self.check_audio_downloads('equipment.html', [f'assets/equipment/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
     def test_23_distinct_footsteps_play_and_download(self):
         self.page.goto(self.url + 'ambience.html')
         self.page.locator('a[href="./footsteps.html"]').click()
@@ -375,19 +620,20 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(), 10)
-        for i, name in enumerate(('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop')):
-            if i == 5:
-                self.page.reload()
+        names = ('latch-click','single-splash','match-extinguish','creaking-door','bottle-cork','flint-strike','lock-turn','light-chain','keyring-jingle','coins-drop',
+                 'rope-tight-long','rope-tight-short','straw-rustle','straw-crunch','dry-leaves-crunch','sand-pour-pile','sand-pour-wood',
+                 'paper-page-flip','book-page-turn','paper-tear','pencil-write-short',
+                 'paper-stack-drop','wooden-chest-open','wooden-chest-latch-down',
+                 'old-floorboard-creak-1','old-floorboard-creak-2','cave-water-drop','basement-water-drop')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
             player = players.nth(i)
             self.assertIsNone(player.get_attribute('loop'))
             player.evaluate('(audio) => audio.play()')
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
             self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
-            rel = f'assets/props/{name}.wav'
-            with self.page.expect_download(timeout=7000) as got:
-                self.page.locator(f'a[download][href="./{rel}"]').click()
-            self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            self.assertEqual(player.get_attribute('src'), f'./assets/props/{name}.wav')
+        self.check_audio_downloads('props.html', [f'assets/props/{name}.wav' for name in names])
         self.assertEqual(self.errors, [])
 
     def test_25_primitive_sources_play_and_download(self):
@@ -419,6 +665,20 @@ class BrowserTests(unittest.TestCase):
                 tab.close()
         self.assertEqual(self.errors, [])
 
+    def check_audio_downloads(self, page_name, paths):
+        # Exercise every visible download independently of Chromium's per-tab quota.
+        for offset in range(0, len(paths), 4):
+            tab = self.ctx.new_page()
+            try:
+                tab.set_viewport_size({'width': 390, 'height': 800})
+                tab.goto(self.url + page_name)
+                for rel in paths[offset:offset+4]:
+                    with tab.expect_download(timeout=7000) as got:
+                        tab.locator(f'a[download][href="./{rel}"]').click()
+                    self.assertEqual(Path(got.value.path()).read_bytes(), (ROOT / rel).read_bytes())
+            finally:
+                tab.close()
+
     def test_26_impact_parts_are_independent(self):
         self.page.goto(self.url + 'primitives.html')
         self.page.locator('a[href="./impact.html"]').click()
@@ -426,17 +686,23 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
         paths = ['impact/balloon-pop.wav','primitives/thump-low.wav','impact/small-stones-fall.wav',
-                 'impact/glass-bottle-break.wav','impact/ceramic-pot-break.wav','impact/ice-tray-crack.wav']
+                 'impact/glass-bottle-break.wav','impact/ceramic-pot-break.wav','impact/ice-tray-crack.wav',
+                 'impact/glass-pieces-contact.wav','impact/wood-sticks-snap.wav','impact/wood-sticks-crunch.wav',
+                 'impact/glass-break-then-pieces.wav','impact/wine-glass-finger-tap.wav',
+                 'impact/glass-jar-set-wood.wav',
+                 'impact/ceramic-cup-nail-tap.wav',
+                 'impact/ceramic-lid-scrape.wav',
+                 'impact/porcelain-shards-contact.wav',
+                 'impact/pottery-fragments-drop.wav',
+                 'impact/ice-cube-into-glass.wav',
+                 'impact/ice-surface-scrape.wav']
         self.assertEqual(players.count(),len(paths))
-        for i,name in enumerate(paths):
-            rel = 'assets/'+name
+        for i, name in enumerate(paths):
             player = players.nth(i)
-            self.assertEqual(player.get_attribute('src'),'./'+rel)
+            self.assertEqual(player.get_attribute('src'), './assets/'+name)
             player.evaluate('(a) => a.play()')
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
-            with self.page.expect_download(timeout=7000) as got:
-                self.page.locator(f'a[download][href="./{rel}"]').click()
-            self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
+        self.check_audio_downloads('impact.html', ['assets/'+name for name in paths])
         self.assertEqual(self.errors,[])
 
 
@@ -485,24 +751,36 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(len(fingerprints), 2)
         self.assertEqual(self.errors, [])
 
-    def test_29_mud_and_clothing_audition(self):
+    def test_29_movement_variants_audition(self):
         self.page.goto(self.url + 'footsteps.html')
         self.page.locator('a[href="./movement.html"]').click()
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(),4)
-        for i,n in enumerate(('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2')):
-            rel=f'assets/movement/{n}.wav'
-            player=players.nth(i)
-            self.assertEqual(player.get_attribute('src'),'./'+rel)
+        self.assertEqual(players.count(),27)
+        names = ('step-mud-1','step-mud-2','cloth-rustle-1','cloth-rustle-2',
+                 'step-bare-wood-1','step-bare-wood-2','step-boots-wood-1','step-boots-wood-2',
+                 'horse-grass-1','horse-grass-2','armor-move-1','armor-move-2',
+                 'step-dry-leaves','step-leafy-path','step-fresh-snow','step-hard-snow','step-beach-sand',
+                 'cloth-clothesline-flap','leather-jacket-creak','leather-jacket-buckle',
+                 'heels-up-concrete-stairs','heels-down-concrete-stairs','landing-asphalt','landing-hard-surface',
+                 'shoe-scuff-concrete','sneaker-sole-screech','running-wood-floor')
+        for i, name in enumerate(names):
+            rel = f'assets/movement/{name}.wav'
+            player = players.nth(i)
+            self.assertEqual(player.get_attribute('src'), './'+rel)
             self.assertIsNone(player.get_attribute('loop'))
-            player.evaluate('(a) => a.play()')
-            wait(self.page,f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
-            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'),1)
-            with self.page.expect_download(timeout=7000) as got:
-                self.page.locator(f'a[download][href="./{rel}"]').click()
-            self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
+            playing = player.evaluate('''async a => {
+                await a.play();
+                return a.duration > 0 && !a.error &&
+                    [...document.querySelectorAll("audio")].every(b => b === a || b.paused);
+            }''')
+            self.assertTrue(playing, name)
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            if name == 'landing-asphalt':
+                # This one-shot finishes in under 100 ms; verify it reaches the end.
+                wait(self.page, f'() => document.querySelectorAll("audio")[{i}].ended')
+        self.check_audio_downloads('movement.html', [f'assets/movement/{name}.wav' for name in names])
         self.assertEqual(self.errors,[])
 
 if __name__=='__main__':

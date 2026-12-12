@@ -1,0 +1,29 @@
+{
+  "wooden-wagon-roll-loop": {
+    "frames": 160000,
+    "inputPeak": 0.400339,
+    "firstSample": -818,
+    "lastSample": -914,
+    "sourceBoundary": [
+      -914,
+      -818
+    ],
+    "wavSha256": "cfa5801368cd32dded6e220002659b3af2bff90a0b9a1e2bd8c17ad45347ce49"
+  },
+  "ox-cart-rattle-once": {
+    "frames": 66880,
+    "inputPeak": 0.348858,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ba5d70b7360860521123867b56b97247dd6be9e72ef1a04529252acabeca7c4d"
+  },
+  "shopping-cart-concrete-once": {
+    "frames": 108160,
+    "inputPeak": 0.171432,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "dba9f425254f8318b6f575b2d4427412ef020d26d221a492de1d95b0d069f712"
+  }
+}

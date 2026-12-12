@@ -1,0 +1,26 @@
+{
+  "labrador-low-growl": {
+    "frames": 76800,
+    "inputPeak": 0.288797,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "88c068c8cbfedfa1df319644016f19d861cafbdf31f376608b4c36155af6f865"
+  },
+  "dog-bark-single": {
+    "frames": 9152,
+    "inputPeak": 0.777474,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9222b0d21f3530e72124fdb4edef2409ca9c421bc09cf19df95fbf60d0827ff1"
+  },
+  "solitary-wolf-howl": {
+    "frames": 309760,
+    "inputPeak": 0.171239,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "de3ae6055898205b20ae22ae93156b3d4bfce1d1952c64a6cfd1680b442efa2c"
+  }
+}

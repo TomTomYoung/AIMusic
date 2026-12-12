@@ -30,5 +30,189 @@
     "lastSample": 0,
     "sourceBoundary": [],
     "wavSha256": "5b19522fb61f46b07eb3f4ed5f16f6ae0091d990de7b25f956cc77b9b018b707"
+  },
+  "step-bare-wood-1": {
+    "frames": 12800,
+    "inputPeak": 0.044176,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "631b5377a50f8cef35afa06c6e9ff01bce7bc6195a5e53a0ad44749efbae6eab"
+  },
+  "step-bare-wood-2": {
+    "frames": 15040,
+    "inputPeak": 0.075629,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "df2e74115892b25b1ca6dd773ee9e4cc6d95961a974e1de3efcb5c2611cf97f1"
+  },
+  "step-boots-wood-1": {
+    "frames": 14560,
+    "inputPeak": 0.620557,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a50142271b7b503725f0a2ee75a5ffaf7f9038004c0429fcab6bad2e44b18956"
+  },
+  "step-boots-wood-2": {
+    "frames": 16640,
+    "inputPeak": 0.372886,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3fd0ca8e0d5ea60567fd39bcdca261ad59723c8a73b9429f2c4b7928316e70d1"
+  },
+  "horse-grass-1": {
+    "frames": 43200,
+    "inputPeak": 0.03039,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b49e6aee48593929a6ff78dabbe524642d7807ee034fc47d7bd14313f708dd68"
+  },
+  "horse-grass-2": {
+    "frames": 69760,
+    "inputPeak": 0.042874,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "06923878a80c5085bd09a5133a7724d2b428a7a6fc21703d4e2d8bb310ddf781"
+  },
+  "armor-move-1": {
+    "frames": 24960,
+    "inputPeak": 0.069546,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ae9f3b09d3433e5058320191ac8b0e2d116e2e17c1741f6dbcd8fd9f40c0d76f"
+  },
+  "armor-move-2": {
+    "frames": 31360,
+    "inputPeak": 0.066342,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1c8afdb0d9b24d0436e8af45780e744a9379f52d73614c73e6c4207598062ae0"
+  },
+  "step-dry-leaves": {
+    "frames": 14080,
+    "inputPeak": 0.537982,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "67e464d40267082c59ecf8d3813a9940dac5f80775e1a8609c94b94961d6c7de"
+  },
+  "step-leafy-path": {
+    "frames": 11840,
+    "inputPeak": 0.75297,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a0d4764519454090fc24da8e1ce9ad111277170233f4e98d4b1afcc2279d3ab0"
+  },
+  "step-fresh-snow": {
+    "frames": 21120,
+    "inputPeak": 0.416953,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9b442c53a20c070d87b63a086ecd2aca72389c1e8b8d2371a4018c786a704c83"
+  },
+  "step-hard-snow": {
+    "frames": 28480,
+    "inputPeak": 0.526601,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "78fc37cb3af9babf722e102c2e36b56ead8e6ff67c441d30137f5065cce3d025"
+  },
+  "step-beach-sand": {
+    "frames": 20800,
+    "inputPeak": 0.047971,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "cb820f18e8c00c57a7165cecc29da559432cb1caf4d22f2256c3eb9195c4a488"
+  },
+  "cloth-clothesline-flap": {
+    "frames": 16000,
+    "inputPeak": 0.630444,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "cc7bdc6e2274f17e8c409059d3d07d9080995819f4b7120636c87a94630b48b6"
+  },
+  "leather-jacket-creak": {
+    "frames": 32640,
+    "inputPeak": 0.158591,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "63827d68a3654ac7d45e00ab8b3da2bdc15046560885ae8965c27aa1ad7ccf45"
+  },
+  "leather-jacket-buckle": {
+    "frames": 16960,
+    "inputPeak": 0.602095,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6b1d04b135ced3b301733575b7addd02239b006ba6c16957203604f1b24e0c86"
+  },
+  "heels-up-concrete-stairs": {
+    "frames": 58560,
+    "inputPeak": 0.609664,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "93dc825733afdb834e30e97fd58149c22af457f06cb851bc796ea907443e33ae"
+  },
+  "heels-down-concrete-stairs": {
+    "frames": 61120,
+    "inputPeak": 0.424111,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d905c70213e6db5fdbea94c0fb0f11d008a17912148305dc3ec5d7ec08b34b8d"
+  },
+  "landing-asphalt": {
+    "frames": 3024,
+    "inputPeak": 0.508139,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ea6dc992b605926a77c9c48dda30bde3b7becaa470a698e8d247ce7fea4b5b68"
+  },
+  "landing-hard-surface": {
+    "frames": 16000,
+    "inputPeak": 0.761665,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1206f694ed2c223f860b136048b6e210f09f7f123a37afde6e6bc5de97b56dc8"
+  },
+  "shoe-scuff-concrete": {
+    "frames": 15680,
+    "inputPeak": 0.328943,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3facdbe96bd31b6ab44e448add84a8376fec59103b24fb1a5d6809a06d5071ad"
+  },
+  "sneaker-sole-screech": {
+    "frames": 17600,
+    "inputPeak": 0.275562,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "555e13a7ca4dd8e879102676ef1af20f911bd6abe1d5672b8ec6947af27b5ad1"
+  },
+  "running-wood-floor": {
+    "frames": 57280,
+    "inputPeak": 0.262739,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "92847508a71c912df830016c74de915fbae07e4927e23d22745952e6b102bdfb"
   }
 }

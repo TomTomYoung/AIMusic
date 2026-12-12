@@ -1,0 +1,49 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "skin-gel-hand-squeeze",
+      "source": "https://freesound.org/people/breadparticles/sounds/575333/",
+      "download": "https://cdn.freesound.org/previews/575/575333_9246516-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "8e9092be87b349928cf360e00cc1a314b9cafe78fa25abe23e4d0bc860a9c1d8",
+      "mode": "once",
+      "startFrame": 193120,
+      "lengthFrames": 17600,
+      "edgeFrames": 736,
+      "gainDb": -4,
+      "fadeOutFrames": 2432
+    },
+    {
+      "id": "slime-wet-surface-impact",
+      "source": "https://freesound.org/people/e_r_r_1012/sounds/837146/",
+      "download": "https://cdn.freesound.org/previews/837/837146_17859805-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "0add84d24bd65f434527e50ed82b6e713a31836c8f72c10b364c82b557530e2b",
+      "mode": "once",
+      "startFrame": 125920,
+      "lengthFrames": 15680,
+      "edgeFrames": 576,
+      "gainDb": -3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3456
+    },
+    {
+      "id": "suction-cup-glass-release",
+      "source": "https://freesound.org/people/michorvath/sounds/386885/",
+      "download": "https://cdn.freesound.org/previews/386/386885_3094998-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "aa612cc000f53ddc0009b90211b8e5e24086eb469d4025f852258c62b557bcec",
+      "mode": "once",
+      "startFrame": 4512,
+      "lengthFrames": 9440,
+      "edgeFrames": 576,
+      "gainDb": -3,
+      "fadeOutFrames": 1920
+    }
+  ]
+}

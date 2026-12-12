@@ -1,0 +1,39 @@
+{
+  "model": "aimusic-equipment-scene/1",
+  "sampleRate": 32000,
+  "durationMs": 3600,
+  "sources": {
+    "heater-start": "ccf89bc3b5cf9ce01c7850bca8fb1ac00e3cc2648bad266ebb25a42d58510b10",
+    "heater-steady-loop": "80954380dcea23272a91261d0d43f0886faffb71c733874b306da6dde6f9aed1",
+    "equipment-air-release": "41f3542accffdda457a49c15d636bf897bda70291ef19fb7ce6f6ebce5ae88c9"
+  },
+  "background": [
+    {
+      "source": "heater-start",
+      "atMs": 0,
+      "lengthMs": 1760,
+      "gain": 0.84,
+      "fadeInMs": 10,
+      "fadeOutMs": 575
+    },
+    {
+      "source": "heater-steady-loop",
+      "atMs": 1185,
+      "lengthMs": 2415,
+      "gain": 0.84,
+      "fadeInMs": 575,
+      "fadeOutMs": 190
+    }
+  ],
+  "accent": {
+    "source": "equipment-air-release",
+    "lengthMs": 720,
+    "gain": 0.56,
+    "fadeInMs": 8,
+    "fadeOutMs": 95
+  },
+  "variants": {
+    "equipment-scene-early": 1150,
+    "equipment-scene-late": 2350
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "equipment-scene-early": {
+    "frames": 115200,
+    "peakPcm": 9162,
+    "wavSha256": "786c47c49ae98108e2fdb4b57c941dc9354642bc75e17315774c81084c98c0fc"
+  },
+  "equipment-scene-late": {
+    "frames": 115200,
+    "peakPcm": 10697,
+    "wavSha256": "441563b2db751efd409925fc86d2f53491611eace2be834a9a11ec3d73dd6094"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "hand-saw-wood-pass": {
+    "frames": 77120,
+    "inputPeak": 0.104611,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "68c939666c1ff184d876317ad864785fa32cec4b6f7e42484aed5b8f21c210ec"
+  },
+  "hammer-nail-wood": {
+    "frames": 10560,
+    "inputPeak": 0.94198,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6da5b3eb42f33588c8d8f4490fc30ea293f1b7a9490c60516d5f1953121d5c83"
+  },
+  "knife-grindstone-pass": {
+    "frames": 20160,
+    "inputPeak": 0.237242,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ed40f93336b9f5f9b30bcb9aac2ab2e6533ccf50a0abbed4ef5c319bd0d4f013"
+  },
+  "hand-bellows-air-once": {
+    "frames": 17280,
+    "inputPeak": 0.26238,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "dff0ba60eb85dc512e03f3d5300244cd41947997d0db870eadd78293fb8dcd1c"
+  }
+}
