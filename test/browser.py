@@ -1354,6 +1354,22 @@ class BrowserTests(unittest.TestCase):
         self.check_audio_downloads('mustel.html', [f'assets/mustel/{n}.wav' for n in names] + ['assets/musicbox/music-box-e5.wav'])
         self.assertEqual(self.errors, [])
 
+    def test_steelstrings_recordings_play_and_download(self):
+        self.page.goto(self.url + 'sound-room.html')
+        self.page.locator('a[href="./steelstrings.html"]').click()
+        names = ('e3-lowe', 'e3-a', 'e3-d', 'g3-lowe', 'g3-a', 'g3-d', 'g3-g')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/steelstrings/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('steelstrings.html', [f'assets/steelstrings/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
     def test_workshop_recordings_play_and_download(self):
         self.page.goto(self.url + 'ambience.html')
         self.page.locator('a[href="./workshop.html"]').click()
