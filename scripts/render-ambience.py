@@ -38,7 +38,13 @@ def read_input(source, cache):
     mix = source.get('monoMix', 'ffmpeg-default')
     if mix not in ('ffmpeg-default', 'stereo-average'):
         raise ValueError('Unknown mono mix')
-    filters = ['-af', 'pan=mono|c0=0.5*c0+0.5*c1'] if mix == 'stereo-average' else []
+    chain = ['pan=mono|c0=0.5*c0+0.5*c1'] if mix == 'stereo-average' else []
+    input_gain = source.get('inputGainDb', 0)
+    if type(input_gain) not in (int, float) or not -12 <= input_gain <= 0:
+        raise ValueError('Input gain out of range')
+    if input_gain:
+        chain.append(f'volume={input_gain}dB:precision=float')
+    filters = ['-af', ','.join(chain)] if chain else []
     samples = array.array('f', subprocess.check_output([
         'ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', *filters, '-ac', '1',
         '-ar', str(RATE), '-c:a', 'pcm_f32le', '-f', 'f32le', 'pipe:1']))
@@ -83,7 +89,7 @@ def mix_clip(samples, mode, start, length, edge, fade_out=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments', 'movement', 'equipment', 'birds', 'boats', 'kitchen', 'workshop', 'nylonguitar', 'harpcolor', 'lakeice', 'didgeridoo', 'tenorsax', 'scrapedperc', 'parkbirds', 'psaltery', 'harmonicareed', 'fieldmotors', 'surfacewaters', 'parkmammals', 'amphibians', 'wintergrounds', 'dantranh', 'whistlecalls', 'recorderfamily', 'ocarina', 'tambroll', 'framedrum', 'kalimba', 'vibraphone', 'harpsistops', 'upright', 'brushcymbals', 'hihats', 'brushes', 'whales', 'thermal', 'geology', 'parklands', 'musicbox', 'bubbles', 'elastic', 'industrial', 'masonry', 'citybeds', 'buckets', 'handtouch', 'wetland', 'roomtones', 'breathing', 'handperc', 'submerged', 'kit', 'fire-care', 'lifts', 'mechanisms', 'creatures', 'vehicles', 'insects', 'foley', 'fauna', 'wheels'), default='ambience')
+    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments', 'movement', 'equipment', 'birds', 'boats', 'kitchen', 'workshop', 'basspick', 'nylonguitar', 'harpcolor', 'lakeice', 'didgeridoo', 'tenorsax', 'scrapedperc', 'parkbirds', 'psaltery', 'harmonicareed', 'fieldmotors', 'surfacewaters', 'parkmammals', 'amphibians', 'wintergrounds', 'dantranh', 'whistlecalls', 'recorderfamily', 'ocarina', 'tambroll', 'framedrum', 'kalimba', 'vibraphone', 'harpsistops', 'upright', 'brushcymbals', 'hihats', 'brushes', 'whales', 'thermal', 'geology', 'parklands', 'musicbox', 'bubbles', 'elastic', 'industrial', 'masonry', 'citybeds', 'buckets', 'handtouch', 'wetland', 'roomtones', 'breathing', 'handperc', 'submerged', 'kit', 'fire-care', 'lifts', 'mechanisms', 'creatures', 'vehicles', 'insects', 'foley', 'fauna', 'wheels'), default='ambience')
     parser.add_argument('--cache', type=Path, required=True)
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
