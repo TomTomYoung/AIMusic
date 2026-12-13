@@ -1,0 +1,26 @@
+{
+  "normal": {
+    "frames": 128000,
+    "inputPeak": 0.715341,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "18e25841f22cf531c2b044dd65a6fe9ad25fec738481cf3a7ede834823f8068b"
+  },
+  "muted": {
+    "frames": 29120,
+    "inputPeak": 0.876149,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a0f620449d56f7b5955420ca6b3d05ed2fe26ef7049310c75966c01a085645d9"
+  },
+  "vibrato": {
+    "frames": 128000,
+    "inputPeak": 0.740688,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "bebdb8641c2ed29bef2250714939a564755438ed96b8128ba1ebd0db8e88d327"
+  }
+}

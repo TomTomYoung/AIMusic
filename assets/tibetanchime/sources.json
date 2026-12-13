@@ -1,0 +1,54 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "normal",
+      "source": "https://freesound.org/people/FirediesProductions/sounds/556138/",
+      "download": "https://cdn.freesound.org/previews/556/556138_2285654-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "FirediesProductions",
+      "inputFormat": "mp3 48000 Hz stereo",
+      "inputSha256": "c2c0ed4278c0b28a99981b632984c4e5082f0eb44861d1ebceff08fbf7777359",
+      "mode": "once",
+      "startFrame": 4288,
+      "lengthFrames": 128000,
+      "edgeFrames": 8,
+      "fadeOutFrames": 8000,
+      "gainDb": -2,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "muted",
+      "source": "https://freesound.org/people/FirediesProductions/sounds/556139/",
+      "download": "https://cdn.freesound.org/previews/556/556139_2285654-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "FirediesProductions",
+      "inputFormat": "mp3 48000 Hz stereo",
+      "inputSha256": "ef47904951b00dba044e42c2fd3f7bbeda3a6738d85a25210c74ab6cf3e1b4d1",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 29120,
+      "edgeFrames": 8,
+      "fadeOutFrames": 1280,
+      "gainDb": -2,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "vibrato",
+      "source": "https://freesound.org/people/FirediesProductions/sounds/556140/",
+      "download": "https://cdn.freesound.org/previews/556/556140_2285654-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "FirediesProductions",
+      "inputFormat": "mp3 48000 Hz stereo",
+      "inputSha256": "63a25f4bbaf6af66cf3e06701bc1b66ddf6b79bc3b713636b82561191ec105ec",
+      "mode": "once",
+      "startFrame": 3392,
+      "lengthFrames": 128000,
+      "edgeFrames": 8,
+      "fadeOutFrames": 8000,
+      "gainDb": -2,
+      "monoMix": "stereo-average"
+    }
+  ]
+}
