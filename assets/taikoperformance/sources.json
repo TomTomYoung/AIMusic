@@ -1,0 +1,38 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "festival-early",
+      "source": "https://commons.wikimedia.org/wiki/File:Traditional-taikodrum-may2011.ogv",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Traditional-taikodrum-may2011.ogv/Traditional-taikodrum-may2011.ogv.240p.vp9.webm",
+      "license": "CC-BY-3.0",
+      "author": "Nesnad",
+      "inputFormat": "opus 48000 Hz stereo",
+      "inputSha256": "3358b664dd47b89e98615c831bfa41bc4c25db9a1bd39b7fdc5df82adc52219a",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 85760,
+      "edgeFrames": 256,
+      "fadeOutFrames": 2880,
+      "gainDb": -2,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "festival-late",
+      "source": "https://commons.wikimedia.org/wiki/File:Traditional-taikodrum-may2011.ogv",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Traditional-taikodrum-may2011.ogv/Traditional-taikodrum-may2011.ogv.240p.vp9.webm",
+      "license": "CC-BY-3.0",
+      "author": "Nesnad",
+      "inputFormat": "opus 48000 Hz stereo",
+      "inputSha256": "3358b664dd47b89e98615c831bfa41bc4c25db9a1bd39b7fdc5df82adc52219a",
+      "mode": "once",
+      "startFrame": 86720,
+      "lengthFrames": 120000,
+      "edgeFrames": 256,
+      "fadeOutFrames": 2880,
+      "gainDb": -2,
+      "monoMix": "stereo-average"
+    }
+  ]
+}
