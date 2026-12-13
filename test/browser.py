@@ -1626,6 +1626,22 @@ class BrowserTests(unittest.TestCase):
         self.check_audio_downloads('tibetanchime.html', [f'assets/tibetanchime/{n}.wav' for n in names])
         self.assertEqual(self.errors, [])
 
+    def test_underwaterstones_recordings_play_and_download(self):
+        self.page.goto(self.url + 'sound-room.html')
+        self.page.locator('a[href="./underwaterstones.html"]').click()
+        names = ('single-pebble', 'several-pebbles', 'pour-into-tank')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/underwaterstones/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('underwaterstones.html', [f'assets/underwaterstones/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
     def test_workshop_recordings_play_and_download(self):
         self.page.goto(self.url + 'ambience.html')
         self.page.locator('a[href="./workshop.html"]').click()
