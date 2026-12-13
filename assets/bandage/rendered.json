@@ -1,0 +1,26 @@
+{
+  "box-and-wrapper-short": {
+    "frames": 26240,
+    "inputPeak": 0.025912,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a93306803718153075fcefa983ac4c7da2ee766f77a053050bf88776a808a21c"
+  },
+  "box-and-wrapper-long": {
+    "frames": 75200,
+    "inputPeak": 0.238983,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ab0f1bee7623e69f2fcbf93ed847c7b7d8a60ec1f3f5539b5608abe1e18d24c1"
+  },
+  "dressing-tape-rip": {
+    "frames": 25600,
+    "inputPeak": 0.170085,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6f9932f51ec662bc7322e00ccf70a5127376db42a508c1fe0bc7348c6cd2b34a"
+  }
+}
