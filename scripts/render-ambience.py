@@ -20,10 +20,13 @@ def digest(data):
 
 
 def read_input(source, cache):
-    suffix = Path(source['download']).suffix
+    explicit = source.get('inputExtension')
+    if explicit not in (None, '.flac'):
+        raise ValueError('Unsupported source extension')
+    suffix = explicit or Path(source['download']).suffix
     path = cache / (source['id'] + suffix)
     allowed_hashes = {source['inputSha256'], *source.get('alternateInputSha256', [])}
-    limit = 20_000_000 if suffix == '.wav' else 5_000_000
+    limit = 20_000_000 if suffix in ('.wav', '.flac') else 5_000_000
     if not path.exists():
         with urlopen(source['download'], timeout=30) as stream:
             data = stream.read(limit + 1)
@@ -80,7 +83,7 @@ def mix_clip(samples, mode, start, length, edge, fade_out=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments', 'movement', 'equipment', 'birds', 'boats', 'kitchen', 'workshop', 'didgeridoo', 'tenorsax', 'scrapedperc', 'parkbirds', 'psaltery', 'harmonicareed', 'fieldmotors', 'surfacewaters', 'parkmammals', 'amphibians', 'wintergrounds', 'dantranh', 'whistlecalls', 'recorderfamily', 'ocarina', 'tambroll', 'framedrum', 'kalimba', 'vibraphone', 'harpsistops', 'upright', 'brushcymbals', 'hihats', 'brushes', 'whales', 'thermal', 'geology', 'parklands', 'musicbox', 'bubbles', 'elastic', 'industrial', 'masonry', 'citybeds', 'buckets', 'handtouch', 'wetland', 'roomtones', 'breathing', 'handperc', 'submerged', 'kit', 'fire-care', 'lifts', 'mechanisms', 'creatures', 'vehicles', 'insects', 'foley', 'fauna', 'wheels'), default='ambience')
+    parser.add_argument('--bank', choices=('ambience', 'footsteps', 'props', 'impact', 'instruments', 'movement', 'equipment', 'birds', 'boats', 'kitchen', 'workshop', 'lakeice', 'didgeridoo', 'tenorsax', 'scrapedperc', 'parkbirds', 'psaltery', 'harmonicareed', 'fieldmotors', 'surfacewaters', 'parkmammals', 'amphibians', 'wintergrounds', 'dantranh', 'whistlecalls', 'recorderfamily', 'ocarina', 'tambroll', 'framedrum', 'kalimba', 'vibraphone', 'harpsistops', 'upright', 'brushcymbals', 'hihats', 'brushes', 'whales', 'thermal', 'geology', 'parklands', 'musicbox', 'bubbles', 'elastic', 'industrial', 'masonry', 'citybeds', 'buckets', 'handtouch', 'wetland', 'roomtones', 'breathing', 'handperc', 'submerged', 'kit', 'fire-care', 'lifts', 'mechanisms', 'creatures', 'vehicles', 'insects', 'foley', 'fauna', 'wheels'), default='ambience')
     parser.add_argument('--cache', type=Path, required=True)
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)

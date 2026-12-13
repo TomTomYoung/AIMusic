@@ -1237,6 +1237,22 @@ class BrowserTests(unittest.TestCase):
         self.check_audio_downloads('didgeridoo.html', [f'assets/didgeridoo/{n}.wav' for n in names])
         self.assertEqual(self.errors, [])
 
+    def test_lakeice_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./lakeice.html"]').click()
+        names = ('icequakes-mic-on-ice', 'icequakes-mic-above-ice', 'icequake-shore-mic')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/lakeice/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('lakeice.html', [f'assets/lakeice/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
     def test_workshop_recordings_play_and_download(self):
         self.page.goto(self.url + 'ambience.html')
         self.page.locator('a[href="./workshop.html"]').click()
