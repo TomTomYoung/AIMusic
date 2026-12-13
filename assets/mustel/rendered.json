@@ -1,0 +1,26 @@
+{
+  "mustel-e4": {
+    "frames": 104000,
+    "inputPeak": 0.198408,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9e89427481cecd9b30ac772cf3db0b48093fec97fbc8682b353bcb3265049bcb"
+  },
+  "mustel-e5": {
+    "frames": 89600,
+    "inputPeak": 0.193835,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "49a3045e512bd704a995c9e7e4b6ae4a45bca05feea06f6c3b8a29cf84ae4256"
+  },
+  "mustel-e6": {
+    "frames": 99200,
+    "inputPeak": 0.23733,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "488170b4165133f78d09fc4766ac3581954dac7b211c3548c7921b1f6ab09c5e"
+  }
+}
