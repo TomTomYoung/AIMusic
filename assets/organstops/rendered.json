@@ -1,0 +1,50 @@
+{
+  "c2-8foot": {
+    "frames": 86400,
+    "inputPeak": 0.075071,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3bd616a548c1cd56f2cdf228fbf939daa5095b46d6a18078dd2fe480048a7ecc"
+  },
+  "c2-4foot": {
+    "frames": 86400,
+    "inputPeak": 0.081315,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "72ed11ba299f9859d4807df1712436737f349c885d05f65d18e441a31b975a84"
+  },
+  "c2-full": {
+    "frames": 86400,
+    "inputPeak": 0.224817,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "bce262b6f63ce3cac9698276168699ea5ba9056bcabd2862878253c059a056d7"
+  },
+  "c4-8foot": {
+    "frames": 86400,
+    "inputPeak": 0.070057,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "62fa03fd6be55a6f32de18eac7a1a15105a84875fb021f9ef87850c2f4f7bafa"
+  },
+  "c4-4foot": {
+    "frames": 86400,
+    "inputPeak": 0.039717,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "214026fb8c060ba1f1c0276fc7c9cd058526f9a11727d7c24b7196d9081e2bde"
+  },
+  "c4-full": {
+    "frames": 86400,
+    "inputPeak": 0.151094,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "11eb39c8eee17772cdcfa9b61e77ea25e2aa7071aa5c839c255f0cde9962d08d"
+  }
+}
