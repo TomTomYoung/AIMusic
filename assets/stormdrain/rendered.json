@@ -1,0 +1,13 @@
+{
+  "street-drain-loop": {
+    "frames": 192000,
+    "inputPeak": 0.264657,
+    "firstSample": 1141,
+    "lastSample": 1477,
+    "sourceBoundary": [
+      1477,
+      1141
+    ],
+    "wavSha256": "27f604fdedd13aa0a9d407a221f90f9a8c839dd0f9cf73c7e8cb6ab91fa5f16c"
+  }
+}
