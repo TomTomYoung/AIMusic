@@ -1674,6 +1674,24 @@ class BrowserTests(unittest.TestCase):
         self.check_audio_downloads('tavern.html', [f'assets/tavern/{n}.wav' for n in names])
         self.assertEqual(self.errors, [])
 
+    def test_cabinweather_recordings_play_and_download(self):
+        self.page.goto(self.url + 'ambience.html')
+        self.page.locator('a[href="./cabinweather.html"]').click()
+        names = ('log-cabin-stove-loop', 'roof-wind-loop')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/cabinweather/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+            p.evaluate('(audio) => { audio.currentTime = audio.duration - .15; }')
+            wait(self.page, f'() => {{ const a = document.querySelectorAll("audio")[{i}]; return a.currentTime < .9 && !a.paused && !a.error; }}')
+        self.check_audio_downloads('cabinweather.html', [f'assets/cabinweather/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
     def test_workshop_recordings_play_and_download(self):
         self.page.goto(self.url + 'ambience.html')
         self.page.locator('a[href="./workshop.html"]').click()
