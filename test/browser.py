@@ -1253,6 +1253,22 @@ class BrowserTests(unittest.TestCase):
         self.check_audio_downloads('lakeice.html', [f'assets/lakeice/{n}.wav' for n in names])
         self.assertEqual(self.errors, [])
 
+    def test_harpcolor_recordings_play_and_download(self):
+        self.page.goto(self.url + 'sound-room.html')
+        self.page.locator('a[href="./harpcolor.html"]').click()
+        names = ('concert-d4-mid', 'concert-d4-strong', 'folk-d4-mid', 'folk-d4-strong', 'concert-e5-mid', 'concert-e5-strong', 'folk-e5-mid', 'folk-e5-strong')
+        players = self.page.locator('audio')
+        self.assertEqual(players.count(), len(names))
+        for i, name in enumerate(names):
+            p = players.nth(i)
+            self.assertEqual(p.get_attribute('src'), f'./assets/harpcolor/{name}.wav')
+            self.assertEqual(p.evaluate('(audio) => audio.loop'), name.endswith('-loop'))
+            p.evaluate('(audio) => audio.play()')
+            wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
+            self.assertEqual(players.evaluate_all('(all) => all.filter(a=>!a.paused).length'), 1)
+        self.check_audio_downloads('harpcolor.html', [f'assets/harpcolor/{n}.wav' for n in names])
+        self.assertEqual(self.errors, [])
+
     def test_workshop_recordings_play_and_download(self):
         self.page.goto(self.url + 'ambience.html')
         self.page.locator('a[href="./workshop.html"]').click()
