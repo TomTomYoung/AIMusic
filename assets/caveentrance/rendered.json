@@ -1,0 +1,18 @@
+{
+  "bowers-cave-outside-wind": {
+    "frames": 256000,
+    "inputPeak": 0.162771,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f32da99411f9cdcc44d4c33d59e56573c1cae96ed497fdbd008ada269ecce504"
+  },
+  "small-cave-water-drips": {
+    "frames": 256000,
+    "inputPeak": 0.065049,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f1fa1c5c5807948669431ae1fa3bf5ef8eb8b3fe2822b1f08f3e9331e8cb1fb5"
+  }
+}
