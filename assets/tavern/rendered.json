@@ -1,0 +1,13 @@
+{
+  "pub-crowd-loop": {
+    "frames": 192000,
+    "inputPeak": 0.084038,
+    "firstSample": 1158,
+    "lastSample": 256,
+    "sourceBoundary": [
+      256,
+      1158
+    ],
+    "wavSha256": "e85bc075cd5e40ec7d639e9d31eb04ed88988ed4d5e05ab664a5c01997dd7a83"
+  }
+}
