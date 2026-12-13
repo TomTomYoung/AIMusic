@@ -1,0 +1,38 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "grass-hand-brush",
+      "source": "https://freesound.org/people/instinctual777/sounds/636945/",
+      "download": "https://cdn.freesound.org/previews/636/636945_12365112-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "instinctual777",
+      "inputFormat": "mp3 44100 Hz stereo",
+      "inputSha256": "751e72c4dff9e5d2e005290be53d2dfc31bb05a11ce34f9098262b98fd19f1f7",
+      "mode": "once",
+      "startFrame": 344000,
+      "lengthFrames": 84800,
+      "edgeFrames": 256,
+      "fadeOutFrames": 3200,
+      "gainDb": 16,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "soil-spade-dig-drop",
+      "source": "https://freesound.org/people/Ali_6868/sounds/384361/",
+      "download": "https://cdn.freesound.org/previews/384/384361_984733-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "Ali_6868",
+      "inputFormat": "mp3 48000 Hz stereo",
+      "inputSha256": "968059edffc132f6617bd286787f3f508765f94e0f8f4c423f435fa018ab63cd",
+      "mode": "once",
+      "startFrame": 249600,
+      "lengthFrames": 80000,
+      "edgeFrames": 192,
+      "fadeOutFrames": 3200,
+      "gainDb": 0,
+      "monoMix": "stereo-average"
+    }
+  ]
+}
