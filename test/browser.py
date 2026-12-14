@@ -505,6 +505,43 @@ class BrowserTests(unittest.TestCase):
             self.assertEqual(Path(got.value.path()).read_bytes(),(ROOT/rel).read_bytes())
         self.assertEqual(self.errors,[])
 
+    def test_30_small_screen_range_preview_and_follow(self):
+        p = self.page
+        p.set_viewport_size({'width': 375, 'height': 750})
+        wait(p, "() => document.querySelector('#pageSize').value === '1'")
+        box = p.locator('#pianoRoll').bounding_box()
+        self.assertLess(box['y']+box['height'], 720)
+        self.assertLessEqual(p.evaluate('document.documentElement.scrollWidth'), 375)
+        before = self.state()
+        p.locator('#pianoRoll').click(position={'x': 15, 'y': 120})
+        wait(p, "() => document.querySelector('#status').textContent.includes('強さ')")
+        self.assertEqual(self.state(), before)
+        p.locator('#timeline button').last.click()
+        p.click('#listen')
+        wait(p, "() => document.querySelector('#listen').textContent.includes('再生中')")
+        self.assertEqual(p.locator('#timeline .current').inner_text(), '8')
+        p.click('#stop')
+        p.click('#play')
+        wait(p, "() => document.querySelector('#viewBar').value === '2'")
+        p.click('#stop')
+        self.assertEqual(self.state(), before)
+        self.assertEqual(self.errors, [])
+
+    def test_31_demo_edits_leave_local_score_intact(self):
+        p = self.page
+        p.fill('#title', '復帰する曲')
+        p.click('#applyScore')
+        p.goto(self.url+'?demo=piano&velocity=80')
+        wait(p, "() => !!window.musicAgent")
+        self.assertFalse(p.locator('#autosave').is_checked())
+        self.assertEqual(p.evaluate("musicAgent.getProject().tracks[0].notes[0].velocity"), 80)
+        p.fill('#tempo', '130')
+        p.click('#applyScore')
+        self.assertEqual(p.evaluate("musicAgent.getProject().tempo"), 130)
+        p.goto(self.url)
+        wait(p, "() => window.musicAgent?.getProject().title === '復帰する曲'")
+        self.assertEqual(self.errors, [])
+
 if __name__=='__main__':
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrowserTests))
     OUT.mkdir(parents=True,exist_ok=True)

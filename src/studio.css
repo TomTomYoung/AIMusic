@@ -1,0 +1,141 @@
+:root {
+  color-scheme: dark;
+  --bg:#0e141d; --panel:#161f2c; --line:#304053; --mint:#69e6c4;
+  --text:#ecf2fa; --muted:#a6b8cd; --gold:#ffca86;
+  font:14px/1.55 system-ui,"Yu Gothic",sans-serif;
+  background:var(--bg); color:var(--text); accent-color:var(--mint);
+  scroll-padding:12px;
+}
+* { box-sizing:border-box; min-width:0 }
+body { max-width:1520px; margin:auto; padding:0 24px 88px }
+h1,h2,p { margin:0 }
+h1 { font-size:23px; letter-spacing:-.045em }
+h2 { font-size:18px; line-height:1.3; overflow-wrap:anywhere }
+a { text-decoration:none; color:var(--mint); font-weight:600 }
+a:hover { text-decoration:underline }
+button,.file-button,input,select,textarea {
+  font:inherit; color:inherit; background:#202d3e; border:1px solid #374a60;
+  border-radius:7px; padding:6px 10px; min-height:36px; max-width:100%;
+}
+button,.file-button,select { cursor:pointer }
+button:hover:enabled,.file-button:hover,select:hover { border-color:var(--mint); background:#2d4154 }
+button:disabled { opacity:.44; cursor:default }
+:focus-visible { outline:2px solid var(--gold); outline-offset:2px }
+button.primary,button.primary:hover:enabled,button[aria-pressed=true] { color:#092f29; border-color:var(--mint); background:var(--mint); font-weight:750 }
+button.danger { color:#ffada2 }
+input,textarea,select { background:#101923; color:var(--text) }
+input[type=checkbox] { min-height:0; width:17px; height:17px; margin:0 }
+input[type=range] { padding:0; width:108px }
+label { display:grid; gap:4px; color:#c4d2e0; font-size:13px }
+header,nav,.tools,.transport,.section-title,.inline,.brand,.mark,.roll-tools,footer {
+  display:flex; align-items:center; gap:10px;
+}
+[hidden] { display:none }
+header { padding:16px 0; gap:24px }
+.brand { color:var(--text); gap:9px }
+.mark { gap:3px; height:29px }
+.mark i { width:4px; height:32%; background:var(--mint); border-radius:4px }
+.mark i:nth-child(2) { height:75% }
+.mark i:nth-child(3) { height:100% }
+.mark i:nth-child(4) { height:53% }
+nav { gap:18px; flex-wrap:wrap; font-size:13px }
+header nav,footer a { margin-left:auto; flex:none }
+header a { color:var(--text) }
+#song { color:#c8d5e4; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+main,.editor,.lower,.duo,.panel { display:grid; gap:14px }
+.panel,.transport { background:var(--panel); border:1px solid var(--line); padding:17px; border-radius:14px; align-content:start }
+.transport { flex-wrap:wrap; padding:11px 16px }
+#play { min-width:90px }
+#listen { color:var(--mint) }
+#summary { margin-left:auto; color:var(--gold); font:600 14px ui-monospace,monospace }
+#clock { font:15px ui-monospace,monospace; letter-spacing:.02em; padding-left:6px }
+.inline { gap:6px }
+.monitor { margin-left:15px }
+.editor { grid-template-columns:260px minmax(0,1fr) }
+.tracks { grid-column:1; grid-row:1; gap:12px; padding:15px }
+.section-title { justify-content:space-between }
+.section-title h2,.eyebrow { font:bold 12px ui-monospace,monospace; letter-spacing:.12em; color:var(--mint) }
+#trackList { display:grid; gap:6px }
+.track { border:1px solid var(--line); border-radius:9px; display:flex; align-items:center; padding-right:6px }
+.track.selected { border-color:var(--mint); background:#1b393e }
+.track.selected b { color:var(--mint) }
+.track-main { background:none; border:none; display:grid; text-align:left; flex:1; padding:8px; gap:2px }
+.track-main>* { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+small,.hint,.badge { font-size:12px; color:var(--muted); line-height:1.65 }
+.track-actions { display:flex; gap:4px; flex:none }
+.track-actions button { font:bold 12px monospace; padding:0; width:30px; min-height:32px }
+.roll-panel { gap:10px }
+.tools { flex-wrap:wrap; gap:8px }
+.tools a { margin-left:auto; font-size:13px }
+#rollTitle { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:45% }
+#trackSelect,#mute,#solo { display:none }
+.view #viewBar { width:62px }
+#previous,#next { font:24px/1 monospace; min-width:38px; padding:0 }
+#range { margin-left:auto }
+#timeline { display:grid; grid-template-columns:repeat(var(--bars),1fr); gap:3px }
+#timeline button { padding:0; font:12px monospace; border-radius:5px; min-height:26px; background:#24354a; border:1px solid transparent; color:#c0cfe0 }
+#timeline button[aria-pressed=true] { color:var(--mint); background:#214543; border-color:#50c8a7 }
+#timeline button.current { background:var(--gold); color:var(--bg) }
+#pianoRoll { width:100%; display:block; cursor:crosshair; touch-action:none; border-radius:7px; box-shadow:0 0 0 1px var(--line) }
+#selection { font:13px monospace; color:var(--gold); order:-1; margin-right:auto }
+.lower { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.duo,.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.roll-tools { flex-wrap:wrap; align-items:end }
+.roll-tools label:not(.inline) { flex:1 1 95px }
+.roll-tools .inline { align-self:center }
+#waveform { width:100%; height:84px; background:var(--bg); border-radius:6px }
+textarea { width:100%; min-height:118px; font:13px/1.5 monospace }
+output { overflow-wrap:anywhere; white-space:pre-wrap }
+footer { position:fixed; inset:auto 0 0; background:#101a26f7; border-top:1px solid var(--line); padding:11px max(22px,calc((100% - 1470px)/2)); font-size:13px; color:#c8d7e4 }
+#status { overflow-wrap:anywhere; max-height:4.65em; overflow:auto }
+.error { color:#ffb2a0 }
+@media (max-width:1000px) {
+  .editor { grid-template-columns:1fr }
+  .tracks { grid-row:auto }
+  #trackList { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #trackSelect,#mute,#solo { display:block }
+  #trackSelect { max-width:48% }
+  #rollTitle { display:none }
+  .lower { grid-template-columns:1fr 1fr }
+  #settings { grid-column:1/-1 }
+  .monitor { margin-left:auto }
+  #summary { display:none }
+}
+@media (max-width:720px) {
+  :root { font-size:13px }
+  body { padding:0 9px 88px }
+  header { padding:10px 3px; gap:8px }
+  h1 { font-size:19px }
+  nav { gap:11px; font-size:12px }
+  .mark { height:23px; gap:2px }
+  .mark i { width:3px }
+  #song,#noteCount { display:none }
+  main,.editor,.lower,.duo { gap:10px; grid-template-columns:1fr }
+  .transport,.panel { padding:10px; gap:8px; border-radius:11px }
+  .tools,.transport { gap:6px }
+  button,select,input,.file-button { padding:6px 8px; min-height:36px; font-size:13px }
+  #clock { font-size:12px; padding:0 }
+  .monitor, .transport .inline { font-size:12px; gap:4px }
+  input[type=range] { width:86px; min-height:22px; margin:0 }
+  #play { min-width:64px }
+  #trackSelect { flex:1; max-width:50% }
+  #barCount,#selection { display:none }
+  .view { display:grid; grid-template-columns:29px 36px 29px 1fr 1fr 1.33fr; gap:4px }
+  .view #viewBar { width:36px; text-align:center; appearance:textfield }
+  #viewBar::-webkit-inner-spin-button { appearance:none }
+  .view select,.view input { font-size:12px; padding:4px 2px; width:100% }
+  #previous,#next { min-width:0 }
+  #trackList { grid-template-columns:1fr }
+  .track-actions button { width:40px; min-height:40px }
+  #timeline { gap:2px }
+  #timeline button { min-height:28px }
+  footer { padding:8px 12px; font-size:12px }
+}
+@media (max-width:365px) {
+  .transport { padding:8px 5px; gap:4px }
+  .transport button { padding:5px; font-size:12px }
+  .view { grid-template-columns:23px 30px 23px 1fr 1fr 1.24fr; gap:3px }
+  .view #viewBar { width:30px }
+  .view select { font-size:11px }
+  .edit button,.tools a { font-size:12px; padding:4px }
+}
