@@ -1,0 +1,34 @@
+{
+  "soft-palm-contact": {
+    "frames": 16320,
+    "inputPeak": 0.404212,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "43a5a38d4a3601d0da16a38fc4803f6be0fb46f1c66968850e61b8fe6c5dfb10"
+  },
+  "hand-gliding-on-table": {
+    "frames": 18880,
+    "inputPeak": 0.027577,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "af3044a069615528e35e5ccad0e65ed77770fd78cb65c884c87755f1afbff19a"
+  },
+  "dry-palm-friction": {
+    "frames": 52480,
+    "inputPeak": 0.333414,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "2648b2e36a2affc320f5f14bff0ac8c303a9b79b59b96fa1482a03889f10a116"
+  },
+  "arm-and-cloth-fall-foley": {
+    "frames": 21120,
+    "inputPeak": 0.261405,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "96be97db5332b0197af3a46735a260499063c62c6fa45afe1fab14f4305cc196"
+  }
+}

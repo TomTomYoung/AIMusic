@@ -1,0 +1,93 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "lift-doors-shut",
+      "source": "https://freesound.org/people/barkenov/sounds/383162/",
+      "download": "https://cdn.freesound.org/previews/383/383162_2414299-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "77d819f7fd6e57f4608e4803eeea123d38dae8163f8d590b0a8296ef8c7be02e",
+      "mode": "once",
+      "startFrame": 8000,
+      "lengthFrames": 148480,
+      "edgeFrames": 3200,
+      "gainDb": -3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "lift-cabin-moving-loop",
+      "source": "https://freesound.org/people/barkenov/sounds/383162/",
+      "download": "https://cdn.freesound.org/previews/383/383162_2414299-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "77d819f7fd6e57f4608e4803eeea123d38dae8163f8d590b0a8296ef8c7be02e",
+      "mode": "loop",
+      "startFrame": 216640,
+      "lengthFrames": 68800,
+      "edgeFrames": 5760,
+      "gainDb": 5,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "lift-doors-open",
+      "source": "https://freesound.org/people/barkenov/sounds/383162/",
+      "download": "https://cdn.freesound.org/previews/383/383162_2414299-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "77d819f7fd6e57f4608e4803eeea123d38dae8163f8d590b0a8296ef8c7be02e",
+      "mode": "once",
+      "startFrame": 973440,
+      "lengthFrames": 151040,
+      "edgeFrames": 1920,
+      "gainDb": -2,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 7680
+    },
+    {
+      "id": "lift-button-beep",
+      "source": "https://freesound.org/people/Sheyvan/sounds/475223/",
+      "download": "https://cdn.freesound.org/previews/475/475223_3248005-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "19460fd0f0d83c89cdd2dfbdff4694d911c260b32194415f55b2f380b50dcd70",
+      "mode": "once",
+      "startFrame": 64000,
+      "lengthFrames": 21760,
+      "edgeFrames": 448,
+      "gainDb": 8,
+      "fadeOutFrames": 1376
+    },
+    {
+      "id": "automatic-glass-door-opens",
+      "source": "https://freesound.org/people/Stroms/sounds/369500/",
+      "download": "https://cdn.freesound.org/previews/369/369500_2827752-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "34490c13cea12233d0569f65774c80c45c4b4e4d5e5e0760640dfc5023646ceb",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 32320,
+      "edgeFrames": 640,
+      "gainDb": 21,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 2240
+    },
+    {
+      "id": "rope-pulley-travel",
+      "source": "https://freesound.org/people/mikewest/sounds/394222/",
+      "download": "https://cdn.freesound.org/previews/394/394222_109726-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "ec46b42ed63a8151488d4c1bcf89eea8c2739e44259247b3f10f943c70eaed42",
+      "mode": "once",
+      "startFrame": 373440,
+      "lengthFrames": 177600,
+      "edgeFrames": 1920,
+      "gainDb": -3,
+      "fadeOutFrames": 4160
+    }
+  ]
+}

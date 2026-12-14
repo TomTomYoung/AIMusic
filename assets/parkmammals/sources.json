@@ -1,0 +1,76 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "parkmammals-bighorn-contact",
+      "source": "https://www.nps.gov/subjects/sound/sounds-bighorn-ram.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-BighornSheepRammingHeadsZION.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "05e16b6ddb78f28b2c6520c4d188e8c4b22be36c41186a391fdc180098d81c61",
+      "mode": "once",
+      "startFrame": 149120,
+      "lengthFrames": 112640,
+      "edgeFrames": 832,
+      "gainDb": -1,
+      "fadeOutFrames": 8000
+    },
+    {
+      "id": "parkmammals-bison-snort",
+      "source": "https://www.nps.gov/subjects/sound/sounds-bison.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-BisonYELL.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "c7c5c71e5037c445690e11085748790ce8909bffbf1cf792e9cca4e536486dc1",
+      "mode": "once",
+      "startFrame": 152960,
+      "lengthFrames": 46720,
+      "edgeFrames": 1120,
+      "gainDb": -2,
+      "fadeOutFrames": 4480
+    },
+    {
+      "id": "parkmammals-elk-bugle",
+      "source": "https://www.nps.gov/subjects/sound/sounds-elk.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-ElkBuglingGRSA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "dc5c367965161eb9c9e25eb08a762ef2ec27a5f6fd3ca8d6e0f2e0ea32959675",
+      "mode": "once",
+      "startFrame": 19200,
+      "lengthFrames": 197760,
+      "edgeFrames": 2560,
+      "gainDb": -1,
+      "fadeOutFrames": 6400
+    },
+    {
+      "id": "parkmammals-otter-water",
+      "source": "https://www.nps.gov/subjects/sound/sounds-otter.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/audiovideo/99323aab-cdd5-432a-bd33-08e8826b41de.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 48000 Hz, mono",
+      "inputSha256": "87996a26e8dd8a46799b1df8604a82b03933b5baceea179f3883f92aa68da13d",
+      "mode": "once",
+      "startFrame": 6400,
+      "lengthFrames": 375040,
+      "edgeFrames": 2080,
+      "gainDb": 12,
+      "fadeOutFrames": 9280
+    },
+    {
+      "id": "parkmammals-coyote-calls",
+      "source": "https://www.nps.gov/subjects/sound/sounds-coyotes.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-CoyotesMOJA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "69bfee365fa27be7e945ad667dbb91dfa85e3730e304d6412e07c9fd87b9038b",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 314240,
+      "edgeFrames": 1920,
+      "gainDb": 18,
+      "fadeOutFrames": 11840
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "single-pebble",
+      "source": "https://freesound.org/people/thaighaudio/sounds/349876/",
+      "download": "https://cdn.freesound.org/previews/349/349876_2205380-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "thaighaudio",
+      "inputFormat": "mp3 48000 Hz mono",
+      "inputSha256": "1ebbb851c99b0d381b29b9841851391824cc75bfd02a3b7ca972a4742d57d939",
+      "mode": "once",
+      "startFrame": 250880,
+      "lengthFrames": 27520,
+      "edgeFrames": 256,
+      "fadeOutFrames": 1920,
+      "gainDb": 0
+    },
+    {
+      "id": "several-pebbles",
+      "source": "https://freesound.org/people/thaighaudio/sounds/349877/",
+      "download": "https://cdn.freesound.org/previews/349/349877_2205380-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "thaighaudio",
+      "inputFormat": "mp3 48000 Hz mono",
+      "inputSha256": "ec086cd1b0ae8ff4b559e917e959d9043448e8fe7d614b35fb28b5a629d55533",
+      "mode": "once",
+      "startFrame": 74880,
+      "lengthFrames": 51840,
+      "edgeFrames": 256,
+      "fadeOutFrames": 2560,
+      "gainDb": 0
+    },
+    {
+      "id": "pour-into-tank",
+      "source": "https://freesound.org/people/thaighaudio/sounds/349879/",
+      "download": "https://cdn.freesound.org/previews/349/349879_2205380-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "thaighaudio",
+      "inputFormat": "mp3 48000 Hz mono",
+      "inputSha256": "4a9967de4271fdcdc52d845e6048641847d5163537118417c299657d2ec7ccaa",
+      "mode": "once",
+      "startFrame": 294400,
+      "lengthFrames": 116800,
+      "edgeFrames": 256,
+      "fadeOutFrames": 4160,
+      "gainDb": 0
+    }
+  ]
+}

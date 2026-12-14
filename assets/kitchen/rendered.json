@@ -1,0 +1,32 @@
+{
+  "potato-board-chop": {
+    "frames": 9280,
+    "inputPeak": 0.846843,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f2f6a69ca8ce9a49ecced1d50fdb9555aaa9258678a84cd5e08407462ba7db71"
+  },
+  "pot-water-boil-loop": {
+    "frames": 174080,
+    "inputPeak": 0.300352,
+    "firstSample": 31,
+    "lastSample": -375,
+    "sourceBoundary": [
+      -375,
+      31
+    ],
+    "wavSha256": "8715f12e25aad1ebf501baa7c2fc27b3154e9d26dbdae27991827ce02424d7ee"
+  },
+  "frying-pan-sizzle-loop": {
+    "frames": 153600,
+    "inputPeak": 0.364421,
+    "firstSample": 713,
+    "lastSample": 1077,
+    "sourceBoundary": [
+      1077,
+      713
+    ],
+    "wavSha256": "48cadd632750d235d77f42ce2b8976d5ac3a7b880d658401754254455441b6d9"
+  }
+}

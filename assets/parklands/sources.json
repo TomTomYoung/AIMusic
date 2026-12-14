@@ -1,0 +1,48 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "bryce-dawn-chorus",
+      "source": "https://www.nps.gov/subjects/sound/sounds-dawnchorus_bryce.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-DawnchorusinAmphitheater.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "5fb8e2f7e7ec9d48b9a24747f5fefd0508b94721e3e8e05bf654446c742cbecf",
+      "mode": "once",
+      "startFrame": 3200,
+      "lengthFrames": 310400,
+      "edgeFrames": 2080,
+      "gainDb": 16,
+      "fadeOutFrames": 4160
+    },
+    {
+      "id": "mojave-crickets-loop",
+      "source": "https://www.nps.gov/subjects/sound/sounds-crickets.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-Cricket.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, stereo",
+      "inputSha256": "e15a0818d8476a0d8dfb7293cf8d3072a897adc21901d0985108b181fa856081",
+      "mode": "loop",
+      "startFrame": 224000,
+      "lengthFrames": 288000,
+      "edgeFrames": 7680,
+      "gainDb": 22,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "yosemite-spotted-owl",
+      "source": "https://www.nps.gov/subjects/sound/sounds-spotted-owl.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-SpottedOwlYOSE.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "72451e56c402534c790520f066dd2392ee151e438eef9487b798ddd03d3f07d2",
+      "mode": "once",
+      "startFrame": 1280,
+      "lengthFrames": 165120,
+      "edgeFrames": 384,
+      "gainDb": -3,
+      "fadeOutFrames": 3200
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "psaltery-lower-pluck": {
+    "frames": 163200,
+    "inputPeak": 0.085719,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "564f373dc5c259d5f27e530a3265850f590c5d9f8e1198b875af1e52d8432c5e"
+  },
+  "psaltery-lower-bow": {
+    "frames": 260160,
+    "inputPeak": 0.04273,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "32618a63e0f48383a831d912cc27b457f18dc44bd8f8e3b45a676b79a5f7539f"
+  },
+  "psaltery-lower-spiccato": {
+    "frames": 133760,
+    "inputPeak": 0.124436,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "435dcce6a539fa1d472c934bd55170393d675d62ab5b88997be3164d325f4069"
+  },
+  "psaltery-higher-pluck": {
+    "frames": 114240,
+    "inputPeak": 0.18548,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d20f1f88c6d99ce4570c30293b4c6a1df67f846191f684627c476c7f1ebde5eb"
+  },
+  "psaltery-higher-bow": {
+    "frames": 189760,
+    "inputPeak": 0.037573,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1ece2601f8f3c286829a206bc6e88c7ece3dc68acc62898ccea1b00c2636c4ff"
+  },
+  "psaltery-higher-spiccato": {
+    "frames": 112000,
+    "inputPeak": 0.077716,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f2869a2dd3ccba130d63ba5ba5924307b33d04685d6f7c66dfdf33d0ef12c0bd"
+  }
+}

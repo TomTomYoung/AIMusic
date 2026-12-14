@@ -1,0 +1,82 @@
+{
+  "wurlitzer-a1-soft": {
+    "frames": 56000,
+    "inputPeak": 0.707936,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "442095443502f04cec18088970dcbda478a8d5dc13eab579f11b38ebdd1f1797"
+  },
+  "wurlitzer-a1-hard": {
+    "frames": 56000,
+    "inputPeak": 0.702642,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "76be0d9aeb432b7010ca7ad32d6419708da8a7487ecc10886ac976d9914c05f7"
+  },
+  "pianet-a1-soft": {
+    "frames": 56000,
+    "inputPeak": 0.501181,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9520ea6255dc5a8e7508fd3a5e26b4707dc2a8bd1a57aed79dc2b93aa2668008"
+  },
+  "pianet-a1-hard": {
+    "frames": 56000,
+    "inputPeak": 0.501232,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "af3c7492cc0d94ea262ba579fcbb41674165e76ca2d3a1601a6e4dd2f8f00049"
+  },
+  "pianet-a1-release": {
+    "frames": 5600,
+    "inputPeak": 0.501517,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "70514f2a065e5d57f1b2f9c8840dd52a743badaf99bc932e98dafc43170a9db4"
+  },
+  "wurlitzer-cs4-soft": {
+    "frames": 27200,
+    "inputPeak": 0.70777,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c495fd0f8f850f3fc9b1853057c37ef58cc1e7ffee4a07e509dff7cd4b7d6299"
+  },
+  "wurlitzer-cs4-hard": {
+    "frames": 27200,
+    "inputPeak": 0.707214,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "215539d0dc30d68daf7b2e19caf9d008e1457ffd71db9288bbbf80cf17090498"
+  },
+  "pianet-cs4-soft": {
+    "frames": 27200,
+    "inputPeak": 0.501106,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "4b9029cb0e6dcac97b2401e9b57432501b71b7d70f9b626a1f89c6f1ebeadc2c"
+  },
+  "pianet-cs4-hard": {
+    "frames": 27200,
+    "inputPeak": 0.500703,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "06835e6bdbb652a9cd126e2ed32d6756a33d02ab509b1f85ebb1a6a850d3ca80"
+  },
+  "pianet-cs4-release": {
+    "frames": 5600,
+    "inputPeak": 0.501234,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "8d49f901ada28f9dec11b7cab8a4d60d3bd8a128f4013e238a747019800079cc"
+  }
+}

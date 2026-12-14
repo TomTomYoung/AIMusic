@@ -1,0 +1,90 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "heavy-chain-through-machine",
+      "source": "https://freesound.org/people/qubodup/sounds/199282/",
+      "download": "https://cdn.freesound.org/previews/199/199282_71257-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "b4c54baeb2afa941a08e1621b609a4b91c0a428cc1e73c9e7a03aabc727ccb00",
+      "mode": "once",
+      "startFrame": 1573440,
+      "lengthFrames": 133120,
+      "edgeFrames": 2720,
+      "gainDb": -6,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 4800
+    },
+    {
+      "id": "small-chain-over-stone-loop",
+      "source": "https://freesound.org/people/funkysandwich/sounds/871033/",
+      "download": "https://cdn.freesound.org/previews/871/871033_7118171-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "ebf98a0ae41b61682cbddcb7d6430a8e9fb4970565d0c67c0518b9919fd42fa1",
+      "mode": "loop",
+      "startFrame": 0,
+      "lengthFrames": 62080,
+      "edgeFrames": 896,
+      "gainDb": 2
+    },
+    {
+      "id": "ratchet-spaced-clicks",
+      "source": "https://freesound.org/people/SoundsofTheMachine/sounds/789060/",
+      "download": "https://cdn.freesound.org/previews/789/789060_7602203-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "f3031c6618bd01e1469d2598885024bbafa3d4e75035238ad550c1a9262063af",
+      "mode": "once",
+      "startFrame": 219840,
+      "lengthFrames": 68160,
+      "edgeFrames": 768,
+      "gainDb": 1,
+      "fadeOutFrames": 1760
+    },
+    {
+      "id": "ratchet-rapid-run",
+      "source": "https://freesound.org/people/SoundsofTheMachine/sounds/789060/",
+      "download": "https://cdn.freesound.org/previews/789/789060_7602203-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "f3031c6618bd01e1469d2598885024bbafa3d4e75035238ad550c1a9262063af",
+      "mode": "once",
+      "startFrame": 532160,
+      "lengthFrames": 56640,
+      "edgeFrames": 640,
+      "gainDb": -1,
+      "fadeOutFrames": 1280
+    },
+    {
+      "id": "hinged-metal-gate-open",
+      "source": "https://freesound.org/people/ThabzMalik/sounds/767058/",
+      "download": "https://cdn.freesound.org/previews/767/767058_15764451-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "6b0b4bd90a92d59ce1370c6464709afae15c8c0fba9ad997365cea8cce52e4ac",
+      "mode": "once",
+      "startFrame": 17600,
+      "lengthFrames": 67840,
+      "edgeFrames": 800,
+      "gainDb": 12,
+      "fadeOutFrames": 2880
+    },
+    {
+      "id": "hinged-metal-gate-shut",
+      "source": "https://freesound.org/people/ThabzMalik/sounds/767058/",
+      "download": "https://cdn.freesound.org/previews/767/767058_15764451-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "6b0b4bd90a92d59ce1370c6464709afae15c8c0fba9ad997365cea8cce52e4ac",
+      "mode": "once",
+      "startFrame": 104960,
+      "lengthFrames": 68800,
+      "edgeFrames": 800,
+      "gainDb": 9,
+      "fadeOutFrames": 4160
+    }
+  ]
+}

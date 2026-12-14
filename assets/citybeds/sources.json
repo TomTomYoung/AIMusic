@@ -1,0 +1,48 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "market-fair-distant-hubbub-loop",
+      "source": "https://freesound.org/people/felix.blume/sounds/705302/",
+      "download": "https://cdn.freesound.org/previews/705/705302_1661766-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "4d8472da4af7516a29aee08ea7cf12dc6f9771ed6df292f1fbd80a90f1c6f11f",
+      "mode": "loop",
+      "startFrame": 461440,
+      "lengthFrames": 259200,
+      "edgeFrames": 11520,
+      "gainDb": -2,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "balcony-distant-intersection-loop",
+      "source": "https://freesound.org/people/danner/sounds/427932/",
+      "download": "https://cdn.freesound.org/previews/427/427932_1266177-lq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public LQ preview MP3, 24000 Hz, stereo",
+      "inputSha256": "4689a9f2d9f7594d059ee388df8ef7e740ee288f5154b34440859b3480a3b161",
+      "mode": "loop",
+      "startFrame": 1155200,
+      "lengthFrames": 288000,
+      "edgeFrames": 13120,
+      "gainDb": 16,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "quiet-station-platform-floor-loop",
+      "source": "https://freesound.org/people/Anya_Media/sounds/650713/",
+      "download": "https://cdn.freesound.org/previews/650/650713_2010973-lq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public LQ preview MP3, 24000 Hz, stereo",
+      "inputSha256": "23a83f548cb6f71245a53349b1c2e55079694ef4a4fcd7464e108a3c89317514",
+      "mode": "loop",
+      "startFrame": 1292800,
+      "lengthFrames": 288000,
+      "edgeFrames": 11840,
+      "gainDb": 25,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

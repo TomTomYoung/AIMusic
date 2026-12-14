@@ -1,0 +1,18 @@
+{
+  "grass-hand-brush": {
+    "frames": 84800,
+    "inputPeak": 0.038459,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "95ef0e57860c3e32fb2ede66b70375984143bb35caf20e776299a62be3d896bd"
+  },
+  "soil-spade-dig-drop": {
+    "frames": 80000,
+    "inputPeak": 0.586559,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3db540595aaae7a87ab57c484d626b31bd1730956ad69fe03d501c2a46ed5a43"
+  }
+}

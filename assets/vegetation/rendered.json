@@ -1,0 +1,42 @@
+{
+  "leaf-short": {
+    "frames": 13120,
+    "inputPeak": 0.373408,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "7053b39bf11bd7760925ac76eb899f517f83b7c8101fe1bef5e09dbae3bb7417"
+  },
+  "leaf-soft": {
+    "frames": 79360,
+    "inputPeak": 0.370303,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "7c24265027ce7ca77fb26febdc7c4525240ac55dba0f4a6afe68cd0992e5a596"
+  },
+  "leaf-busy": {
+    "frames": 71680,
+    "inputPeak": 0.631964,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ecf0aa23e696972d0d406b5ecdf910018f8fd328a502228409e13914bdfd99e9"
+  },
+  "autumn-floor": {
+    "frames": 224000,
+    "inputPeak": 0.195951,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c0e7b9d9b51f2c74d19a02f9e9d905a141b96a75cba82c8d9886aae8dab8b461"
+  },
+  "forest-wet-stones": {
+    "frames": 160000,
+    "inputPeak": 0.244558,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e9d4de9416504a25dcecbea88aaf6a32ac22adb05273e6a78c8c1ab72133cbc8"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "parkmammals-bighorn-contact": {
+    "frames": 112640,
+    "inputPeak": 0.706033,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a4f7c5f87189ce0584fb4c299549ff71531f3d458b2a1b09caad02b1ccf6c456"
+  },
+  "parkmammals-bison-snort": {
+    "frames": 46720,
+    "inputPeak": 0.948569,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "17d6fb9f31cc71a2941080c90cc7cb4edba17fd364a8bc7e36a7a3fa29aff5ca"
+  },
+  "parkmammals-elk-bugle": {
+    "frames": 197760,
+    "inputPeak": 0.723935,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0d80fea12a94cc231e39f04ac39d036d65cc3ad3de8e50ce7bad97a0e497115a"
+  },
+  "parkmammals-otter-water": {
+    "frames": 375040,
+    "inputPeak": 0.093847,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c817e813db34b2468e0532e25fee15e658aa208eb437301b601c9215f8307033"
+  },
+  "parkmammals-coyote-calls": {
+    "frames": 314240,
+    "inputPeak": 0.029844,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d1b62f5ef5db537a0192e3395a030e0e963120e49b4e98b032ef09314ab4c47d"
+  }
+}

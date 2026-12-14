@@ -1,0 +1,64 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "elastic-band-short-pluck",
+      "source": "https://freesound.org/people/dsebeste/sounds/355041/",
+      "download": "https://cdn.freesound.org/previews/355/355041_3907739-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "9f183248c4c77879855372566b8379a8ae31c8d10ec237bfe8a1aa8c94d7d636",
+      "mode": "once",
+      "startFrame": 54080,
+      "lengthFrames": 14720,
+      "edgeFrames": 256,
+      "gainDb": 2,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1984
+    },
+    {
+      "id": "elastic-pluck-bottle-resonance",
+      "source": "https://freesound.org/people/jacksongoode/sounds/488517/",
+      "download": "https://cdn.freesound.org/previews/488/488517_10528602-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "15c62cd73412d37b142cbc6c2877d49d62a8d935f1b48d7ddd67b7f72bd7ad90",
+      "mode": "once",
+      "startFrame": 181440,
+      "lengthFrames": 13440,
+      "edgeFrames": 256,
+      "gainDb": 0,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 2336
+    },
+    {
+      "id": "rubber-ball-single-bounce",
+      "source": "https://freesound.org/people/SomeoneCool15/sounds/423778/",
+      "download": "https://cdn.freesound.org/previews/423/423778_8326967-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "46cbbee8bf23f20b388679d315cde434d7d8c14e551cc9d64e6fc2c6acdbf74c",
+      "mode": "once",
+      "startFrame": 47360,
+      "lengthFrames": 20480,
+      "edgeFrames": 224,
+      "gainDb": 5,
+      "fadeOutFrames": 2592
+    },
+    {
+      "id": "rubber-ball-floor-roll",
+      "source": "https://freesound.org/people/89o_dev/sounds/869171/",
+      "download": "https://cdn.freesound.org/previews/869/869171_10008418-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "d71d43b081e28aa8e73059a764aeed68f9e37fa573f57560c6ccc2cc31badd63",
+      "mode": "once",
+      "startFrame": 412160,
+      "lengthFrames": 71040,
+      "edgeFrames": 1536,
+      "gainDb": 4,
+      "fadeOutFrames": 4480
+    }
+  ]
+}

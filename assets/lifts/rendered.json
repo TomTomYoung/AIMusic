@@ -1,0 +1,53 @@
+{
+  "lift-doors-shut": {
+    "frames": 148480,
+    "inputPeak": 0.420787,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "8eda6a7655d10b78c354611ea95e551495489cb481519d449f7226764f47439c"
+  },
+  "lift-cabin-moving-loop": {
+    "frames": 68800,
+    "inputPeak": 0.140231,
+    "firstSample": -1163,
+    "lastSample": -724,
+    "sourceBoundary": [
+      -724,
+      -1163
+    ],
+    "wavSha256": "8bcee1a7c7314649839e33d865dd41d708bb9b479caf810f033fda4ec2905485"
+  },
+  "lift-doors-open": {
+    "frames": 151040,
+    "inputPeak": 0.593742,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "585ee11130a8c39aaecc06d1872c467d727abc4591a88f35e8439db2d121db49"
+  },
+  "lift-button-beep": {
+    "frames": 21760,
+    "inputPeak": 0.070359,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c3d1ed2fcad2560d5b5882eebbd483e2c6c1ee220f11bfb611f36dfa03370d45"
+  },
+  "automatic-glass-door-opens": {
+    "frames": 32320,
+    "inputPeak": 0.021271,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c77276af409b880c6b1ab584d70aebc7bf922d099ed26d38e050b2e437bdded7"
+  },
+  "rope-pulley-travel": {
+    "frames": 177600,
+    "inputPeak": 0.739836,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a6c553d6fab8bc2903df0a6a22eb07aaf222e89a5148f1f791a003ce1f9eed61"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "metal-pail-lift-handle",
+      "source": "https://freesound.org/people/melle_teich/sounds/565968/",
+      "download": "https://cdn.freesound.org/previews/565/565968_12013381-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "bbd21d0a4516ecfd12a8144754cc51d83f2400b74b5d7908471a6c31ef7ce28f",
+      "mode": "once",
+      "startFrame": 12800,
+      "lengthFrames": 34240,
+      "edgeFrames": 1280,
+      "gainDb": 7,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3488
+    },
+    {
+      "id": "metal-pail-handle-swing",
+      "source": "https://freesound.org/people/melle_teich/sounds/565965/",
+      "download": "https://cdn.freesound.org/previews/565/565965_12013381-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "949c4c42a06d7a8a2a4fda7e87a2a7fb52e6bef9126804e4887e9bc873ab8f7b",
+      "mode": "once",
+      "startFrame": 568000,
+      "lengthFrames": 107200,
+      "edgeFrames": 2464,
+      "gainDb": 2,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5440
+    },
+    {
+      "id": "metal-pail-set-down",
+      "source": "https://freesound.org/people/melle_teich/sounds/565966/",
+      "download": "https://cdn.freesound.org/previews/565/565966_12013381-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "a2d807c749207178c02394426f7867059e2cea6ff81b2bcaf10d4746b7b6e308",
+      "mode": "once",
+      "startFrame": 2240,
+      "lengthFrames": 33600,
+      "edgeFrames": 544,
+      "gainDb": 3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3840
+    },
+    {
+      "id": "wooden-pail-inner-splash",
+      "source": "https://freesound.org/people/craigsmith/sounds/438854/",
+      "download": "https://cdn.freesound.org/previews/438/438854_2524442-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "7da241b08a74b752849fcfb917a91d8a90885d788e7d07ffa4cb50bf85e16f3e",
+      "mode": "once",
+      "startFrame": 59200,
+      "lengthFrames": 81600,
+      "edgeFrames": 1536,
+      "gainDb": 5,
+      "fadeOutFrames": 4800
+    }
+  ]
+}

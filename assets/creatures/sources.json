@@ -1,0 +1,63 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "crab-pincer-clack",
+      "source": "https://freesound.org/people/quatricise/sounds/738460/",
+      "download": "https://cdn.freesound.org/previews/738/738460_6368615-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "7bd69192cd1709f8d73e1c0a26cecf739fc1663164d5ada5b758d77325d6e344",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 10560,
+      "edgeFrames": 160,
+      "gainDb": 3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1472
+    },
+    {
+      "id": "seashell-pieces-contacts",
+      "source": "https://freesound.org/people/Oldome/sounds/853538/",
+      "download": "https://cdn.freesound.org/previews/853/853538_12380230-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "557b2e059dd4689ce072a4445cf8c65f3bd9e3b012c737119c2b5063b5be64a2",
+      "mode": "once",
+      "startFrame": 166080,
+      "lengthFrames": 21120,
+      "edgeFrames": 960,
+      "gainDb": 0,
+      "fadeOutFrames": 3584
+    },
+    {
+      "id": "bat-style-wing-foley",
+      "source": "https://freesound.org/people/Gammelsmurfen778/sounds/546823/",
+      "download": "https://cdn.freesound.org/previews/546/546823_8947290-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "ad455a4de6c8bf8a50a9457d098403790dedcede6931d8f4af0623c070044029",
+      "mode": "once",
+      "startFrame": 74880,
+      "lengthFrames": 47040,
+      "edgeFrames": 1920,
+      "gainDb": 11,
+      "fadeOutFrames": 5760
+    },
+    {
+      "id": "insect-leg-taps-foley",
+      "source": "https://freesound.org/people/c64cosmin/sounds/828623/",
+      "download": "https://cdn.freesound.org/previews/828/828623_7834773-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "e8f38751e60dea41fd9d123d73d6848ab1fac808ff2b11b376e7f69822d2f640",
+      "mode": "once",
+      "startFrame": 121280,
+      "lengthFrames": 56640,
+      "edgeFrames": 2688,
+      "gainDb": 10,
+      "fadeOutFrames": 5440
+    }
+  ]
+}

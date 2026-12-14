@@ -1,0 +1,37 @@
+{
+  "car-interior-engine-start": {
+    "frames": 70720,
+    "inputPeak": 0.165329,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ca9b967d22dda1fdc6eb8c9a603667413bf727d8c6901e3b8aeeb3a81fa20b61"
+  },
+  "car-interior-idle-loop": {
+    "frames": 167040,
+    "inputPeak": 0.137849,
+    "firstSample": -2300,
+    "lastSample": -2346,
+    "sourceBoundary": [
+      -2346,
+      -2300
+    ],
+    "wavSha256": "0b5ba2695581528e61fc2289f3b1a4c9e362ce6edd7afe2611e11c07d69afaf1"
+  },
+  "car-interior-engine-off": {
+    "frames": 76800,
+    "inputPeak": 0.121396,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "8c567b6c11ab797f302c88b799aa05b844011d4dbfa4a5e89e447668238c8fa0"
+  },
+  "car-slowing-to-stop": {
+    "frames": 126080,
+    "inputPeak": 0.22436,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b012ddde8fafe09832bebfd207691defc755630187a42f5c6a77f0e34b673339"
+  }
+}

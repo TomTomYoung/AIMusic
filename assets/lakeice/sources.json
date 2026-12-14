@@ -1,0 +1,68 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "icequakes-mic-on-ice",
+      "source": "https://doi.org/10.18710/C2ONEX/AE9ZYW",
+      "download": "https://dataverse.no/api/access/datafile/176200",
+      "license": "CC0-1.0",
+      "inputExtension": ".flac",
+      "eventIds": [
+        77,
+        78
+      ],
+      "sourceFilename": "221202_0157.flac",
+      "inputFormat": "Original DataverseNO FLAC, 44100 Hz, stereo",
+      "inputSha256": "2d13b0548ee1be0a180ac8b9f31d13c12730e0d3d94c4f11b3ff6617d7b2e4e7",
+      "mode": "once",
+      "startFrame": 30080,
+      "lengthFrames": 138560,
+      "edgeFrames": 1120,
+      "gainDb": 14,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "icequakes-mic-above-ice",
+      "source": "https://doi.org/10.18710/C2ONEX/WS4JRA",
+      "download": "https://dataverse.no/api/access/datafile/176215",
+      "license": "CC0-1.0",
+      "inputExtension": ".flac",
+      "eventIds": [
+        125,
+        126
+      ],
+      "sourceFilename": "221202_0159.flac",
+      "inputFormat": "Original DataverseNO FLAC, 44100 Hz, stereo",
+      "inputSha256": "62fd5734db69970d1abd1665009ab10580803d27a7b0ec9d42950ffb56dc37df",
+      "mode": "once",
+      "startFrame": 182400,
+      "lengthFrames": 243200,
+      "edgeFrames": 3200,
+      "gainDb": 18,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 8000
+    },
+    {
+      "id": "icequake-shore-mic",
+      "source": "https://doi.org/10.18710/C2ONEX/IIQ0OL",
+      "download": "https://dataverse.no/api/access/datafile/176235",
+      "license": "CC0-1.0",
+      "inputExtension": ".flac",
+      "eventIds": [
+        647
+      ],
+      "sourceFilename": "221128_0143.flac",
+      "inputFormat": "Original DataverseNO FLAC, 44100 Hz, stereo",
+      "inputSha256": "829b591ee26ed7ebc36e3a12863827fb357c6ed931f3792df7bc81a77cace6a0",
+      "mode": "once",
+      "startFrame": 308800,
+      "lengthFrames": 74880,
+      "edgeFrames": 3200,
+      "gainDb": 25,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5120
+    }
+  ]
+}

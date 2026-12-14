@@ -1,0 +1,53 @@
+{
+  "heavy-chain-through-machine": {
+    "frames": 133120,
+    "inputPeak": 0.879775,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c3f5d0e4d9e5a503890d17ec497e57cef04f89b769fa8437a1f7bfe63d515b29"
+  },
+  "small-chain-over-stone-loop": {
+    "frames": 62080,
+    "inputPeak": 0.628632,
+    "firstSample": 2469,
+    "lastSample": 903,
+    "sourceBoundary": [
+      903,
+      2469
+    ],
+    "wavSha256": "7265885cb653c7ec13c95efb67eb568cc943b006f18b5824f8fce651ff47bd7c"
+  },
+  "ratchet-spaced-clicks": {
+    "frames": 68160,
+    "inputPeak": 0.70353,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1e72e760b79302e289f2c773ffc877bf94b3979d7a4b396edd53aca0d7e45b88"
+  },
+  "ratchet-rapid-run": {
+    "frames": 56640,
+    "inputPeak": 0.882221,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "958d37c0e050b13ed917c781e50717b0e7e70074c9efede30414ec8639feaa12"
+  },
+  "hinged-metal-gate-open": {
+    "frames": 67840,
+    "inputPeak": 0.031834,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "93ceab9c4fc57d8381dcda17f4a347f92157e44f019cd3d12d09ee8beb2ddf89"
+  },
+  "hinged-metal-gate-shut": {
+    "frames": 68800,
+    "inputPeak": 0.15797,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "66e4886a2143081053e1d9a368775ed78306f853714c253fb94ba191048a99b5"
+  }
+}

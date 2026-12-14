@@ -1,0 +1,34 @@
+{
+  "harpsichord-normal-key-down": {
+    "frames": 95360,
+    "inputPeak": 0.202753,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f53841aa1b6e2e683e3364b5d5573b58a81a69dda75f4d987ffe02e5198442e4"
+  },
+  "harpsichord-lute-key-down": {
+    "frames": 95360,
+    "inputPeak": 0.141731,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "7987e3cdef987d73fada82356195add56a1e111825dbcf74af648e7b6f19009d"
+  },
+  "harpsichord-normal-key-up": {
+    "frames": 18240,
+    "inputPeak": 0.024497,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c782a22c19114f32d63fb135475eaef74e6c95ec646c6f45f784709a3e4bbf1b"
+  },
+  "harpsichord-lute-key-up": {
+    "frames": 26560,
+    "inputPeak": 0.025066,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d617a0cce749bb0f29c851657f8984515c2ecd1be6daf440dabb8187b2c714f4"
+  }
+}

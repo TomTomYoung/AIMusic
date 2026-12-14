@@ -1,0 +1,18 @@
+{
+  "wintergrounds-rotary-snowplow": {
+    "frames": 190720,
+    "inputPeak": 0.176457,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "51574cb702a7a15002723829f334dd2a3ef738e6ffbd06d53148e9234de28d5b"
+  },
+  "wintergrounds-snowmobile-growing": {
+    "frames": 250880,
+    "inputPeak": 0.802887,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "72189e981bd676060f481690fc38b12a22b38a283f2bfc5036a5e270004c9741"
+  }
+}

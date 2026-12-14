@@ -1,0 +1,50 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "housefly-window-buzz",
+      "source": "https://freesound.org/people/TRP/sounds/717567/",
+      "download": "https://cdn.freesound.org/previews/717/717567_97550-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "177fef736f6f31cf984598aca522ec47ad829b83a7ea201371b13f804096e82a",
+      "mode": "once",
+      "startFrame": 201600,
+      "lengthFrames": 40640,
+      "edgeFrames": 2432,
+      "gainDb": 4,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "single-bee-flight",
+      "source": "https://freesound.org/people/felix.blume/sounds/588516/",
+      "download": "https://cdn.freesound.org/previews/588/588516_1661766-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "1cc09d86659a19d3306de6784400c8a12e51b70206aca70bce0d2d5f513de656",
+      "mode": "once",
+      "startFrame": 100160,
+      "lengthFrames": 72000,
+      "edgeFrames": 2624,
+      "gainDb": 1,
+      "fadeOutFrames": 5440
+    },
+    {
+      "id": "mosquito-bathroom-buzz",
+      "source": "https://freesound.org/people/TRP/sounds/717891/",
+      "download": "https://cdn.freesound.org/previews/717/717891_97550-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "000b5c9775101ee9a070b8fea8ef91d5cfe5c62d3deafbd848e1dc29f313f215",
+      "mode": "once",
+      "startFrame": 539200,
+      "lengthFrames": 97920,
+      "edgeFrames": 4160,
+      "gainDb": 9,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 7680
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "surfacewaters-olympic-surf-gulls": {
+    "frames": 209600,
+    "inputPeak": 0.966192,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0192788c02ef20c637a64db445d9388070c3cf8650b177c06353ab02c96ad8f5"
+  },
+  "surfacewaters-muir-woods-stream-loop": {
+    "frames": 57600,
+    "inputPeak": 0.775409,
+    "firstSample": 754,
+    "lastSample": 1327,
+    "sourceBoundary": [
+      1327,
+      754
+    ],
+    "wavSha256": "bc579286093047c09b6ffde891fc288562f59b4963e43f1f4c45365409f69461"
+  }
+}

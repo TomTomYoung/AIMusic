@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
-<title>破裂・破砕・低音の試聴 | AIMusic</title>
+<title>接触・破砕・低音の試聴 | AIMusic</title>
 <link rel="stylesheet" href="./src/bells.css">
 </head>
 <body>
 <header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a>　<a href="./primitives.html">合成の元素材</a></nav></header>
 <main>
-<h1>破裂・破砕・低音の試聴</h1>
+<h1>接触・破砕・低音の試聴</h1>
 <p>組み合わせる前の独立した短い音。人工リバーブは足していません。</p>
 <article>
 <div><h2>風船の破裂</h2><p>風船が割れる録音から切り出した短い立ち上がり。</p></div>
@@ -40,6 +40,70 @@
 <div><h2>製氷皿の氷がひび割れる</h2><p>製氷皿の氷を割った近接録音。湖の氷や合成の氷魔法とは別の小さな素材です。</p></div>
 <audio controls preload="none" aria-label="製氷皿の氷がひび割れる" src="./assets/impact/ice-tray-crack.wav"></audio>
 <a href="./assets/impact/ice-tray-crack.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>ガラス片が触れ合う</h2><p>小さなガラス板や破片を動かした録音。瓶が割れる最初の音は含みません。</p></div>
+<audio controls preload="none" aria-label="ガラス片が触れ合う" src="./assets/impact/glass-pieces-contact.wav"></audio>
+<a href="./assets/impact/glass-pieces-contact.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>木の棒が折れる・一節</h2><p>束を折った録音の最初の短い山。板を割った音ではありません。</p></div>
+<audio controls preload="none" aria-label="木の棒が折れる・一節" src="./assets/impact/wood-sticks-snap.wav"></audio>
+<a href="./assets/impact/wood-sticks-snap.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>木の棒が折れる・連続</h2><p>同じ録音の後半から、細かな折れ音が続く部分を切り出しました。</p></div>
+<audio controls preload="none" aria-label="木の棒が折れる・連続" src="./assets/impact/wood-sticks-crunch.wav"></audio>
+<a href="./assets/impact/wood-sticks-crunch.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>作例：ガラスが割れたあとに破片が鳴る</h2><p>瓶の破砕の190 ms後に、小さなガラス片の接触を足しました。上の単独素材と聴き比べられます。</p></div>
+<audio controls preload="none" aria-label="ガラスが割れたあとに破片が鳴る" src="./assets/impact/glass-break-then-pieces.wav"></audio>
+<a href="./assets/impact/glass-break-then-pieces.wav" download>WAV</a>
+<a href="./assets/impact/fracture-example.json" download>作例JSON</a>
+</article>
+<h2>ガラスを壊さない接触</h2>
+<article>
+<div><h3>ワイングラスを指で軽く弾く</h3><p>ガラスを割らない軽い接触。短い打音と残る音程を含みます。</p></div>
+<audio controls preload="none" aria-label="ワイングラスを指で軽く弾く" src="./assets/impact/wine-glass-finger-tap.wav"></audio>
+<a href="./assets/impact/wine-glass-finger-tap.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>ガラス瓶を木の机に置く</h3><p>大きめのガラス容器を木の天板に置く音。瓶の破砕や栓を抜く音とは別です。</p></div>
+<audio controls preload="none" aria-label="ガラス瓶を木の机に置く" src="./assets/impact/glass-jar-set-wood.wav"></audio>
+<a href="./assets/impact/glass-jar-set-wood.wav" download>WAV</a>
+</article>
+<h2>陶器の接触と破片</h2>
+<article>
+<div><h3>陶器のカップを爪で軽く叩く</h3><p>割らずに、爪で触れたときの軽い打音。</p></div>
+<audio controls preload="none" aria-label="陶器のカップを爪で軽く叩く" src="./assets/impact/ceramic-cup-nail-tap.wav"></audio>
+<a href="./assets/impact/ceramic-cup-nail-tap.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>陶器のふたをずらす</h3><p>陶器のマグの縁を陶器のふたがこする短い音。</p></div>
+<audio controls preload="none" aria-label="陶器のふたをずらす" src="./assets/impact/ceramic-lid-scrape.wav"></audio>
+<a href="./assets/impact/ceramic-lid-scrape.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>陶磁器の細かな破片が触れ合う</h3><p>すでに割れた破片を軽く動かした音。最初に器が割れる音は含みません。</p></div>
+<audio controls preload="none" aria-label="陶磁器の細かな破片が触れ合う" src="./assets/impact/porcelain-shards-contact.wav"></audio>
+<a href="./assets/impact/porcelain-shards-contact.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>すでに割れた陶器の破片を落とす</h3><p>陶器片を落とした原録音の一回分。器本体を割る素材とは別です。</p></div>
+<audio controls preload="none" aria-label="すでに割れた陶器の破片を落とす" src="./assets/impact/pottery-fragments-drop.wav"></audio>
+<a href="./assets/impact/pottery-fragments-drop.wav" download>WAV</a>
+</article>
+<h2>氷が触れる・こすれる音</h2>
+<article>
+<div><h3>氷片がグラスに落ちる</h3><p>先に入れた氷のあとから、一片をグラスに落とす部分。グラスや中の氷との接触音を含みます。</p></div>
+<audio controls preload="none" aria-label="氷片がグラスに落ちる" src="./assets/impact/ice-cube-into-glass.wav"></audio>
+<a href="./assets/impact/ice-cube-into-glass.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>凍った表面をこする</h3><p>凍りついたプラスチック面をこする音。氷板を割る音ではありません。</p></div>
+<audio controls preload="none" aria-label="凍った表面をこする" src="./assets/impact/ice-surface-scrape.wav"></audio>
+<a href="./assets/impact/ice-surface-scrape.wav" download>WAV</a>
 </article>
 <p class="fine"><a href="./assets/impact/CREDITS.md">出典</a> · <a href="./assets/impact/sources.json" download>実録の編集JSON</a> · <a href="./assets/primitives/recipes.json" download>合成の再生成JSON</a></p>
 </main>

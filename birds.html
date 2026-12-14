@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
+<title>鳥の試聴 | AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a>　<a href="./rise.html">上昇音・打音素材</a>　<a href="./footsteps.html">足音素材</a>　<a href="./props.html">探索道具素材</a>　<a href="./ambience.html">環境音素材</a></nav></header>
+<main>
+<h1>鳥の試聴</h1>
+<p>近くの一声、茂みの背景、羽ばたきを別々に鳴らす素材です。背景だけループで再生します。</p>
+<article>
+<div><h2>レイヴンの一声</h2><p>原録音の表記ではレイヴン。近距離で録った鳴き声を一つ切り出し。</p></div>
+<audio controls preload="none" aria-label="レイヴンの一声" src="./assets/birds/raven-call.wav"></audio>
+<a href="./assets/birds/raven-call.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>茂みにいるイエスズメ</h2><p>茂みの近くで録った鳴き交わしを背景用のループにしました。</p></div>
+<audio controls preload="none" loop aria-label="茂みにいるイエスズメ" src="./assets/birds/house-sparrows-loop.wav"></audio>
+<a href="./assets/birds/house-sparrows-loop.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>ハトの群れが飛び立つ</h2><p>街中で録った羽ばたき。街の背景音は分離していません。</p></div>
+<audio controls preload="none" aria-label="ハトの群れが飛び立つ" src="./assets/birds/pigeon-flock-takeoff.wav"></audio>
+<a href="./assets/birds/pigeon-flock-takeoff.wav" download>WAV</a>
+</article>
+<p class="fine">32 kHz・モノラル。<a href="./assets/birds/CREDITS.md">録音の出典</a> · <a href="./assets/birds/sources.json" download>再生成用JSON</a></p>
+</main>
+<script src="./src/bells-preview.js" defer></script>
+</body>
+</html>

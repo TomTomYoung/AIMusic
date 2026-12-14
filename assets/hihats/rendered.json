@@ -1,0 +1,66 @@
+{
+  "brush-hat-tight": {
+    "frames": 28160,
+    "inputPeak": 0.02243,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "df8d6bfd860b628207607f63abeb9d2db9ad2cb9b57da9346388a29cd69ecdd0"
+  },
+  "brush-hat-closed": {
+    "frames": 28160,
+    "inputPeak": 0.03598,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3d0cf4b83ca305ea84449cd227da97671f2bfc4c1e4cedce0e64b00438316117"
+  },
+  "brush-hat-sizzling": {
+    "frames": 56320,
+    "inputPeak": 0.040709,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "bdc5bacb975d6fec97bb7ec96fec7c318aacabef79696c969d398fce9546de20"
+  },
+  "brush-hat-quarter-open": {
+    "frames": 64640,
+    "inputPeak": 0.023934,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "535c1058fd30959527f3b7858b1316c3c250c0ffb1e5f90c01df2e65557d08e1"
+  },
+  "brush-hat-half-open": {
+    "frames": 74880,
+    "inputPeak": 0.034863,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d5299ae0befaa0693f18001ea8a699c75f619c01d39940ed34d2780b71c9267b"
+  },
+  "brush-hat-open": {
+    "frames": 90240,
+    "inputPeak": 0.037592,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "2ef54a1efef9bc84b3340865474dc5c794f07d021950f10f132f39d2086c7d69"
+  },
+  "hat-pedal-close": {
+    "frames": 28480,
+    "inputPeak": 0.170743,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f865868c04e016056ebbb26b2fceb491cb9f0b0567e914d4069d1e3c7a89d85f"
+  },
+  "hat-pedal-splash": {
+    "frames": 84480,
+    "inputPeak": 0.142624,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3ea5b2b22524a1026ef402ecbeec2faac6227a747c852de1ae89223d771d0648"
+  }
+}

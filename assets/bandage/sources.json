@@ -1,0 +1,52 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "box-and-wrapper-short",
+      "source": "https://freesound.org/people/SpliceSound/sounds/188189/",
+      "download": "https://cdn.freesound.org/previews/188/188189_1480854-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "SpliceSound",
+      "inputFormat": "mp3 48000 Hz mono",
+      "inputSha256": "dd7507e9c5d3b7f1a1deeea960502e0a777e0a29dce0f4c48775e6092a51f9bd",
+      "mode": "once",
+      "startFrame": 1635200,
+      "lengthFrames": 26240,
+      "edgeFrames": 256,
+      "fadeOutFrames": 1280,
+      "gainDb": 4
+    },
+    {
+      "id": "box-and-wrapper-long",
+      "source": "https://freesound.org/people/SpliceSound/sounds/188189/",
+      "download": "https://cdn.freesound.org/previews/188/188189_1480854-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "SpliceSound",
+      "inputFormat": "mp3 48000 Hz mono",
+      "inputSha256": "dd7507e9c5d3b7f1a1deeea960502e0a777e0a29dce0f4c48775e6092a51f9bd",
+      "mode": "once",
+      "startFrame": 2350400,
+      "lengthFrames": 75200,
+      "edgeFrames": 256,
+      "fadeOutFrames": 3200,
+      "gainDb": 4
+    },
+    {
+      "id": "dressing-tape-rip",
+      "source": "https://freesound.org/people/SecureSubset/sounds/800275/",
+      "download": "https://cdn.freesound.org/previews/800/800275_16752880-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "SecureSubset",
+      "inputFormat": "mp3 44100 Hz stereo",
+      "inputSha256": "b45782f946533b4b379788ae7f3fc2e66f2425bceb087759b5621e1c18acbf68",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 25600,
+      "edgeFrames": 64,
+      "fadeOutFrames": 1280,
+      "gainDb": 5,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

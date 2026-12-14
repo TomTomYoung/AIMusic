@@ -1,0 +1,65 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "hand-saw-wood-pass",
+      "source": "https://freesound.org/people/Kate_is_yellow/sounds/708202/",
+      "download": "https://cdn.freesound.org/previews/708/708202_14710317-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "aadaa3a9d38500f7a1fd4b56437a8f4d98f53d6bd01970414df80ddd3e108329",
+      "mode": "once",
+      "startFrame": 52160,
+      "lengthFrames": 77120,
+      "edgeFrames": 2176,
+      "gainDb": 11,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 6080
+    },
+    {
+      "id": "hammer-nail-wood",
+      "source": "https://freesound.org/people/Ryujin95/sounds/394891/",
+      "download": "https://cdn.freesound.org/previews/394/394891_7480625-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "7d283c82168b54d2929d7c9cb226cdf3ae7ce02c58148a3f169c78408f596a47",
+      "mode": "once",
+      "startFrame": 20800,
+      "lengthFrames": 10560,
+      "edgeFrames": 288,
+      "gainDb": -6,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1600
+    },
+    {
+      "id": "knife-grindstone-pass",
+      "source": "https://freesound.org/people/florianreichelt/sounds/423443/",
+      "download": "https://cdn.freesound.org/previews/423/423443_6253486-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "7b63375f4614903869d152e113f9bb48e8871c046e67a4d96a238675ee67ec05",
+      "mode": "once",
+      "startFrame": 85120,
+      "lengthFrames": 20160,
+      "edgeFrames": 736,
+      "gainDb": -1,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3840
+    },
+    {
+      "id": "hand-bellows-air-once",
+      "source": "https://freesound.org/people/cabled_mess/sounds/567083/",
+      "download": "https://cdn.freesound.org/previews/567/567083_5450487-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "934b746c0b3f733244201e86c7959a1cc00579e2ee622cb828bb577e07fb8550",
+      "mode": "once",
+      "startFrame": 140480,
+      "lengthFrames": 17280,
+      "edgeFrames": 864,
+      "gainDb": 4,
+      "fadeOutFrames": 3680
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "upright-f4-quiet": {
+    "frames": 136000,
+    "inputPeak": 0.064209,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a557e485fde75162bd364af6ccada76731503a22dca12d0d52a6ec8b1d897f3f"
+  },
+  "upright-f4-firm": {
+    "frames": 136000,
+    "inputPeak": 0.182102,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c584f359be91f6c3145d0c142449193f04a6626301fcfe98c2838ab34707ba4d"
+  },
+  "upright-f4-key-release": {
+    "frames": 42240,
+    "inputPeak": 0.005622,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c673f9772201b54b522e63bdc6631bb000b6611999d8bc3f3549443db6f69608"
+  },
+  "upright-pedal-depress": {
+    "frames": 59200,
+    "inputPeak": 0.017229,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "18550077c3221d282a37cbe61f60bc5fa92b87eb9e9fac1b60c5f25161a6fd79"
+  },
+  "upright-pedal-release": {
+    "frames": 59200,
+    "inputPeak": 0.04386,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "829852e968a61afcaf6a88d42e2f99390f35c50eb28950cbcfc0ba820ca455c7"
+  }
+}

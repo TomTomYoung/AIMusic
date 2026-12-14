@@ -1,0 +1,42 @@
+{
+  "brush-top-soft-tap": {
+    "frames": 16000,
+    "inputPeak": 0.02151,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6befc1824a47694eff3b008026afb066b76f9a70cb0ad5d2fc054d11f99b4106"
+  },
+  "brush-top-firm-tap": {
+    "frames": 23040,
+    "inputPeak": 0.254952,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e271cb883dfad61a024836434b469672100fb09dbe139a4b96a6c19bfd48af19"
+  },
+  "brush-top-edge-tap": {
+    "frames": 51840,
+    "inputPeak": 0.484621,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1e22970dd5331d0961ed47c8d13e37a5aaaad6aad0cf8bde09834ef063a41d54"
+  },
+  "brush-skin-swirl": {
+    "frames": 81600,
+    "inputPeak": 0.016128,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b6172289392a52d307f0a641d7058073baf25c52f96867236a8888ded3345eb5"
+  },
+  "brush-skin-flutter": {
+    "frames": 70400,
+    "inputPeak": 0.036859,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6d3f65f31ef63a4107bc8b9aefd03ca0cab7c0c4724e5ae8c86229ef1dc1bd00"
+  }
+}

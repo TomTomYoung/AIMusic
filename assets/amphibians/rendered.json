@@ -1,0 +1,26 @@
+{
+  "amphibians-couch-spadefoot": {
+    "frames": 168000,
+    "inputPeak": 0.499724,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "329c90d0696189af00499eaa3f99edc6fdf628914de1706144efee3cfa1e9242"
+  },
+  "amphibians-green-treefrog": {
+    "frames": 192640,
+    "inputPeak": 0.139622,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a301368f16925bafb97b7db7bb1baae100c7a6897f73c254649ed393b60116dd"
+  },
+  "amphibians-pig-frog": {
+    "frames": 50880,
+    "inputPeak": 0.997213,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f44fc7a554d07bd9dc86a7ad6dba38011501c92850c6e5486678be789fb1acc8"
+  }
+}

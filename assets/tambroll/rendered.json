@@ -1,0 +1,50 @@
+{
+  "tambroll-one-v1": {
+    "frames": 326400,
+    "inputPeak": 0.015766,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "2c81ad64c1faed243f8738ad680db215e617ebfd5ed06aa18678a92e8a1b6d0d"
+  },
+  "tambroll-one-v2": {
+    "frames": 315200,
+    "inputPeak": 0.02689,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "58aa55cd2e49618e8d8051693f36f514e77130de76dd14f89ae430462da37a61"
+  },
+  "tambroll-one-v3": {
+    "frames": 286400,
+    "inputPeak": 0.066419,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a05fcb412753288e0c1455856ba943e58db25669faffad48daf6a25ad7f91ed1"
+  },
+  "tambroll-two-hit": {
+    "frames": 23040,
+    "inputPeak": 0.126498,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d975d6558fb6711a167d94ed1914b192cd1f497d8c81336558ecee2f631ec846"
+  },
+  "tambroll-two-shake": {
+    "frames": 23040,
+    "inputPeak": 0.033271,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "70fc215d404c295e41f11cb50f33d90ff8db2e2d9370e59d3e7a8a524ee7230e"
+  },
+  "tambroll-two-v2": {
+    "frames": 305600,
+    "inputPeak": 0.035071,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "4782a36566a837b42c5f622d52e3261bc77c7e8e9ae09da98030dc3106a9c04c"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "brush-top-soft-tap",
+      "source": "https://github.com/sfzinstruments/karoryfer.swirly-drums/blob/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_main/snare_hit_vl1_rr1_top.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.swirly-drums/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_main/snare_hit_vl1_rr1_top.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Karoryfer Swirly Drums WAV, 44100 Hz, mono",
+      "inputSha256": "c2f2552bd797fcae9b9261cd72ec67c84d684075ca18ff40e40eb11ea70ae934",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 16000,
+      "edgeFrames": 8,
+      "gainDb": 5,
+      "fadeOutFrames": 2560
+    },
+    {
+      "id": "brush-top-firm-tap",
+      "source": "https://github.com/sfzinstruments/karoryfer.swirly-drums/blob/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_main/snare_hit_vl10_rr1_top.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.swirly-drums/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_main/snare_hit_vl10_rr1_top.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Karoryfer Swirly Drums WAV, 44100 Hz, mono",
+      "inputSha256": "922c3b81c111db2ccda18c2e2aeb0f8f8fede6b62d1e4f63ef7a3c0af5dcc731",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 23040,
+      "edgeFrames": 8,
+      "gainDb": 5,
+      "fadeOutFrames": 3200
+    },
+    {
+      "id": "brush-top-edge-tap",
+      "source": "https://github.com/sfzinstruments/karoryfer.swirly-drums/blob/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_edge/snare_edge_vl10_rr1_top.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.swirly-drums/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_edge/snare_edge_vl10_rr1_top.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Karoryfer Swirly Drums WAV, 44100 Hz, mono",
+      "inputSha256": "e16fe097385d374984843de0f032dba4588cdc12500a891cf603c0509cfb4109",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 51840,
+      "edgeFrames": 8,
+      "gainDb": 2,
+      "fadeOutFrames": 3200
+    },
+    {
+      "id": "brush-skin-swirl",
+      "source": "https://github.com/sfzinstruments/karoryfer.swirly-drums/blob/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_stir/stir_dl1_skin_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.swirly-drums/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_stir/stir_dl1_skin_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Karoryfer Swirly Drums WAV, 44100 Hz, mono",
+      "inputSha256": "66d30359f45426b43e0e9011b30e7d881e730c335bf64d7467616d53303f5586",
+      "mode": "once",
+      "startFrame": 19200,
+      "lengthFrames": 81600,
+      "edgeFrames": 2240,
+      "gainDb": 18,
+      "fadeOutFrames": 6400
+    },
+    {
+      "id": "brush-skin-flutter",
+      "source": "https://github.com/sfzinstruments/karoryfer.swirly-drums/blob/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_flutter/flutter_skin_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.swirly-drums/c40dafe0011cb2e54c0c220ff0fa308a11fc60f5/Samples/snare_flutter/flutter_skin_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Karoryfer Swirly Drums WAV, 44100 Hz, mono",
+      "inputSha256": "325fa46a2832ac4ecf2bc281d79cb0add713a759ad6a9c5a5dbfcc8638f55d99",
+      "mode": "once",
+      "startFrame": 11200,
+      "lengthFrames": 70400,
+      "edgeFrames": 1920,
+      "gainDb": 13,
+      "fadeOutFrames": 5440
+    }
+  ]
+}

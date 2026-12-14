@@ -1,0 +1,18 @@
+{
+  "yellowstone-rockfall": {
+    "frames": 311040,
+    "inputPeak": 0.045669,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f3a925df3e96c7cacfcb425751426e47765d712de1d52113bcc654c5c665ccfb"
+  },
+  "rain-and-rolling-thunder": {
+    "frames": 316800,
+    "inputPeak": 0.981157,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c0d265cc1b8d2b60dae20957e1e1e9aa52c09818fe8bba147a0b540df520fdef"
+  }
+}

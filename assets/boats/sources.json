@@ -1,0 +1,49 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "rowboat-oar-stroke",
+      "source": "https://freesound.org/people/ilmari_freesound/sounds/585313/",
+      "download": "https://cdn.freesound.org/previews/585/585313_12458758-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "b4783acc344e3e15689b3c7d3ffa7f64e6f7e977d422d31c8ac203bf66e2f8cd",
+      "mode": "once",
+      "startFrame": 40640,
+      "lengthFrames": 40000,
+      "edgeFrames": 1120,
+      "gainDb": 7,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 4480
+    },
+    {
+      "id": "wooden-hull-water-slap",
+      "source": "https://freesound.org/people/craigsmith/sounds/480838/",
+      "download": "https://cdn.freesound.org/previews/480/480838_2524442-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "6cc2638df8b7a8f90aa07bce3097baad19fca91e2881775d5016a8f8cf6a0a45",
+      "mode": "once",
+      "startFrame": 5760,
+      "lengthFrames": 43200,
+      "edgeFrames": 800,
+      "gainDb": 4,
+      "fadeOutFrames": 5760
+    },
+    {
+      "id": "sailboat-interior-loop",
+      "source": "https://freesound.org/people/AugustSandberg/sounds/252670/",
+      "download": "https://cdn.freesound.org/previews/252/252670_1934171-lq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public LQ preview MP3, 24000 Hz, stereo",
+      "inputSha256": "060292cdec3fcb14f2f2261b225408006ed8f397d18369d2ed292468ebefc63f",
+      "mode": "loop",
+      "startFrame": 390400,
+      "lengthFrames": 230400,
+      "edgeFrames": 15360,
+      "gainDb": 13,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

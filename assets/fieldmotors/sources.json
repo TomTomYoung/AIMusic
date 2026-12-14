@@ -1,0 +1,62 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "fieldmotors-motorboat",
+      "source": "https://www.nps.gov/subjects/sound/sounds-motorboat.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-BoatNOCA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "160c0c3267012d5e11d144a4a818cd5d58f5a1b8aad6946fc15bbd27fbc7b71d",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 120320,
+      "edgeFrames": 1920,
+      "gainDb": 13,
+      "fadeOutFrames": 6080
+    },
+    {
+      "id": "fieldmotors-chainsaw",
+      "source": "https://www.nps.gov/subjects/sound/sounds-chainsaw.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-ChainsawSEKI.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "5d904941c757256851a7b846ae1001bc87d869aeb9f6d9b8cac7b67b91affbbf",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 171520,
+      "edgeFrames": 2240,
+      "gainDb": -4,
+      "fadeOutFrames": 6080
+    },
+    {
+      "id": "fieldmotors-motorcycle",
+      "source": "https://www.nps.gov/subjects/sound/sounds-motorcycle.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-MotorcycleMORA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "17c2c9ec4b12173584688e1ec8ce162ed139cfa5e2d7e59608c6523367eaa767",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 127040,
+      "edgeFrames": 2080,
+      "gainDb": -4,
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "fieldmotors-propeller-plane",
+      "source": "https://www.nps.gov/subjects/sound/sounds-propeller.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-PropellerGOGA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "ca4260d49fc4e83aad62c173785837ed7ba49bbc715ae4bc788765a8c1cade9e",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 263360,
+      "edgeFrames": 2240,
+      "gainDb": -8,
+      "fadeOutFrames": 7680
+    }
+  ]
+}

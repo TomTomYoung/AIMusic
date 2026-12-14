@@ -1,0 +1,51 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "mustel-e4",
+      "source": "https://gitlab.com/echoparallax/a-sampled-celesta/-/blob/934c7fd6ab414668dcb7acf391745337bc6c426a/README.md",
+      "download": "https://fledgetone.com/app/fledgetone-samples/celesta/E4_0_0.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Redistributed Fledgetone MP3 of Neil Bickford recording, 44100 Hz, stereo",
+      "inputSha256": "2c72a9a8fe1feb8fc10f8f3df14cf7e924137325722286849dd4f8049da2659a",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 104000,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 7360
+    },
+    {
+      "id": "mustel-e5",
+      "source": "https://gitlab.com/echoparallax/a-sampled-celesta/-/blob/934c7fd6ab414668dcb7acf391745337bc6c426a/README.md",
+      "download": "https://fledgetone.com/app/fledgetone-samples/celesta/E5_0_0.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Redistributed Fledgetone MP3 of Neil Bickford recording, 44100 Hz, stereo",
+      "inputSha256": "12a3e679cde5037f31c2a16ddef2ba477859f1f480a836e202451a366c3a764c",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 89600,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 7360
+    },
+    {
+      "id": "mustel-e6",
+      "source": "https://gitlab.com/echoparallax/a-sampled-celesta/-/blob/934c7fd6ab414668dcb7acf391745337bc6c426a/README.md",
+      "download": "https://fledgetone.com/app/fledgetone-samples/celesta/E6_0_0.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Redistributed Fledgetone MP3 of Neil Bickford recording, 44100 Hz, stereo",
+      "inputSha256": "8cdf9a8589580a19f37f1e4071e94fc1eeec65fbdc321a7c5aafc04dc1acb54e",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 99200,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 7360
+    }
+  ]
+}

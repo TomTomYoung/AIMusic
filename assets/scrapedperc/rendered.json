@@ -1,0 +1,58 @@
+{
+  "scrapedperc-cabasa-hit": {
+    "frames": 14400,
+    "inputPeak": 0.068393,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c69a8c182f23b6dc773ad765e76033d07602dd0653fb4c845e788a05d8065ac0"
+  },
+  "scrapedperc-cabasa-rub-a": {
+    "frames": 16640,
+    "inputPeak": 0.01527,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e77323b44cc4baff28070c05565a712d0c0b6253b1687186b1c1367573bed1fd"
+  },
+  "scrapedperc-cabasa-rub-b": {
+    "frames": 18880,
+    "inputPeak": 0.049202,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "63917c161dcbbf534a95215290c8b3c45c47f39f79b1ca32ef1fe1237550321e"
+  },
+  "scrapedperc-guiro-hit": {
+    "frames": 13760,
+    "inputPeak": 0.01349,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e4c134010a19bc4e9d05e91cb6610be819d41c8baf4c52e7c4f5ae1a1dacbb18"
+  },
+  "scrapedperc-guiro-fast": {
+    "frames": 21120,
+    "inputPeak": 0.015208,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "7f4cf921160b4357f64b423c68f4fc81c204a98c64e917e9ad8189a027ed9a3d"
+  },
+  "scrapedperc-guiro-medium": {
+    "frames": 28800,
+    "inputPeak": 0.009038,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b56031554811e753995dfeb89e4f3c4869e35a4a308559ac194e3270180999d7"
+  },
+  "scrapedperc-guiro-slow": {
+    "frames": 47040,
+    "inputPeak": 0.011605,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "44d2b44f8dce927e5e16621bc8b9e08325fd4404987b763bccad0fda2fd5bc88"
+  }
+}

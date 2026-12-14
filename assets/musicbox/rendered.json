@@ -1,0 +1,34 @@
+{
+  "music-box-e5": {
+    "frames": 89600,
+    "inputPeak": 0.052173,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "4fef49fe1e31bf7c1f0a80fad4849f3563561b1ac44703dc3ade919bb1bf388c"
+  },
+  "music-box-d5": {
+    "frames": 89600,
+    "inputPeak": 0.057764,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c05c6cbf012285be88d27fa0fcc2d8b4aad7712766546a0b20bf8414a55be021"
+  },
+  "celesta-e4-soft": {
+    "frames": 185600,
+    "inputPeak": 0.082273,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "48abdde15c84cc86511db74e4578857c3184fed6c0f68765139fd683c0c2d911"
+  },
+  "music-box-comb-sweep": {
+    "frames": 164800,
+    "inputPeak": 0.390297,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6cc62b8aeb1c3dd31516922ea83d19361877ead2b5faede32cc6230b08ba973f"
+  }
+}

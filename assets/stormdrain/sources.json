@@ -1,0 +1,21 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "street-drain-loop",
+      "source": "https://freesound.org/people/QuartzMMN/sounds/858174/",
+      "download": "https://cdn.freesound.org/previews/858/858174_868189-hq.mp3",
+      "license": "CC-BY-4.0",
+      "author": "QuartzMMN",
+      "inputFormat": "mp3 48000 Hz stereo",
+      "inputSha256": "d2a22ff2c0e922d284c8ddd571100ba921e25e1d475ce55664f1d9f6f367abd3",
+      "mode": "loop",
+      "startFrame": 864000,
+      "lengthFrames": 192000,
+      "edgeFrames": 19200,
+      "gainDb": -3,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

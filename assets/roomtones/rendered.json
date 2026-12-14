@@ -1,0 +1,35 @@
+{
+  "small-apartment-room-tone-loop": {
+    "frames": 262400,
+    "inputPeak": 0.006399,
+    "firstSample": 656,
+    "lastSample": 840,
+    "sourceBoundary": [
+      840,
+      656
+    ],
+    "wavSha256": "e5b03b8a2109bd19a07494b93c3c6d9063fa7024d5fe87fead8c8f8cef0cc863"
+  },
+  "basement-stairs-room-tone-loop": {
+    "frames": 281600,
+    "inputPeak": 0.011236,
+    "firstSample": 465,
+    "lastSample": 482,
+    "sourceBoundary": [
+      482,
+      465
+    ],
+    "wavSha256": "c0fa487a03283336604f058510172f3c5f0b54c0dcf0a11f3d01e090692c1606"
+  },
+  "large-cave-hall-drips-loop": {
+    "frames": 296000,
+    "inputPeak": 0.059905,
+    "firstSample": -196,
+    "lastSample": -313,
+    "sourceBoundary": [
+      -313,
+      -196
+    ],
+    "wavSha256": "b10ae6e73532882fe7baa4db3f909ce00e999c331e68494592fc312dd0118a33"
+  }
+}

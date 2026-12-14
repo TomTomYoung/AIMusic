@@ -1,0 +1,7 @@
+{
+  "sampleRate": 32000,
+  "layers": [
+    { "source": "glass-bottle-break", "startMs": 0, "gain": 0.85 },
+    { "source": "glass-pieces-contact", "startMs": 190, "gain": 0.36 }
+  ]
+}

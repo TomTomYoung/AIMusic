@@ -1,0 +1,13 @@
+{
+  "steel-door-stairwell-loop": {
+    "frames": 192000,
+    "inputPeak": 0.942771,
+    "firstSample": 1113,
+    "lastSample": 1119,
+    "sourceBoundary": [
+      1119,
+      1113
+    ],
+    "wavSha256": "b68a0f89033f10c23e6c1caea769469e1e6f050ee35f7cde54b2cb5cae463e90"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "icequakes-mic-on-ice": {
+    "frames": 138560,
+    "inputPeak": 0.135928,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d34bce4c1bcbfacd2e0502814dccf3f4309a6c9de64e4a9d145bcd3de9bdadae"
+  },
+  "icequakes-mic-above-ice": {
+    "frames": 243200,
+    "inputPeak": 0.081223,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e2012d1c8e142c9eb03f2acd5b819df38f1fb640b9a4c64bb6e10f0d7f8417a8"
+  },
+  "icequake-shore-mic": {
+    "frames": 74880,
+    "inputPeak": 0.014993,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "755c141237a6630ce786b7ac91fa18a08d9b044e72b21327b37080a3d5b4fb0a"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "rowboat-oar-stroke": {
+    "frames": 40000,
+    "inputPeak": 0.259395,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "196544c20068c6fe8aca39a7d3371e23de4983ae6efaf1035929c2181025da59"
+  },
+  "wooden-hull-water-slap": {
+    "frames": 43200,
+    "inputPeak": 0.360278,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "11e8fa0134e39d6f7956ddd730697c9ad5ed5dea1b12368714f0770e6d003fe2"
+  },
+  "sailboat-interior-loop": {
+    "frames": 230400,
+    "inputPeak": 0.06643,
+    "firstSample": 157,
+    "lastSample": 177,
+    "sourceBoundary": [
+      177,
+      157
+    ],
+    "wavSha256": "68d817c514c3fb1d09c044a6901569bbb396e4e5bd6313c51ab1e70930da09c4"
+  }
+}

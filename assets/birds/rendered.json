@@ -1,0 +1,29 @@
+{
+  "raven-call": {
+    "frames": 20160,
+    "inputPeak": 0.839372,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "57e37591127a6e1dd31375404b0fdabe04c23bd27e0c525ced74dd45cd018904"
+  },
+  "house-sparrows-loop": {
+    "frames": 103680,
+    "inputPeak": 0.154935,
+    "firstSample": 108,
+    "lastSample": 98,
+    "sourceBoundary": [
+      98,
+      108
+    ],
+    "wavSha256": "3cea808b98d0e52a3f2adb47001add124bacd27869fbd78d341903e34883f1ca"
+  },
+  "pigeon-flock-takeoff": {
+    "frames": 68800,
+    "inputPeak": 0.266651,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "5039deb237c1cba23cf98a6e0906c21348154408212df98c670b0d4c9111ded0"
+  }
+}

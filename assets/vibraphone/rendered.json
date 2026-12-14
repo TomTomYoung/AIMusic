@@ -1,0 +1,26 @@
+{
+  "vibraphone-soft-mallet": {
+    "frames": 262400,
+    "inputPeak": 0.232028,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3fc0d3b05851da888c7962552cb43436b9da2d4cc9741df667d98c20572520ff"
+  },
+  "vibraphone-hard-mallet": {
+    "frames": 262400,
+    "inputPeak": 0.092498,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "753d828a5ce90685e45efa8b50991d2a8c2f37ab7943dfbafc0d8077e1fb820c"
+  },
+  "vibraphone-bowed-bar": {
+    "frames": 294400,
+    "inputPeak": 0.033478,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "af09e1a4fb471d39b46401a564d2b7aff3c91357c0681d94e330fc015b3742d3"
+  }
+}
