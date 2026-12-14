@@ -97,6 +97,51 @@ class BrowserTests(unittest.TestCase):
             self.page.locator('#saveProject').click()
         data=json.loads(Path(got.value.path()).read_text())
         self.assertEqual(data['format'],'aimusic-project'); self.assertEqual(len(data['tracks']),6)
+    def test_exploration_scenes_and_sources(self):
+        p = self.page
+        p.goto(self.url+'props.html')
+        p.locator('a[href="./gear.html"]').click()
+        p.locator('#listen:enabled').wait_for()
+        self.assertEqual(p.locator('#scene option').count(),21)
+        self.assertEqual(p.locator('audio').count(),60)
+        p.set_viewport_size({'width':375,'height':810})
+        self.assertTrue(p.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1'))
+
+        def save(selector):
+            with p.expect_download() as got:
+                p.locator(selector).click()
+            return Path(got.value.path()).read_bytes()
+
+        p.locator('#listen').click()
+        p.locator('#wav').wait_for(state='visible')
+        original = save('#wav')
+        self.assertEqual(len(original),44+4700*64)
+        p.locator('.enable input').nth(2).uncheck()
+        self.assertTrue(p.locator('#wav').is_hidden())
+        p.locator('input[type=number]').nth(1).fill('123')
+        p.locator('input[type=range]').first.press('End')
+        p.locator('#listen').click()
+        p.locator('#recipe').wait_for(state='visible')
+        new = save('#wav')
+        self.assertNotEqual(original,new)
+        layers = json.loads(save('#recipe'))['scenes'][0]['layers']
+        self.assertEqual(len(layers),3)
+        self.assertEqual(layers[1]['delayMs'],123)
+        self.assertEqual(layers[0]['gain'],1)
+        self.assertNotIn('single-splash',[x['source'] for x in layers])
+        p.locator('#reset').click()
+        p.locator('#listen').click()
+        p.locator('#wav').wait_for(state='visible')
+        self.assertEqual(save('#wav'),original)
+        p.locator('#scene').select_option('lever-jam')
+        self.assertTrue(p.locator('#wav').is_hidden())
+        p.locator('#group').select_option('扉と鍵')
+        self.assertEqual(p.locator('article:visible').count(),17)
+        for key in ['door-lock','door-unlock','handle-rattle']:
+            p.locator('audio[src$="/'+key+'.wav"]').evaluate('a=>a.play()')
+            self.assertEqual(save('a[download="'+key+'.wav"]'),(ROOT/'assets/gear'/(key+'.wav')).read_bytes())
+        self.assertEqual(self.errors,[])
+
     def test_08_worker_wav_download(self):
         self.page.locator('#genBars').select_option('4'); self.page.locator('#generate').click()
         with self.page.expect_download(timeout=30000) as got:
@@ -239,6 +284,7 @@ class BrowserTests(unittest.TestCase):
 
     def test_19_recorded_bell_audition_and_downloads(self):
         self.page.locator('a[href="./bells.html"],a[href="bells.html"]').first.click()
+        self.page.wait_for_url('**/bells.html', wait_until='load')
         players = self.page.locator('audio')
         self.assertEqual(players.count(), 4)
         for i, name in enumerate(['three-bells', 'handbell', 'temple-bell', 'tubular-bell']):
