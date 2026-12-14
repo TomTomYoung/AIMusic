@@ -314,17 +314,21 @@ class BrowserTests(unittest.TestCase):
         self.page.set_viewport_size({'width': 390, 'height': 800})
         self.assertTrue(self.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth+1'))
         players = self.page.locator('audio')
-        self.assertEqual(players.count(), 9)
-        ids = ('wind-in-leaves', 'cave-drip-loop', 'wick-crackle-loop', 'brook-loop', 'tin-roof-rain-loop', 'coastal-surf-loop', 'cabin-room-tone-loop', 'cave-drip-once', 'thunder-clap-once')
-        for i, name in enumerate(ids):
-            if i == 5:
+        sources = json.loads((ROOT / 'assets/ambience/sources.json').read_text())['sounds']
+        self.assertEqual(players.count(), 18)
+        self.assertEqual(players.count(), len(sources))
+        for i, source in enumerate(sources):
+            name = source['id']
+            loop = source['mode'] == 'loop'
+            if i and i % 5 == 0:
                 self.page.reload()  # Open a fresh document before more automatic downloads.
             player = players.nth(i)
-            self.assertEqual(player.get_attribute('loop') is not None, i < 7)
+            self.assertEqual(player.get_attribute('src'), f'./assets/ambience/{name}.wav')
+            self.assertEqual(player.get_attribute('loop') is not None, loop)
             player.evaluate('(audio) => audio.play()')
             wait(self.page, f'() => document.querySelectorAll("audio")[{i}].currentTime > 0')
             self.assertEqual(players.evaluate_all('(list) => list.filter(x => !x.paused).length'), 1)
-            if i < 7:
+            if loop:
                 player.evaluate('(audio) => { audio.currentTime = audio.duration - 0.12 }')
                 wait(self.page, f'() => {{const a=document.querySelectorAll("audio")[{i}];return !a.seeking && a.currentTime > 0 && a.currentTime < .8 && !a.paused}}')
             else:

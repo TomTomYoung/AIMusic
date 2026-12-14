@@ -76,6 +76,105 @@
     ],
     "wavSha256": "a8095a5b7c6c169538e3a5b9fcede9806a6b0ce36f36c2f9aa6905aef5166bf2"
   },
+  "campfire-loop": {
+    "frames": 288000,
+    "inputPeak": 0.196953,
+    "firstSample": 14,
+    "lastSample": 13,
+    "sourceBoundary": [
+      13,
+      14
+    ],
+    "wavSha256": "84cc4ae6759e3139f481dc712bbf1282d07bda238b3e4dbf4bae29f425cfc010"
+  },
+  "wood-stove-loop": {
+    "frames": 288000,
+    "inputPeak": 0.310056,
+    "firstSample": -5,
+    "lastSample": -6,
+    "sourceBoundary": [
+      -6,
+      -5
+    ],
+    "wavSha256": "6ee207443e76b7ef8941bc2efea7509ecaa72ce8ee82481e9aade41103f51b26"
+  },
+  "light-rain-loop": {
+    "frames": 288000,
+    "inputPeak": 0.10157,
+    "firstSample": -53,
+    "lastSample": -60,
+    "sourceBoundary": [
+      -60,
+      -53
+    ],
+    "wavSha256": "8aa26c8ddece491d4e6087c742e3b83cf8b8d57dee7c98ff8351bdbdaeda7c7b"
+  },
+  "leaf-rain-loop": {
+    "frames": 288000,
+    "inputPeak": 0.148997,
+    "firstSample": 44,
+    "lastSample": 44,
+    "sourceBoundary": [
+      44,
+      44
+    ],
+    "wavSha256": "6d6fa3b2b8b34b3961adfcace4b7c0c5abfe0255b2cb27c6375ae44229e8f293"
+  },
+  "heavy-rain-loop": {
+    "frames": 288000,
+    "inputPeak": 0.703762,
+    "firstSample": -38,
+    "lastSample": -36,
+    "sourceBoundary": [
+      -36,
+      -38
+    ],
+    "wavSha256": "b44be01dec67d0ccc8d385e62459b78bd4213fd69b447299b1c425550180e44c"
+  },
+  "river-rocks-loop": {
+    "frames": 288000,
+    "inputPeak": 0.447602,
+    "firstSample": -54,
+    "lastSample": -51,
+    "sourceBoundary": [
+      -51,
+      -54
+    ],
+    "wavSha256": "63d6a3f5fbb08c246e1d2b30543f003b0400bcae90c316619a7eeb1a6e29a468"
+  },
+  "storm-drain-loop": {
+    "frames": 288000,
+    "inputPeak": 0.367557,
+    "firstSample": -122,
+    "lastSample": -126,
+    "sourceBoundary": [
+      -126,
+      -122
+    ],
+    "wavSha256": "0d552a34e3216f0833efba2efaabd7ebf695e9c8c86d89d4d7a2aed0c9f85977"
+  },
+  "night-crickets-loop": {
+    "frames": 352000,
+    "inputPeak": 0.13054,
+    "firstSample": 38,
+    "lastSample": 39,
+    "sourceBoundary": [
+      39,
+      38
+    ],
+    "wavSha256": "a2b1062155796405333b9345347b0c4a3923a3da257a51935b4b5716f4009e96"
+  },
+  "marsh-frogs-loop": {
+    "frames": 352000,
+    "inputPeak": 0.231124,
+    "firstSample": 21,
+    "lastSample": 22,
+    "sourceBoundary": [
+      22,
+      21
+    ],
+    "wavSha256": "870d8f294771c5e5633aac3fd2558dad38078cc9db45a1c494e365924cce7271"
+  },
   "cave-drip-once": {
     "frames": 17920,
     "inputPeak": 0.064674,
