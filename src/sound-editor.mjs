@@ -72,7 +72,9 @@ let result = null,
   epoch = 0,
   frame = 0,
   previewId = null,
-  intent = 0;
+  intent = 0,
+  mainPending = false,
+  playWhenReady = false;
 let saved = null,
   allResult = null,
   storageNotice = '';
@@ -169,8 +171,8 @@ function openGraph(g, id = '', play = false, remember = false) {
   exampleId = id;
   flat = false;
   selection = [
-    graph.nodes.find((n) => n.type === 'weapon' || n.type === 'sequence' || n.type === 'osc')?.id ||
-      graph.nodes[0].id,
+    graph.nodes.find((n) => n.type === 'chart' || n.type === 'weapon' || n.type === 'sequence' || n.type === 'osc')
+      ?.id || graph.nodes[0].id,
   ];
   refresh(true, true, remember, play);
   $('library').classList.remove('open');
@@ -198,7 +200,10 @@ function examplesList() {
       (e) =>
         (!filter || c === filter) &&
         e.category === c &&
-        [e.title, c, e.id].join(' ').toLowerCase().includes(search),
+        [e.title, c, e.id, { 'J-POP': 'jpop ＪＰＯＰ 謎のjpop', レゲエ: 'reggae', ジャズ: 'jazz' }[c] || '']
+          .join(' ')
+          .toLowerCase()
+          .includes(search),
     );
     if (!entries.length) continue;
     list.append(el('h3', c + '  /  ' + entries.length));
@@ -220,6 +225,7 @@ function examplesList() {
       count++;
     }
   }
+  list.scrollTop = 0;
   $('total').textContent = count + ' 件';
   if (!count) list.append(el('p', '一致する作例がありません。'));
 }
@@ -234,6 +240,7 @@ function unlock() {
 }
 function stop() {
   intent++;
+  playWhenReady = false;
   cancelAnimationFrame(frame);
   if (source) {
     source.onended = null;
@@ -299,7 +306,7 @@ function drawWave() {
 function showResult(data, id) {
   result = data;
   previewId = id;
-  $('source').textContent = id ? '単独 · ' + titleFor(id) : '最終出力';
+  $('source').textContent = id ? '単独 · ' + titleFor(view.owner.get(id) || id) : '最終出力';
   if (!id) {
     allResult = data;
     $('wav').disabled = !data.pcm;
@@ -336,6 +343,8 @@ function queue(play = false, id = null) {
   worker?.terminate();
   worker = null;
   const token = intent;
+  mainPending = !id;
+  playWhenReady = play;
   if (!id) {
     allResult = null;
     $('wav').disabled = $('midi').disabled = $('roll').disabled = true;
@@ -350,6 +359,7 @@ function queue(play = false, id = null) {
       const w = (worker = new Worker(new URL('./sound-worker.mjs', import.meta.url), { type: 'module' }));
       w.onerror = () => {
         if (w === worker) {
+          mainPending = false;
           status('音声処理を起動できません。HTTP で開いてください。', true);
           w.terminate();
           worker = null;
@@ -359,13 +369,14 @@ function queue(play = false, id = null) {
         if (w !== worker) return;
         w.terminate();
         worker = null;
+        mainPending = false;
         if (data.error) {
           status(data.error, true);
           cards.get(view.owner.get(data.nodeId))?.classList.add('error');
           return;
         }
         showResult(data, id);
-        if (play && token === intent && data.pcm) start(data.pcm);
+        if (playWhenReady && data.pcm && (token === intent || !id)) start(data.pcm);
       };
       w.postMessage({ graph, id });
     },
@@ -374,6 +385,11 @@ function queue(play = false, id = null) {
 }
 function playOutput() {
   unlock();
+  if (mainPending) {
+    playWhenReady = true;
+    status('音声を生成中です。完了後に再生します。');
+    return;
+  }
   if (!allResult) {
     queue(true);
     return;
@@ -562,7 +578,8 @@ function minis() {
 function summary(n, spec) {
   if (!spec) return '開いて編集';
   const v = n.values;
-  if (n.type === 'phrase') return v.pattern;
+  if (n.type === 'chart') return v.chart;
+  if (n.type === 'phrase' || n.type === 'part') return v.pattern;
   if (n.type === 'mix') return Object.keys(n.inputs).length + ' 入力';
   if (n.type === 'osc') return spec.fields.wave.options[v.wave] + '  ' + v.start + ' → ' + v.end;
   if (n.type === 'weapon')
@@ -595,12 +612,22 @@ function draw() {
       caption = el('span', name(n));
     top.append(caption);
     c.tabIndex = 0;
-    if (spec && ['audio', 'notes'].includes(spec.output)) {
+    const exits = spec
+      ? []
+      : [
+          ...new Set(
+            view.edges
+              .filter((e) => e.from === n.id && nodeTypes[view.items.get(e.source).type].output === 'audio')
+              .map((e) => e.source),
+          ),
+        ];
+    const soloId = spec && ['audio', 'notes'].includes(spec.output) ? n.id : exits.length === 1 ? exits[0] : null;
+    if (soloId) {
       const solo = btn(
         '▶',
         () => {
           unlock();
-          queue(true, n.id);
+          queue(true, soloId);
         },
         'single',
       );
@@ -713,6 +740,20 @@ function inspect() {
     return;
   }
   box.append(el('p', spec.help));
+  if (n.type === 'part') {
+    box.append(
+      el(
+        'p',
+        {
+          melody: '0 が基準音。1～9 と a b c は音階の上の音です。上部の音階を使います。',
+          comp: 'x で和音、X で強く、o で弱く弾きます。',
+          drum: 'x は通常、X は強打、o は弱打です。音色は次の楽器ノードで選びます。',
+          bass: '0 は根音、2 は第3音、4 は第5音、7 はオクターブ、u は次の根音の半音下です。',
+          arp: '0 から順に、和音の低い音から番号を指定します。',
+        }[n.values.part],
+      ),
+    );
+  }
   const actions = el('div', '', 'actions');
   if (['notes', 'audio'].includes(spec.output)) {
     const solo = btn('▶ 単独試聴', () => {
@@ -790,7 +831,8 @@ function inspect() {
         continue;
       }
     } else row.append(el('span', f.label));
-    const control = el(f.options ? 'select' : 'input');
+    const multi = f.kind === 'bars' || f.kind === 'chart';
+    const control = el(multi ? 'textarea' : f.options ? 'select' : 'input');
     control.dataset.key = key;
     control.setAttribute('aria-label', f.label);
     if (f.kind === 'number') {
@@ -808,7 +850,12 @@ function inspect() {
       row.append(control);
       section.append(range);
     } else {
-      if (f.options) options(control, f.options, v);
+      if (multi) {
+        control.value = v;
+        control.maxLength = 544;
+        control.rows = f.kind === 'bars' ? 5 : 4;
+        control.spellcheck = false;
+      } else if (f.options) options(control, f.options, v);
       else {
         control.type = 'text';
         control.maxLength = 512;

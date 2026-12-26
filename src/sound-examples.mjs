@@ -2,6 +2,7 @@
 import { blankGraph, createNode, arrange } from './sound-graph.mjs';
 import { groupItems, groupView } from './sound-groups.mjs';
 
+import { addBandSongs } from './band-songs.mjs';
 export const examples = [];
 function example(id, category, title, hint, config, build) {
   const g = Object.assign(blankGraph(title), config);
@@ -28,6 +29,8 @@ function example(id, category, title, hint, config, build) {
   arrangeGroups(g);
   examples.push({ id, category, title, hint, graph: g });
 }
+
+addBandSongs(example);
 
 const hybrids = [
   ['鉄の木琴', 'staff', 'iron', 'pluck', 'pent', 116, '0 2 3 1 4 3 2 1', '0 3 2 0'],
@@ -411,8 +414,8 @@ export function arrangeGroups(g) {
   const { entries } = groupView(g),
     groups = entries.filter((n) => !n.type),
     others = entries.filter((n) => n.type);
-  if (others.length === 4 && others.some((n) => n.type === 'sequence') && groups.length >= 3) {
-    const col = ['sequence', 'mix', 'gain', 'output'];
+  if (others.length === 4 && others.some((n) => ['sequence', 'chart'].includes(n.type)) && groups.length >= 3) {
+    const col = [others.some((n) => n.type === 'chart') ? 'chart' : 'sequence', 'mix', 'gain', 'output'];
     if (others.every((n) => col.includes(n.type))) {
       groups.forEach((n, i) => {
         n.x = 224;

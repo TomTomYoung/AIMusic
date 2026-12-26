@@ -35,13 +35,23 @@ def run():
         p = browser.new_page(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
         errors = []
         p.on('pageerror', lambda e: errors.append(str(e)))
-        p.set_default_timeout(10000)
+        p.set_default_timeout(25000)
         p.goto(url)
         p.wait_for_selector('#wav:enabled')
-        assert p.locator('.item').count() == 48
+        assert p.locator('.item').count() == 60
         p.mouse.move(720, 450)
         p.evaluate('''() => { window.pathPoints=[[720,450]]
           document.addEventListener('pointermove',e=>pathPoints.push([e.clientX,e.clientY])) }''')
+        assert p.locator('#title').input_value() == '水曜だけの改札'
+        p.click('#play')
+        wait(p, "document.querySelector('#clock').textContent !== '0.00 s'")
+        print('P1',p.evaluate('pathPoints'))
+        p.click('#stop')
+        p.locator('.card[data-id=group3] .single').click()
+        wait(p, "document.querySelector('#source').textContent.includes('ベース')")
+        p.click('#stop')
+        p.mouse.move(720, 450)
+        p.evaluate('window.pathPoints=[[720,450]]')
         p.click('#filters button:text-is("戦闘 SE")')
         p.locator('.item[data-id="S1"] button').first.click()
         wait(p, "document.querySelector('#clock').textContent !== '0.00 s'")

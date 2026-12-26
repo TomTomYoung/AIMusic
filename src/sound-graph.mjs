@@ -1,5 +1,7 @@
 // Audio port of TomTomYoung/vector geometryNodes.js, kit.js and series.js.
 // A node has one typed result. Local values survive connecting and unplugging.
+import { makeChart, playPart, readChart, readBars } from './band-patterns.mjs';
+import { RECORDED_INSTRUMENTS } from './recorded-samples.mjs';
 import { indexGroups } from './sound-groups.mjs';
 import { engine } from './sound-dsp.mjs';
 import { PPQ, INSTRUMENTS, record } from './core.mjs';
@@ -260,11 +262,50 @@ export const nodeTypes = {
         (a, b) => a.start - b.start,
       ),
   ),
+  chart: notes(
+    'コード譜',
+    {
+      chart: { kind: 'chart', label: 'コード進行', value: 'Cmaj7 Am7 Dm7 G7' },
+      changes: num('1小節のコード数', 1, 1, 2),
+    },
+    'C4 を基準にコード名を空白で区切ります。例　Dm9 G7 Cmaj7 A7。上の基準音で全体を移調します。',
+    makeChart,
+  ),
+  part: notes(
+    'パート演奏',
+    {
+      notes: port('コード譜', 'notes'),
+      part: pick('役割', 'comp', {
+        melody: '主旋律',
+        comp: '和音',
+        arp: '分散和音',
+        bass: 'ベース',
+        drum: '打楽器',
+      }),
+      pattern: { kind: 'bars', label: '演奏パターン', value: '.x.x.x.x' },
+      octave,
+      velocity,
+      gate: num('音の長さ ×', 0.75, 0.06, 1, 0.01),
+      swing: num('スウィング', 0, 0, 0.48, 0.01),
+      loose: num('揺らぎ ±ms', 4, 0, 40),
+      strum: num('和音のずれ ms', 0, 0, 18),
+    },
+    '空白で小節を区切ります。1文字が1ステップ、. は休符、- は前の音を伸ばします。',
+    (p, c) => playPart(p, c, degree),
+  ),
   instrument: src(
     '楽器で演奏',
     {
       notes: noteIn,
-      instrument: pick('音色', 'pluck', names(Object.fromEntries(Object.entries(INSTRUMENTS).slice(0, 9)))),
+      instrument: pick(
+        '音色',
+        'pluck',
+        names(
+          Object.fromEntries(
+            Object.entries(INSTRUMENTS).filter(([id]) => !Object.hasOwn(RECORDED_INSTRUMENTS, id)),
+          ),
+        ),
+      ),
       volume,
       pan,
     },
@@ -408,6 +449,11 @@ function checkValue(f, v) {
     );
   if (f.kind === 'choice')
     assert(typeof v === 'string' && Object.hasOwn(f.options, v), '選択項目を確認してください。');
+  if (f.kind === 'chart' || f.kind === 'bars') {
+    assert(typeof v === 'string' && v.length <= 544, 'パターンを短くしてください。');
+    if (f.kind === 'chart') readChart(v);
+    else readBars(v);
+  }
   if (f.kind === 'list') {
     assert(typeof v === 'string' && v.length <= 512, '数列を短くしてください。');
     numbers(v);

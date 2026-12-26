@@ -6,7 +6,7 @@ import { examples } from '../src/sound-examples.mjs';
 import { encodeWAV, encodeMIDI } from '../src/audio.mjs';
 import { validateProject } from '../src/core.mjs';
 const get = (id) => structuredClone(examples.find((e) => e.id === id).graph);
-test('48 editable graphs cover every node, render finite stereo and retain playable score branches', () => {
+test('60 editable graphs cover every node, render finite stereo and retain playable score branches', () => {
   const seen = new Set(),
     types = new Set();
   for (const sample of examples) {
@@ -24,13 +24,13 @@ test('48 editable graphs cover every node, render finite stereo and retain playa
     const fingerprint = Buffer.from(wav.buffer, 44, Math.min(wav.byteLength - 44, 16000)).toString('base64');
     assert.ok(!seen.has(fingerprint + wav.length), sample.title);
     seen.add(fingerprint + wav.length);
-    assert.equal(!!project, /^[BH]/.test(sample.id));
+    assert.equal(!!project, /^[BHPRJ]/.test(sample.id));
     if (project) {
       validateProject(project);
       assert.equal(Buffer.from(encodeMIDI(project)).toString('ascii', 0, 4), 'MThd');
     }
   }
-  assert.equal(seen.size, 48);
+  assert.equal(seen.size, 60);
   assert.deepEqual([...types].sort(), Object.keys(nodeTypes).sort());
 });
 test('seed and JSON reproduce the same waveform, changing the seed varies noise', () => {
@@ -80,4 +80,48 @@ test('nested groups preserve wire identities and PCM', () => {
   assert.equal(groupView(both).entries.length, 3);
   assert.deepEqual(ungroup(both, both.groups[1].id), pair);
   assert.deepEqual(renderGraph(both).pcm, renderGraph(g).pcm);
+});
+
+test('genre scores have seven independently editable parts and exact bar-length loops', () => {
+  const songs = examples.filter((e) => /^[PRJ]/.test(e.id));
+  assert.equal(songs.length, 12);
+  for (const { graph } of songs) {
+    const chart = graph.nodes.find((n) => n.type === 'chart');
+    assert.equal(chart.values.chart.split(' ').length, graph.bars * chart.values.changes);
+    const parts = graph.nodes.filter((n) => n.type === 'part');
+    assert.equal(parts.length, 7);
+    for (const n of parts) {
+      assert.equal(n.inputs.notes, chart.id);
+      const bars = n.values.pattern.split(' ');
+      assert.equal(graph.bars % bars.length, 0);
+      for (const bar of bars) assert.ok([1, 2, 4].includes(bar.length / graph.beats));
+    }
+  }
+});
+test('chord changes, one drop, swing, and chromatic approaches land on the intended ticks', () => {
+  const context = { g: { root: 60, bars: 2, beats: 4, tempo: 120 }, random: () => 0.5 };
+  const chords = nodeTypes.chart.run({ chart: 'Dm9 G7 Cmaj7 A7', changes: 2 }, context);
+  const play = (part, pattern) =>
+    nodeTypes.part.run(
+      { notes: chords, part, pattern, swing: 1 / 3, loose: 0, strum: 0, gate: 0.8, velocity: 90, octave: 0 },
+      context,
+    );
+  assert.deepEqual(
+    play('bass', '0u0u').map((n) => n.pitch),
+    [38, 42, 43, 35, 36, 44, 45, 37],
+  );
+  assert.deepEqual(
+    play('drum', '....X...').map((n) => n.start),
+    [960, 2880],
+  );
+  assert.deepEqual(
+    play('drum', 'x.Xox.Xo')
+      .slice(0, 6)
+      .map((n) => n.start),
+    [0, 480, 800, 960, 1440, 1760],
+  );
+  assert.deepEqual([...new Set(play('comp', '.x.x.x.x').map((n) => n.start))].slice(0, 4), [320, 800, 1280, 1760]);
+  const g = get('P1');
+  g.nodes.find((n) => n.type === 'chart').values.chart = 'H9';
+  assert.throws(() => validateGraph(g), /コード記号/);
 });
