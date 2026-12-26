@@ -13,11 +13,15 @@ const fail=e=>status(`${e.code||'ERROR'}: ${e.message}`,true);
 const published = location.pathname.includes('/apps/AIMusic/');
 $('resources').hidden = published;
 $('published').hidden = !published;
-const study = studyFromURL(location.search);
+let nodeScore=null;
+if(new URLSearchParams(location.search).get('from')==='nodes'){
+  try{nodeScore=validateProject(JSON.parse(sessionStorage.getItem('aimusic.fromNodes')));}catch{}
+}
+const study = nodeScore || studyFromURL(location.search);
 let initial = study || compose(), storageError=null;
 if (study) {
   $('autosave').checked = false;
-  $('storageStatus').textContent = '聴き比べ用の曲です。保存中の曲を保護するため自動保存は停止中です。';
+  $('storageStatus').textContent = nodeScore?'ノードから開いた楽譜です。音響処理は含みません。自動保存は停止中です。':'聴き比べ用の曲です。保存中の曲を保護するため自動保存は停止中です。';
 } else
 try { const saved=localStorage.getItem(STORAGE);if(saved)initial=validateProject(JSON.parse(saved)); } catch(e){storageError=e;$('autosave').checked=false;}
 function cancelRender(){if(worker){worker.terminate();worker=null;pendingReject?.(new MusicError('RENDER_CANCELLED','音声生成を中止しました'));pendingReject=null;}}
@@ -358,5 +362,6 @@ bind('runJson',()=>{const raw=$('jsonConsole').value;if(raw.length>2000000)throw
 bind('saveJob',()=>save(JSON.stringify({format:'aimusic-job',version:1,project:agent.getProject(),batches:[],render:options()},null,2),`${stem()}.job.json`,'application/json'));
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});window.addEventListener('pagehide',()=>{stop();cancelRender();context?.close();});
 refresh();
-if(study)status('「雨あがり」強さ '+study.tracks[0].notes[0].velocity+' · 試作用のため自動保存は停止中です。');
+if(nodeScore)status('ノードから演奏情報を開きました。自動保存は停止中です。');
+else if(study)status('「雨あがり」強さ '+study.tracks[0].notes[0].velocity+' · 試作用のため自動保存は停止中です。');
 else if(storageError)status('保存済みデータを読み込めませんでした。元データを保護するため自動保存を停止しています。',true);else status('準備できました。再生ボタンで曲を試聴できます。');

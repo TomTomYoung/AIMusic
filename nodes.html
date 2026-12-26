@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>サウンドノード | AIMusic</title>
+<link rel="stylesheet" href="./src/sound.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html" title="作曲室を開く" id="home"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M2 14v4m6-9v14M14 3v26M20 7v18m6-14v10m6-7v4"/></svg>AIMusic</a>
+  <span class="sub">Sound Nodes</span>
+  <button id="samples">作例 48</button>
+  <button id="play" class="main" title="最終出力を再生する（スペース）">▶ 再生</button><button id="stop" title="停止（スペース）">■ 停止</button>
+  <label class="vol">試聴音量<input type="range" id="monitor" min="0" max="1" value=".48" step=".01"></label>
+  <div class="spacer"></div>
+  <button id="new">新規</button><button id="load">開く</button><input id="file" type="file" accept=".json" hidden>
+  <button id="save">JSON 保存</button>
+  <button id="midi" disabled>MIDI ↓</button><button id="wav" disabled>WAV ↓</button>
+  <button id="more" aria-label="保存・読込ほか">•••</button>
+</header>
+<div class="workspace">
+  <aside id="library">
+    <div class="sideTitle"><b>サンプル</b><span id="total"></span><button class="close">閉じる</button></div>
+    <input id="search" type="search" placeholder="作例を検索" aria-label="作例を検索">
+    <div id="filters"></div>
+    <div id="list"></div>
+    <div class="asideFoot"><button id="resume">前回の編集を開く</button></div>
+  </aside>
+  <main>
+    <div class="song"><input id="title" maxlength="60" aria-label="作品名">
+      <label>BPM<input id="tempo" type="number" min="40" max="240"></label>
+      <label><input id="bars" type="number" min="1" max="16">小節</label>
+      <select id="beats" aria-label="拍子"><option value="4">4/4</option><option value="3">3/4</option></select>
+      <select id="root" aria-label="基準音"></select><select id="scale" aria-label="音階"></select>
+      <label><input type="checkbox" id="loop" title="小節の長さに合わせて余韻を先頭へ折り返す">ループ</label>
+    </div>
+    <div class="bar">
+      <button id="add">＋ ノード</button><button id="undo" title="元に戻す">↶</button><button id="redo" title="やり直す">↷</button>
+      <button id="group" title="Shift＋クリックで複数選択">まとめる</button><button id="flat">展開</button>
+      <div class="spacer"></div>
+      <label>シード<input id="seed" type="number" min="0" max="999999"></label><button id="dice" title="シードを変える">振り直す</button>
+    </div>
+    <div id="board" tabindex="0" aria-label="ノード編集領域">
+      <div id="world"><svg id="wires" width="1" height="1"></svg><div id="cards"></div></div>
+      <div id="legend"><span data-k="number">数値</span><span data-k="series">数列</span><span data-k="notes">音符</span><span data-k="audio">音声</span></div>
+      <div class="zoom"><button id="layout">整列</button><button id="minus" aria-label="縮小">−</button><button id="fit" title="全体表示">全体</button><button id="plus" aria-label="拡大">＋</button></div>
+      <button id="showInspector">選択を編集</button>
+      <div id="connect" hidden><span></span><button id="disconnect">外す</button><button id="cancel">取消</button></div>
+    </div>
+    <section id="monitorBar">
+      <div class="level"><b id="source">最終出力</b><span id="info"></span><span id="clock">0.00 s</span></div>
+      <div id="scope"><canvas id="wave" aria-label="試聴波形。押した位置から再生"></canvas><i id="head"></i></div>
+      <div class="level"><span id="status" role="status"></span><button id="roll" disabled>作曲室で編集 ↗</button></div>
+    </section>
+  </main>
+  <aside id="inspector">
+    <div class="sideTitle"><b>ノード設定</b><button class="close">閉じる</button></div>
+    <div id="controls"></div>
+    <div id="editFoot"><button id="copy">複製</button><button id="delete">削除</button></div>
+  </aside>
+</div>
+<dialog id="menu">
+  <div class="sideTitle"><b>ノードを追加</b><button class="close">閉じる</button></div>
+  <input id="find" type="search" placeholder="名前・機能で検索" aria-label="ノード検索">
+  <div id="choices"></div>
+</dialog>
+<dialog id="files"><div class="sideTitle"><b>ファイル</b><button class="close">閉じる</button></div><div id="mobileActions"></div></dialog>
+<script type="module" src="./src/sound-editor.mjs"></script>
+</body></html>
