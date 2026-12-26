@@ -139,3 +139,4 @@ footer { position:fixed; inset:auto 0 0; background:#101a26f7; border-top:1px so
   .view select { font-size:11px }
   .edit button,.tools a { font-size:12px; padding:4px }
 }
+header .soundLink{color:var(--mint)} @media(max-width:380px){header nav{gap:6px;font-size:11px} header .mark{display:none}}
