@@ -1,0 +1,29 @@
+{
+  "mouth-foley-bubble-pop": {
+    "frames": 8000,
+    "inputPeak": 0.05715,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9c49827fce95410b9f3b67e9907b1343d533adae93c6b236eb46d9d4728d35c1"
+  },
+  "water-short-bubble-gurgle": {
+    "frames": 46720,
+    "inputPeak": 0.437688,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1de425d09bf80df7ec5f386f1eeb89f662707052feba5d5d6b6d225900818d95"
+  },
+  "small-bubbles-fizz-loop": {
+    "frames": 174400,
+    "inputPeak": 0.195587,
+    "firstSample": 292,
+    "lastSample": 67,
+    "sourceBoundary": [
+      67,
+      292
+    ],
+    "wavSha256": "f90e601d42e9a343a9cc4a72094afcc84ff6f56dc0871ad01c5b5d4847256834"
+  }
+}

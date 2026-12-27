@@ -1,0 +1,50 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "mouth-foley-bubble-pop",
+      "source": "https://freesound.org/people/EugeneEverett/sounds/596476/",
+      "download": "https://cdn.freesound.org/previews/596/596476_10974703-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "d3694e94a4b0a12a6b37633a25c5a45617ddf5e636aae696715c395b96c5a391",
+      "mode": "once",
+      "startFrame": 14560,
+      "lengthFrames": 8000,
+      "edgeFrames": 448,
+      "gainDb": 11,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1760
+    },
+    {
+      "id": "water-short-bubble-gurgle",
+      "source": "https://freesound.org/people/SecureSubset/sounds/796093/",
+      "download": "https://cdn.freesound.org/previews/796/796093_16752880-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "1ad0c467e110bd8adedfed989fa9e3a8b24de9b55d91dfed6d1b7c8d66c67c5f",
+      "mode": "once",
+      "startFrame": 123520,
+      "lengthFrames": 46720,
+      "edgeFrames": 1312,
+      "gainDb": -1,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 4480
+    },
+    {
+      "id": "small-bubbles-fizz-loop",
+      "source": "https://freesound.org/people/GammaGool/sounds/860785/",
+      "download": "https://cdn.freesound.org/previews/860/860785_8908475-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "2253a90ac6c2560b61fb464afcea5d090996a3edc425fe767fe29a7f200d2a2b",
+      "mode": "loop",
+      "startFrame": 292480,
+      "lengthFrames": 174400,
+      "edgeFrames": 8000,
+      "gainDb": 2,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

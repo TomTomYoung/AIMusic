@@ -1,0 +1,90 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "e1-soft",
+      "source": "https://github.com/sfzinstruments/karoryfer.pastabass/blob/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/e2_vl1_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.pastabass/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/e2_vl1_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Karoryfer Pastabass original PCM WAV, 44100 Hz, mono",
+      "inputSha256": "15862d4ae8b70ea990424bdda4a38acd79c916eb35530bb2dd2582d734cd8b69",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 57600,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "e1-hard",
+      "source": "https://github.com/sfzinstruments/karoryfer.pastabass/blob/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/e2_vl3_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.pastabass/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/e2_vl3_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Karoryfer Pastabass original PCM WAV, 44100 Hz, mono",
+      "inputSha256": "db147ba8c72f407a3019b5facbea9e3591349c6ffa470a8bfe5e1be48fb8a403",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 57600,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "g1-soft",
+      "source": "https://github.com/sfzinstruments/karoryfer.pastabass/blob/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/g2_vl1_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.pastabass/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/g2_vl1_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Karoryfer Pastabass original PCM WAV, 44100 Hz, mono",
+      "inputSha256": "f07c246965c076aad5fc7907932e19daf5cc4182b90b1e89cdfd01c59ee28b7d",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 57600,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "g1-hard",
+      "source": "https://github.com/sfzinstruments/karoryfer.pastabass/blob/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/g2_vl3_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.pastabass/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/g2_vl3_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Karoryfer Pastabass original PCM WAV, 44100 Hz, mono",
+      "inputSha256": "830e5d00880263c4f36e1c79b12712d9f1faf43f1bbe8cdcaee4bb976a4b7919",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 57600,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "e2-soft",
+      "source": "https://github.com/sfzinstruments/karoryfer.pastabass/blob/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/e3_vl1_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.pastabass/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/e3_vl1_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Karoryfer Pastabass original PCM WAV, 44100 Hz, mono",
+      "inputSha256": "d64bd49ba6f151155e2d59c9edb8566b40a5ce266f7161255a3ce2ba752cd967",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 57600,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 5120
+    },
+    {
+      "id": "e2-hard",
+      "source": "https://github.com/sfzinstruments/karoryfer.pastabass/blob/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/e3_vl3_rr1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.pastabass/90135cd026db5d4fa0fe538240b4203f085f5244/samples/tagliatelle/e3_vl3_rr1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Karoryfer Pastabass original PCM WAV, 44100 Hz, mono",
+      "inputSha256": "1e595b8f81c9a8742009e159c407d2d98a2ac51e2796eec4621e0f318b7dfd33",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 57600,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 5120
+    }
+  ]
+}

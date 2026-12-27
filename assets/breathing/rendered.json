@@ -1,0 +1,34 @@
+{
+  "single-deep-breath": {
+    "frames": 86400,
+    "inputPeak": 0.954905,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "8ec1cf011dba6f25f9f5e17cfac5c33e4970345dc5c778220f1e85d4cbaba98b"
+  },
+  "running-breath-performed": {
+    "frames": 154880,
+    "inputPeak": 0.682262,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a3ebf2f7bfe13ff32bc1d22ba54a89f72d730b8efe2f8f1492cfbe12343739a6"
+  },
+  "rapid-heavy-breathing": {
+    "frames": 98880,
+    "inputPeak": 0.106101,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ee09fa03d8922af713172f4905b41c5878de0d1db6f25ad627b2af6a53f4fcac"
+  },
+  "push-up-effort-breath": {
+    "frames": 120320,
+    "inputPeak": 0.135707,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "13b92f9e7fe07c64232fb590961c7d420d1a12440e01da6c8dde00d9836a2754"
+  }
+}

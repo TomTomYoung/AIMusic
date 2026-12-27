@@ -1,0 +1,70 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "d4-soft",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_D4_v2_1.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_D4_v2_1.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Community Sample Library",
+      "inputFormat": "pcm_s16le 44100 Hz stereo",
+      "inputSha256": "b1cfe7ba1e981f1d39487d4be03876c7ed932dd0e299444b1550279ef9f08d05",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 128000,
+      "edgeFrames": 8,
+      "fadeOutFrames": 9600,
+      "gainDb": 3,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "d4-hard",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_D4_v4_2.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_D4_v4_2.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Community Sample Library",
+      "inputFormat": "pcm_s16le 44100 Hz stereo",
+      "inputSha256": "4b496c05b345b33241342726237218b9c466f958bce36d95a504da21396e1694",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 128000,
+      "edgeFrames": 8,
+      "fadeOutFrames": 9600,
+      "gainDb": 3,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "f4-soft",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_F4_v2_2.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_F4_v2_2.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Community Sample Library",
+      "inputFormat": "pcm_s16le 44100 Hz stereo",
+      "inputSha256": "ca9d6627163e6f638a4e353d13c9ef11ea5f355436ee4e04a55103cfb840e645",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 128000,
+      "edgeFrames": 8,
+      "fadeOutFrames": 9600,
+      "gainDb": 3,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "f4-hard",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_F4_v4_1.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_F4_v4_1.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Community Sample Library",
+      "inputFormat": "pcm_s16le 44100 Hz stereo",
+      "inputSha256": "e2b2e695b67d845ee23cf8cf9c47754906a1d884f892065765ee0a47cc2cd6ef",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 128000,
+      "edgeFrames": 8,
+      "fadeOutFrames": 9600,
+      "gainDb": 3,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

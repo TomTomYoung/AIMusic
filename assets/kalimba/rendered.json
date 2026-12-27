@@ -1,0 +1,34 @@
+{
+  "kalimba-kenya-csharp": {
+    "frames": 75200,
+    "inputPeak": 0.139704,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "4a08f9b08b0e76a0e08b27c157426cb050448f1e1dad4e7ba3de529bf744caf9"
+  },
+  "kalimba-tanzania-csharp": {
+    "frames": 75200,
+    "inputPeak": 0.518407,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "038d6f652852765d0a37867238a095c36af42a6d935a7c4f71e0a1e91f30cf3e"
+  },
+  "kalimba-kenya-dsharp": {
+    "frames": 50560,
+    "inputPeak": 0.198902,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e4695a42eab5d4f5c88c4ddfaf3085bc150285cfa0ff5bdcc32851cdef44a5de"
+  },
+  "kalimba-tanzania-dsharp": {
+    "frames": 50560,
+    "inputPeak": 0.621767,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0673393702e0244388e43abb56b7fd470b43d4e8c5ea4661db330dc4cf1265bd"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "yellowstone-rockfall",
+      "source": "https://www.nps.gov/subjects/sound/rockfall.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-RockslideYOSE.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "090c20e5496977cd627d2bfff45006ebcae7da246c3599abf56994c283cd0588",
+      "mode": "once",
+      "startFrame": 2560,
+      "lengthFrames": 311040,
+      "edgeFrames": 1280,
+      "gainDb": 18,
+      "fadeOutFrames": 3840
+    },
+    {
+      "id": "rain-and-rolling-thunder",
+      "source": "https://www.nps.gov/subjects/sound/sounds-thunder.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-Thunder.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "54d6a7fc85b5c7b0c65dd36ff3c5f398d698c37e733bfc98a234a6724c2d0a49",
+      "mode": "once",
+      "startFrame": 76800,
+      "lengthFrames": 316800,
+      "edgeFrames": 3200,
+      "gainDb": -3,
+      "fadeOutFrames": 20800
+    }
+  ]
+}

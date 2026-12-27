@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
+<title>音程の動きを聴き比べる | AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a>　<a href="./bells.html">鐘の実録試聴　</a><a href="./rise.html">上昇する元音</a>　<a href="./ambience.html">環境音素材</a>　<a href="./primitives.html">合成の元素材</a></nav></header>
+<main>
+<h1>音程の動きを聴き比べる</h1>
+<p>すべて合成の正弦波。音色・長さ（1.2秒）・平均音量・立ち上がりと消え方をそろえ、音程の動きだけを変えています。人工残響はありません。</p>
+<article><div><h2>高さ一定</h2><p>440 Hzを保つ比較用。</p></div><audio controls preload="none" aria-label="高さ一定" src="./assets/contours/fixed-reference.wav"></audio><a href="./assets/contours/fixed-reference.wav" download>WAV</a></article>
+<article><div><h2>下降</h2><p>660 Hzから330 Hzに滑らかに下がり、低いまま止まります。</p></div><audio controls preload="none" aria-label="下降" src="./assets/contours/falling.wav"></audio><a href="./assets/contours/falling.wav" download>WAV</a></article>
+<article><div><h2>落下して跳ね返る</h2><p>660 Hzから330 Hzに落ち、495 Hzへ短く跳ね返ります。</p></div><audio controls preload="none" aria-label="落下して跳ね返る" src="./assets/contours/fall-and-bounce.wav"></audio><a href="./assets/contours/fall-and-bounce.wav" download>WAV</a></article>
+<article><div><h2>二段上昇</h2><p>330 Hzから440 Hzへ。途中で足を止めてから660 Hzへ上がります。</p></div><audio controls preload="none" aria-label="二段上昇" src="./assets/contours/two-stage-rise.wav"></audio><a href="./assets/contours/two-stage-rise.wav" download>WAV</a></article>
+<article><div><h2>速くなる揺れ</h2><p>中心音の高さや揺れ幅はほぼ変えず、往復だけが次第に速くなります。</p></div><audio controls preload="none" aria-label="速くなる揺れ" src="./assets/contours/accelerating-wobble.wav"></audio><a href="./assets/contours/accelerating-wobble.wav" download>WAV</a></article>
+<p><a href="./assets/contours/recipes.json" download>周波数と時間の設定を保存</a></p>
+</main><script src="./src/bells-preview.js" defer></script>
+</body></html>

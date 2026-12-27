@@ -1,0 +1,90 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "parkbirds-poorwill",
+      "source": "https://www.nps.gov/subjects/sound/sounds-common-poorwill.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-CommonPoorwillGRBA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "e7bbdaa108b65932e973401eb4514ee4336492503ab0aacb17558fbc006d3b73",
+      "mode": "once",
+      "startFrame": 23680,
+      "lengthFrames": 37760,
+      "edgeFrames": 960,
+      "gainDb": -3,
+      "fadeOutFrames": 3840
+    },
+    {
+      "id": "parkbirds-hermit-thrush",
+      "source": "https://www.nps.gov/subjects/sound/sounds-hermit-thrush.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-HermitThrushYOSE.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "445b87461586e8c359a8379f4735d19552ac226a9410b332777bf9d16d76d062",
+      "mode": "once",
+      "startFrame": 19520,
+      "lengthFrames": 199360,
+      "edgeFrames": 1440,
+      "gainDb": 3,
+      "fadeOutFrames": 8640
+    },
+    {
+      "id": "parkbirds-osprey",
+      "source": "https://www.nps.gov/subjects/sound/sounds-osprey.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-OspreyGRTE.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "bf76643ef8f750a23357fce07a652f0f8d64748dcfbdd5f96677f70014a53306",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 112000,
+      "edgeFrames": 384,
+      "gainDb": 0,
+      "fadeOutFrames": 3200
+    },
+    {
+      "id": "parkbirds-ptarmigan",
+      "source": "https://www.nps.gov/subjects/sound/sounds-ptarmigan.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-PtarmaginDENA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "56301814711021f73bdd60a2818dd5592e9ca3d3dbe8e37236d7504ddedcdc43",
+      "mode": "once",
+      "startFrame": 10880,
+      "lengthFrames": 209920,
+      "edgeFrames": 1216,
+      "gainDb": -3,
+      "fadeOutFrames": 7360
+    },
+    {
+      "id": "parkbirds-sandhill-crane",
+      "source": "https://www.nps.gov/subjects/sound/sounds-sandhill-crane.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-SandhillCranesDENA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "1c230f2b1c7461d43b5d5eeef105305b0695d1f1c37f6c9afc69528feff89f03",
+      "mode": "once",
+      "startFrame": 640,
+      "lengthFrames": 199360,
+      "edgeFrames": 736,
+      "gainDb": 8,
+      "fadeOutFrames": 8640
+    },
+    {
+      "id": "parkbirds-western-gull",
+      "source": "https://www.nps.gov/subjects/sound/sounds-western-gull.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/audiovideo/588a7add-3839-4eb9-86f1-66cfd867224a.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "2111fef320305ea601338b7ee2e0b9641af9d87c3ec258869f03be12c5fd51f2",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 148480,
+      "edgeFrames": 384,
+      "gainDb": -3,
+      "fadeOutFrames": 3840
+    }
+  ]
+}

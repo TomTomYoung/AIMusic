@@ -1,0 +1,20 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "pub-crowd-loop",
+      "source": "https://freesound.org/people/wjb_88/sounds/828867/",
+      "download": "https://cdn.freesound.org/previews/828/828867_16550613-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "wjb_88",
+      "inputFormat": "mp3 44100 Hz mono",
+      "inputSha256": "ac6a8f384e85e55de1a22392918cadc983e36440a6fe87b8de0b578530fecc6e",
+      "mode": "loop",
+      "startFrame": 448000,
+      "lengthFrames": 192000,
+      "edgeFrames": 19200,
+      "gainDb": 5
+    }
+  ]
+}

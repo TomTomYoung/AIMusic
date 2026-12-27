@@ -1,0 +1,26 @@
+{
+  "glacier-bay-orcas": {
+    "frames": 248320,
+    "inputPeak": 0.288244,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f5d40d761919d0829803c498a93119c28c96b631733960b7ac6d02ae3e7caf13"
+  },
+  "glacier-bay-humpback": {
+    "frames": 236800,
+    "inputPeak": 0.989431,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "293d77bb52e63c0ea94bf1f6312ebcb60bec2c01fb2137cf4db9619a0badf64e"
+  },
+  "spotted-bat-call": {
+    "frames": 215360,
+    "inputPeak": 0.95952,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ab2a4b050429a3f4cd637d7b50479dfcda0e52e14bd6c621df82a9b3bbbe8f3c"
+  }
+}

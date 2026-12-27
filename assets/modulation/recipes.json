@@ -1,0 +1,15 @@
+{
+  "model":"aimusic-dry-modulation/1",
+  "sampleRate":32000,
+  "carrier":440,
+  "modulator":173,
+  "seconds":1.2,
+  "rms":0.11,
+  "clips":[
+    {"id":"carrier-sine","type":"sine","label":"正弦波","description":"440 Hzの搬送波だけ。比べるための基準です。"},
+    {"id":"fm-shallow","type":"pm","depth":0.45,"label":"FM・浅め","description":"173 Hzで位相を振り、440 Hzの近くに側帯波を加えます。"},
+    {"id":"fm-deep","type":"pm","depth":1.5,"label":"FM・深め","description":"同じ2周波数で位相の振れ幅だけを増やし、遠い側帯波も強くします。"},
+    {"id":"ring-bipolar","type":"ring","label":"リング変調","description":"二つの正弦波をそのまま掛け合わせ、差の267 Hzと和の613 Hzを残します。"},
+    {"id":"am-with-carrier","type":"am","depth":1,"label":"AM・搬送波あり","description":"267 Hzと613 Hzが出ますが、リング変調と違って440 Hzの搬送波も残ります。"}
+  ]
+}

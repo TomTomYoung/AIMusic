@@ -1,0 +1,12 @@
+{
+  "gel-release-early": {
+    "frames": 52800,
+    "peakPcm": 12641,
+    "wavSha256": "7ede0c1cc99ca0daa62970cfd15e94113a4b9f0acfa0f326ccbc198c44752ae6"
+  },
+  "gel-release-late": {
+    "frames": 52800,
+    "peakPcm": 12641,
+    "wavSha256": "4351cffa6906ee871ed2f76a8682ba8a5f7cf2813b2cbc0468304552e55da8a3"
+  }
+}

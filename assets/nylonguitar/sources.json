@@ -1,0 +1,90 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "nylon-e2",
+      "source": "https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/E2.flac",
+      "download": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/E2.flac",
+      "license": "CC0-1.0",
+      "inputFormat": "Original FreePats FLAC, 44100 Hz, mono",
+      "inputSha256": "18ce73f4243991132901b47efe3affa155c1b934d838cf02a29df5c62c8706a8",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 156800,
+      "edgeFrames": 32,
+      "gainDb": -4,
+      "fadeOutFrames": 8960
+    },
+    {
+      "id": "nylon-a2",
+      "source": "https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/A2.flac",
+      "download": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/A2.flac",
+      "license": "CC0-1.0",
+      "inputFormat": "Original FreePats FLAC, 44100 Hz, mono",
+      "inputSha256": "692be630714f59824b612502034b53e9c376374386cb255b81a0bd3c4cdcdd92",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 166400,
+      "edgeFrames": 32,
+      "gainDb": -4,
+      "fadeOutFrames": 8960
+    },
+    {
+      "id": "nylon-d3",
+      "source": "https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/D3.flac",
+      "download": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/D3.flac",
+      "license": "CC0-1.0",
+      "inputFormat": "Original FreePats FLAC, 44100 Hz, mono",
+      "inputSha256": "c4c08268b1147446afcd7c872355aa71d03822c12fb1b56c7f275617ab2b01a1",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 143360,
+      "edgeFrames": 32,
+      "gainDb": -4,
+      "fadeOutFrames": 8960
+    },
+    {
+      "id": "nylon-g3",
+      "source": "https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/G3.flac",
+      "download": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/G3.flac",
+      "license": "CC0-1.0",
+      "inputFormat": "Original FreePats FLAC, 44100 Hz, mono",
+      "inputSha256": "d4f3277f48067a3b7e1818b34d08eeec66d727101c744554632397aeb7dd844d",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 141440,
+      "edgeFrames": 32,
+      "gainDb": -4,
+      "fadeOutFrames": 8960
+    },
+    {
+      "id": "nylon-b3",
+      "source": "https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/B3.flac",
+      "download": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/B3.flac",
+      "license": "CC0-1.0",
+      "inputFormat": "Original FreePats FLAC, 44100 Hz, mono",
+      "inputSha256": "eb1c29a7ab345357ef5f783c581adc6a0e3c8164b712c723c1716b906567306a",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 70400,
+      "edgeFrames": 32,
+      "gainDb": -4,
+      "fadeOutFrames": 8960
+    },
+    {
+      "id": "nylon-e4",
+      "source": "https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/E4.flac",
+      "download": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/E4.flac",
+      "license": "CC0-1.0",
+      "inputFormat": "Original FreePats FLAC, 44100 Hz, mono",
+      "inputSha256": "b8882fbba2b6a9d0cbae02867be4273aa8f0fddd00bc6f3d993dff6c77997246",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 117440,
+      "edgeFrames": 32,
+      "gainDb": -4,
+      "fadeOutFrames": 8960
+    }
+  ]
+}

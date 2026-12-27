@@ -1,4 +1,5 @@
 /** Versioned score model. Pure, detached, atomic and independent of audio/DOM. */
+import {bandVoices} from './band-voices.mjs';
 import {RECORDED_INSTRUMENTS} from './recorded-samples.mjs';
 export const VERSION = '0.1.0';
 export const PPQ = 480;
@@ -10,6 +11,7 @@ export const INSTRUMENTS = Object.freeze({
   pad: { name: 'パッド', midi: 89 }, bass: { name: 'ベース', midi: 38 },
   kick: { name: 'キック', drum: 36 }, snare: { name: 'スネア', drum: 38 },
   hat: { name: 'ハイハット', drum: 42 },
+  ...Object.fromEntries(Object.entries(bandVoices).map(([id,{release,...preset}])=>[id,preset])),
   ...Object.fromEntries(Object.entries(RECORDED_INSTRUMENTS).map(([id,{takes,...preset}])=>[id,preset]))
 });
 export class MusicError extends Error {

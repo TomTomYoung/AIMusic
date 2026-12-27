@@ -1,0 +1,64 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "music-box-e5",
+      "source": "https://freesound.org/people/folkman/sounds/70184/",
+      "download": "https://cdn.freesound.org/previews/70/70184_1022894-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "780ea3d17b7036cdce17603510f0d02a35fa602dfd68dd19199a6bd7b5ecdbe0",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 89600,
+      "edgeFrames": 48,
+      "gainDb": 12,
+      "fadeOutFrames": 7040
+    },
+    {
+      "id": "music-box-d5",
+      "source": "https://freesound.org/people/folkman/sounds/70181/",
+      "download": "https://cdn.freesound.org/previews/70/70181_1022894-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, mono",
+      "inputSha256": "ff2e47af9d659b9b2e388b7f4914678ef92563bc132c1f6a056613174f2e3d4a",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 89600,
+      "edgeFrames": 48,
+      "gainDb": 12,
+      "fadeOutFrames": 8000
+    },
+    {
+      "id": "celesta-e4-soft",
+      "source": "https://freesound.org/people/stamperadam/sounds/96051/",
+      "download": "https://cdn.freesound.org/previews/96/96051_599669-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "9b6329a9c2ac234f0b5bcefd73259c44e62d0acec685d57d20493d54fa8548aa",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 185600,
+      "edgeFrames": 48,
+      "gainDb": 6,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 10240
+    },
+    {
+      "id": "music-box-comb-sweep",
+      "source": "https://freesound.org/people/Sailor55/sounds/817354/",
+      "download": "https://cdn.freesound.org/previews/817/817354_529600-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "c119558ae002d9553ad197dab472fab617d6b19f47702916192cb7ad0cce98e1",
+      "mode": "once",
+      "startFrame": 14400,
+      "lengthFrames": 164800,
+      "edgeFrames": 800,
+      "gainDb": -1,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 10240
+    }
+  ]
+}

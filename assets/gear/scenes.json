@@ -1,0 +1,58 @@
+{"model":"aimusic-gear-scenes/1","sampleRate":32000,
+"extras":{
+  "bottle-cork": [
+    "props",
+    "瓶のコルク"
+  ],
+  "latch-click": [
+    "props",
+    "ラッチ"
+  ],
+  "light-chain": [
+    "props",
+    "細い鎖"
+  ],
+  "flint-strike": [
+    "props",
+    "火打石の一打"
+  ],
+  "single-splash": [
+    "props",
+    "飛沫"
+  ],
+  "match-extinguish": [
+    "props",
+    "マッチの消火"
+  ],
+  "wick-crackle-loop": [
+    "ambience",
+    "木芯ろうそく"
+  ],
+  "cave-drip-loop": [
+    "ambience",
+    "洞窟の水滴"
+  ]
+},
+"scenes":[
+  {"id": "torch-wet", "name": "松明が水で消える", "detail": "木芯ろうそくの炎に飛沫が当たり、マッチの消火音を経て洞窟の水滴だけが残ります。", "layers": [{"source": "cave-drip-loop", "delayMs": 0, "gain": 0.51, "startMs": 0, "durationMs": 4700, "fadeInMs": 85, "fadeOutMs": 220}, {"source": "wick-crackle-loop", "delayMs": 0, "gain": 0.82, "startMs": 250, "durationMs": 1690, "fadeInMs": 68, "fadeOutMs": 330}, {"source": "single-splash", "delayMs": 1300, "gain": 0.91}, {"source": "match-extinguish", "delayMs": 1460, "gain": 0.85, "startMs": 40, "durationMs": 1400, "fadeInMs": 25, "fadeOutMs": 580}]},
+  {"id": "torch-dry", "name": "燃料が尽きる", "detail": "炎がゆっくり衰え、水滴だけが残ります。水で消えたときと同じ洞窟です。", "layers": [{"source": "cave-drip-loop", "delayMs": 0, "gain": 0.51, "startMs": 0, "durationMs": 4700, "fadeInMs": 85, "fadeOutMs": 220}, {"source": "wick-crackle-loop", "delayMs": 0, "gain": 0.82, "startMs": 250, "durationMs": 2860, "fadeInMs": 68, "fadeOutMs": 1730}]},
+  {"id": "torch-relight", "name": "再点灯", "detail": "洞窟で火打石を鳴らし、少し遅れて火が移ります。炎の素材は木芯ろうそくです。", "layers": [{"source": "cave-drip-loop", "delayMs": 0, "gain": 0.51, "startMs": 0, "durationMs": 4700, "fadeInMs": 85, "fadeOutMs": 220}, {"source": "flint-strike", "delayMs": 650, "gain": 0.86}, {"source": "wick-crackle-loop", "delayMs": 882, "gain": 0.95, "startMs": 45, "durationMs": 3818, "fadeInMs": 266, "fadeOutMs": 220}]},
+  {"id": "torch-damp", "name": "湿って点かない", "detail": "火打石を二度鳴らします。炎は加わりません。", "layers": [{"source": "cave-drip-loop", "delayMs": 0, "gain": 0.51, "startMs": 0, "durationMs": 3460, "fadeInMs": 85, "fadeOutMs": 220}, {"source": "flint-strike", "delayMs": 650, "gain": 0.86}, {"source": "flint-strike", "delayMs": 1510, "gain": 0.68}]},
+  {"id": "potion-pour", "name": "薬瓶から注ぐ", "detail": "瓶を傾ける音を蛇口の水流と組み合わせた作例です。", "layers": [{"source": "bottle-cork", "delayMs": 0, "gain": 0.66}, {"source": "bottle-shake-a", "delayMs": 385, "gain": 0.45}, {"source": "water-stream", "delayMs": 493, "gain": 0.63, "startMs": 20, "durationMs": 920, "fadeInMs": 80, "fadeOutMs": 190}, {"source": "bottle-shake-b", "delayMs": 1150, "gain": 0.48}, {"source": "glass-clink", "delayMs": 1600, "gain": 0.45}]},
+  {"id": "potion-drink", "name": "薬を飲む", "detail": "栓を抜いたあと、液体が返る音と飲み込む音を続けます。", "layers": [{"source": "bottle-cork", "delayMs": 0, "gain": 0.69}, {"source": "bottle-shake-b", "delayMs": 370, "gain": 0.61}, {"source": "swallow-a", "delayMs": 630, "gain": 0.66}, {"source": "swallow-b", "delayMs": 1010, "gain": 0.58}]},
+  {"id": "bandage", "name": "包帯を巻く", "detail": "布を引き、二度巻いて端を押さえる動作を布の音から作りました。", "layers": [{"source": "cloth-pull", "delayMs": 0, "gain": 0.62}, {"source": "cloth-wrap", "delayMs": 432, "gain": 0.88}, {"source": "cloth-short", "delayMs": 764, "gain": 0.76}, {"source": "cloth-fold", "delayMs": 1130, "gain": 0.56}]},
+  {"id": "bag-open", "name": "革鞄を開ける", "detail": "革小物と布ベルト、布の音で留め具をほどく動作を作りました。", "layers": [{"source": "leather-lift", "delayMs": 0, "gain": 0.77}, {"source": "strap-loose", "delayMs": 143, "gain": 0.7}, {"source": "cloth-wrap", "delayMs": 566, "gain": 0.6}]},
+  {"id": "bag-close", "name": "革鞄を閉じる", "detail": "革が落ちてからベルトを締める動作です。", "layers": [{"source": "cloth-fold", "delayMs": 0, "gain": 0.6}, {"source": "leather-drop", "delayMs": 212, "gain": 0.79}, {"source": "strap-tight", "delayMs": 396, "gain": 0.66}]},
+  {"id": "coin-pouch", "name": "硬貨の小袋を置く", "detail": "革の落下後に硬貨が動いて収まります。", "layers": [{"source": "leather-drop", "delayMs": 0, "gain": 0.84}, {"source": "coins-handle", "delayMs": 49, "gain": 0.54}, {"source": "coins-take", "delayMs": 147, "gain": 0.23, "startMs": 15, "durationMs": 468, "fadeInMs": 5, "fadeOutMs": 105}]},
+  {"id": "chest-open", "name": "宝箱を開ける", "detail": "解錠、留め具、蝶番の順に鳴らします。", "layers": [{"source": "door-unlock", "delayMs": 0, "gain": 0.62}, {"source": "latch-click", "delayMs": 365, "gain": 0.54}, {"source": "hinge-open", "delayMs": 443, "gain": 0.71}]},
+  {"id": "chest-shut", "name": "宝箱を閉める", "detail": "蓋のきしみ、木の閉止音、留め具の順です。", "layers": [{"source": "hinge-close", "delayMs": 0, "gain": 0.85}, {"source": "wood-close", "delayMs": 690, "gain": 0.82}, {"source": "latch-click", "delayMs": 807, "gain": 0.65}]},
+  {"id": "wrong-key", "name": "鍵が合わない", "detail": "鍵を触り、錠が止まって取っ手が空振りします。", "layers": [{"source": "key-take", "delayMs": 0, "gain": 0.54}, {"source": "lock-fiddle", "delayMs": 223, "gain": 0.64, "startMs": 0, "durationMs": 610, "fadeInMs": 4, "fadeOutMs": 65}, {"source": "handle-rattle", "delayMs": 874, "gain": 0.76}]},
+  {"id": "wood-open", "name": "木戸を開く", "detail": "ラッチときしみのあとに戸が動きます。", "layers": [{"source": "latch-click", "delayMs": 0, "gain": 0.58}, {"source": "hinge-open", "delayMs": 145, "gain": 0.63}, {"source": "door-open-plain", "delayMs": 252, "gain": 0.6}]},
+  {"id": "wood-shut", "name": "木戸を閉める", "detail": "きしみの最後に木戸が当たって金具が戻ります。", "layers": [{"source": "hinge-close", "delayMs": 0, "gain": 0.86}, {"source": "wood-close", "delayMs": 720, "gain": 0.74}, {"source": "latch-click", "delayMs": 800, "gain": 0.36}]},
+  {"id": "iron-open", "name": "鉄扉を開く", "detail": "金具の解放音と金属の擦れ、鎖を重ねています。", "layers": [{"source": "metal-open", "delayMs": 0, "gain": 0.71}, {"source": "metal-grind", "delayMs": 222, "gain": 0.5, "startMs": 0, "durationMs": 930, "fadeInMs": 128, "fadeOutMs": 178}, {"source": "light-chain", "delayMs": 437, "gain": 0.45, "startMs": 220, "durationMs": 1210, "fadeInMs": 55, "fadeOutMs": 205}]},
+  {"id": "iron-shut", "name": "鉄扉を閉める", "detail": "重い擦れが止まる瞬間に扉と留め具が当たります。", "layers": [{"source": "metal-grind", "delayMs": 0, "gain": 0.48, "startMs": 317, "durationMs": 805, "fadeInMs": 75, "fadeOutMs": 126}, {"source": "metal-slam", "delayMs": 757, "gain": 0.85}, {"source": "metal-close", "delayMs": 889, "gain": 0.52}]},
+  {"id": "lever-arm", "name": "レバーで機構を準備", "detail": "小さなきしみに続き、ばねが張って留まる作例です。", "layers": [{"source": "lever-set", "delayMs": 0, "gain": 0.67}, {"source": "mechanism-a", "delayMs": 160, "gain": 0.58}, {"source": "spring-b", "delayMs": 488, "gain": 0.42}, {"source": "clunk", "delayMs": 642, "gain": 0.71}]},
+  {"id": "mechanism-trip", "name": "踏み板が作動", "detail": "板の着地音に、ばねの解放と重い機構の作動音を重ねます。", "layers": [{"source": "wood-close", "delayMs": 0, "gain": 0.58}, {"source": "spring-a", "delayMs": 70, "gain": 0.65}, {"source": "mechanism-b", "delayMs": 152, "gain": 0.58}, {"source": "clank", "delayMs": 452, "gain": 0.81}]},
+  {"id": "lever-jam", "name": "機構が引っ掛かる", "detail": "機構が一度止まり、がたつく音が残ります。", "layers": [{"source": "lever-set", "delayMs": 0, "gain": 0.67}, {"source": "mechanism-a", "delayMs": 160, "gain": 0.58, "startMs": 0, "durationMs": 296, "fadeInMs": 4, "fadeOutMs": 19}, {"source": "metal-close", "delayMs": 432, "gain": 0.41}, {"source": "rattle", "delayMs": 484, "gain": 0.8}]},
+  {"id": "lever-safe", "name": "レバーを戻して解除", "detail": "軽いクリックとばねの戻りで終わります。", "layers": [{"source": "lever-back", "delayMs": 0, "gain": 0.69}, {"source": "spring-b", "delayMs": 298, "gain": 0.31}, {"source": "clunk", "delayMs": 489, "gain": 0.51}]}
+]}

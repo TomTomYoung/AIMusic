@@ -1,0 +1,34 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "wintergrounds-rotary-snowplow",
+      "source": "https://www.nps.gov/subjects/sound/sounds-snowplow.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-RotarySnowPlow.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "d86ea031d4ea439ef0dc408258d542de01f8b640cd5caaa8d72c4de014af63c8",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 190720,
+      "edgeFrames": 3520,
+      "gainDb": 6,
+      "fadeOutFrames": 7360
+    },
+    {
+      "id": "wintergrounds-snowmobile-growing",
+      "source": "https://www.nps.gov/subjects/sound/sounds-snowmobile.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-Snowmobile.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "b5fbfbcf0fd94a4821cf5cbe1897bbeeec248a92f40a6b11ba2974e46d70a3dd",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 250880,
+      "edgeFrames": 1920,
+      "gainDb": -2,
+      "fadeOutFrames": 7040
+    }
+  ]
+}

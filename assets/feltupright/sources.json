@@ -1,0 +1,90 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "felt-c3-vel01",
+      "source": "https://github.com/facebookincubator/Meta-open-sound/blob/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel01_C3_01.ogg",
+      "download": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel01_C3_01.ogg",
+      "license": "CC0-1.0",
+      "inputFormat": "Official Meta Piano Opus OGG preview, rendered as WAV, 48000 Hz, mono",
+      "inputSha256": "b1f925572614bbe494e5a82ca75abd04fdee256c92d58619544dd86fe1cee479",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 264000,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 10240
+    },
+    {
+      "id": "felt-c3-vel04",
+      "source": "https://github.com/facebookincubator/Meta-open-sound/blob/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel04_C3_01.ogg",
+      "download": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel04_C3_01.ogg",
+      "license": "CC0-1.0",
+      "inputFormat": "Official Meta Piano Opus OGG preview, rendered as WAV, 48000 Hz, mono",
+      "inputSha256": "41072f0e7a4cf4f53511fc0241e2918fb334a37f9b04d88b7551ff042eed9f04",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 264000,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 10240
+    },
+    {
+      "id": "felt-c4-vel01",
+      "source": "https://github.com/facebookincubator/Meta-open-sound/blob/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel01_C4_01.ogg",
+      "download": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel01_C4_01.ogg",
+      "license": "CC0-1.0",
+      "inputFormat": "Official Meta Piano Opus OGG preview, rendered as WAV, 48000 Hz, mono",
+      "inputSha256": "8af4661a8396e8bb2247f576d3b201e34f68f0289268c28b70018c607178d8be",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 207040,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 10240
+    },
+    {
+      "id": "felt-c4-vel04",
+      "source": "https://github.com/facebookincubator/Meta-open-sound/blob/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel04_C4_01.ogg",
+      "download": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel04_C4_01.ogg",
+      "license": "CC0-1.0",
+      "inputFormat": "Official Meta Piano Opus OGG preview, rendered as WAV, 48000 Hz, mono",
+      "inputSha256": "c2d55b0b915454c342f82fd0c86b903615f0c14626a745b71df4ab7167813c8a",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 207040,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 10240
+    },
+    {
+      "id": "felt-c6-vel01",
+      "source": "https://github.com/facebookincubator/Meta-open-sound/blob/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel01_C6_01.ogg",
+      "download": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel01_C6_01.ogg",
+      "license": "CC0-1.0",
+      "inputFormat": "Official Meta Piano Opus OGG preview, rendered as WAV, 48000 Hz, mono",
+      "inputSha256": "8ffc3d6fe1f24e6560ea2c00ccbd604a764eb8e8f9ecf903f7071b81e00b878f",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 131200,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 10240
+    },
+    {
+      "id": "felt-c6-vel04",
+      "source": "https://github.com/facebookincubator/Meta-open-sound/blob/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel04_C6_01.ogg",
+      "download": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/e2ff154845994fe4135becc4d5b857c19f172784/systems/instruments/meta-piano/ogg/INSPiano_Vel04_C6_01.ogg",
+      "license": "CC0-1.0",
+      "inputFormat": "Official Meta Piano Opus OGG preview, rendered as WAV, 48000 Hz, mono",
+      "inputSha256": "aae098c45dedf58d42b881be1841d03419ecba934e93bb076465ac1ed96cd31c",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 131200,
+      "edgeFrames": 32,
+      "gainDb": 0,
+      "fadeOutFrames": 10240
+    }
+  ]
+}

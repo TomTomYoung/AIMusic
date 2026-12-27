@@ -1,0 +1,64 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "car-interior-engine-start",
+      "source": "https://freesound.org/people/samararaine/sounds/187075/",
+      "download": "https://cdn.freesound.org/previews/187/187075_2421128-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "7a641c93b1ceac3dbfd3cad07ef75caa081933967bb3fd13148796346f60b437",
+      "mode": "once",
+      "startFrame": 16000,
+      "lengthFrames": 70720,
+      "edgeFrames": 1152,
+      "gainDb": 5,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5760
+    },
+    {
+      "id": "car-interior-idle-loop",
+      "source": "https://freesound.org/people/samararaine/sounds/187075/",
+      "download": "https://cdn.freesound.org/previews/187/187075_2421128-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "7a641c93b1ceac3dbfd3cad07ef75caa081933967bb3fd13148796346f60b437",
+      "mode": "loop",
+      "startFrame": 459520,
+      "lengthFrames": 167040,
+      "edgeFrames": 21440,
+      "gainDb": 5,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "car-interior-engine-off",
+      "source": "https://freesound.org/people/samararaine/sounds/187075/",
+      "download": "https://cdn.freesound.org/previews/187/187075_2421128-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "7a641c93b1ceac3dbfd3cad07ef75caa081933967bb3fd13148796346f60b437",
+      "mode": "once",
+      "startFrame": 737920,
+      "lengthFrames": 76800,
+      "edgeFrames": 5120,
+      "gainDb": 5,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 5760
+    },
+    {
+      "id": "car-slowing-to-stop",
+      "source": "https://freesound.org/people/craigsmith/sounds/481698/",
+      "download": "https://cdn.freesound.org/previews/481/481698_2524442-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "54666e093a7e3f261271fe4d9c844dee04cb4268c2e2fb4bbb258553f4bc9740",
+      "mode": "once",
+      "startFrame": 245120,
+      "lengthFrames": 126080,
+      "edgeFrames": 8640,
+      "gainDb": 3,
+      "fadeOutFrames": 9600
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "sheet-metal-flex-pop": {
+    "frames": 17280,
+    "inputPeak": 0.124545,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d29fe3b22575db784c129e5f7af78c14b17a4bd9bac13e16e9756af7277db2aa"
+  },
+  "sheet-metal-flex-ring": {
+    "frames": 28160,
+    "inputPeak": 0.496586,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "bde9809a0bf96fa5c4f5e838179b7434585300dccd761435cf5426432a171c43"
+  },
+  "plastic-container-lid-opens": {
+    "frames": 14080,
+    "inputPeak": 0.708344,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6ea3c027a357b9eeb135bb822afa84a6b9cab33528a0aba074673e2d7b85d39f"
+  },
+  "plastic-container-lid-closes": {
+    "frames": 17280,
+    "inputPeak": 0.838812,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6fd20b29f854f4e72edf1ce81d574e4a50dd6ee2cbf4e2e6650287adeeaa161e"
+  },
+  "concrete-piece-contacts-asphalt": {
+    "frames": 18240,
+    "inputPeak": 0.303259,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "2cb46c9b5100df49017df0512e7e0d290d194d154c473f5279b3597435476f14"
+  }
+}

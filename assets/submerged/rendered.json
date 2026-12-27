@@ -1,0 +1,37 @@
+{
+  "hydrophone-enters-water": {
+    "frames": 140160,
+    "inputPeak": 0.650228,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "91c18c7bb1ee35db8a3912395a5eaaec9a337b9c8212d99c8790cdb255e28a20"
+  },
+  "hydrophone-leaves-water": {
+    "frames": 137600,
+    "inputPeak": 0.462509,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "07aaed6ee2365d1cd0fb608764bcb99c116105af9f854b23064964752d9e5714"
+  },
+  "sea-waves-underwater-loop": {
+    "frames": 236800,
+    "inputPeak": 0.322634,
+    "firstSample": -407,
+    "lastSample": -399,
+    "sourceBoundary": [
+      -399,
+      -407
+    ],
+    "wavSha256": "50e2b4aff0e16db709b840563272c38aa8c99e41141819afef93e6f63f504f83"
+  },
+  "droplet-heard-from-underwater": {
+    "frames": 30080,
+    "inputPeak": 0.285201,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "fc27c5613431a5093a6d56da6f9b25cb819eacd7ee52a3f7e20fe6791d6475f8"
+  }
+}

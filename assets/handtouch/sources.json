@@ -1,0 +1,64 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "soft-palm-contact",
+      "source": "https://freesound.org/people/JelloApocalypse/sounds/802602/",
+      "download": "https://cdn.freesound.org/previews/802/802602_3501916-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "1f7c88eededc4a2ab1ac646b07658a0dc05b7ff2ae4c200c18bcfb32bad5672b",
+      "mode": "once",
+      "startFrame": 183360,
+      "lengthFrames": 16320,
+      "edgeFrames": 352,
+      "gainDb": 3,
+      "fadeOutFrames": 2496
+    },
+    {
+      "id": "hand-gliding-on-table",
+      "source": "https://freesound.org/people/theshuggie/sounds/371032/",
+      "download": "https://cdn.freesound.org/previews/371/371032_4541240-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "7ba30b85ca2efbeb92e70ccbf76b870daa63de6c9bfa02b3d38c8075f8852b93",
+      "mode": "once",
+      "startFrame": 30720,
+      "lengthFrames": 18880,
+      "edgeFrames": 704,
+      "gainDb": 18,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 2496
+    },
+    {
+      "id": "dry-palm-friction",
+      "source": "https://freesound.org/people/ManDaKi/sounds/843785/",
+      "download": "https://cdn.freesound.org/previews/843/843785_15096086-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "7696ff79af3854a40cb55e187edd93c3034fef27f9090fa6122af5d26b64334d",
+      "mode": "once",
+      "startFrame": 36800,
+      "lengthFrames": 52480,
+      "edgeFrames": 1376,
+      "gainDb": 5,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3392
+    },
+    {
+      "id": "arm-and-cloth-fall-foley",
+      "source": "https://freesound.org/people/LeoGuimaray99/sounds/584414/",
+      "download": "https://cdn.freesound.org/previews/584/584414_7308445-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "7d6c3117dfe804b3c62273abcc20bfdff26a533c0ce9c40e296b29a677f4e970",
+      "mode": "once",
+      "startFrame": 18240,
+      "lengthFrames": 21120,
+      "edgeFrames": 384,
+      "gainDb": 7,
+      "fadeOutFrames": 2208
+    }
+  ]
+}

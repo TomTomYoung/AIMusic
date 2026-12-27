@@ -1,0 +1,35 @@
+{
+  "market-fair-distant-hubbub-loop": {
+    "frames": 259200,
+    "inputPeak": 0.142212,
+    "firstSample": 416,
+    "lastSample": 415,
+    "sourceBoundary": [
+      415,
+      416
+    ],
+    "wavSha256": "b557b335f2b1519d66e83bc9afc8839276524e0a46f8bcb3d337860e29926b6f"
+  },
+  "balcony-distant-intersection-loop": {
+    "frames": 288000,
+    "inputPeak": 0.016113,
+    "firstSample": 635,
+    "lastSample": 637,
+    "sourceBoundary": [
+      637,
+      635
+    ],
+    "wavSha256": "3b2ac423352fa604fe23302143263467cc19b794f311bf802f96bc0ab2ea6d80"
+  },
+  "quiet-station-platform-floor-loop": {
+    "frames": 288000,
+    "inputPeak": 0.007484,
+    "firstSample": 8,
+    "lastSample": -75,
+    "sourceBoundary": [
+      -75,
+      8
+    ],
+    "wavSha256": "550ac248a944aa4903abb8dee9be6fa157eaf09523dd2d57a263fe3d9e7f39d2"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "log-cabin-stove-loop",
+      "source": "https://freesound.org/people/kyles/sounds/452516/",
+      "download": "https://cdn.freesound.org/previews/452/452516_612689-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "kyles",
+      "inputFormat": "mp3 48000 Hz stereo",
+      "inputSha256": "0fd497196989ddd4cd8a8fbf18dcd43e00cf30e7072a2d8e77b79ce90d159178",
+      "mode": "loop",
+      "startFrame": 1273600,
+      "lengthFrames": 192000,
+      "edgeFrames": 19200,
+      "gainDb": 7,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "roof-wind-loop",
+      "source": "https://freesound.org/people/xkeril/sounds/708746/",
+      "download": "https://cdn.freesound.org/previews/708/708746_13504080-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "xkeril",
+      "inputFormat": "mp3 48000 Hz stereo",
+      "inputSha256": "b89e8a8ddcdd837fe72715c7b872cf952cddeafa6ede94b8c729609c73353d18",
+      "mode": "loop",
+      "startFrame": 819200,
+      "lengthFrames": 192000,
+      "edgeFrames": 19200,
+      "gainDb": 7,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

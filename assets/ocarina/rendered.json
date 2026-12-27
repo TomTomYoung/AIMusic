@@ -1,0 +1,50 @@
+{
+  "ocarina-typical-steady": {
+    "frames": 195200,
+    "inputPeak": 0.15264,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3aca8eb612ced539ed070884893f76feb09b8ce7f9e55cd9e995ae22db7a9200"
+  },
+  "ocarina-typical-vibrato": {
+    "frames": 219200,
+    "inputPeak": 0.150589,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "dfe043d367db95c20d1fbb6940e750af932556a7719f37bba0d574be6cf174ae"
+  },
+  "ocarina-typical-release": {
+    "frames": 16320,
+    "inputPeak": 0.036259,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "4a38a602471150b4728d532addd1d548fd2ae1ce7d89f20478e9acccaeeae7f4"
+  },
+  "ocarina-typical-vibrato-release": {
+    "frames": 15360,
+    "inputPeak": 0.093325,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "03a6565fa97528d983b396c31db0f4323b25891914cb462557909bb3c7cbce57"
+  },
+  "ocarina-small-staccato": {
+    "frames": 8544,
+    "inputPeak": 0.094313,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0751e1bf74dfb010ad16cb339897e3f65066142919d9ee5302f510902ad22bd7"
+  },
+  "ocarina-small-sustain": {
+    "frames": 192000,
+    "inputPeak": 0.093036,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e5d39104abd120483dfc2264b4ce78cb070fc0091a3c2df91846794c3117f762"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "hydrophone-enters-water",
+      "source": "https://freesound.org/people/Sadiquecat/sounds/828904/",
+      "download": "https://cdn.freesound.org/previews/828/828904_5287430-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "b4bb1cf5b85c1f346f9d2d97ba43917a173c5480fe65587d5575850c59343fea",
+      "mode": "once",
+      "startFrame": 117120,
+      "lengthFrames": 140160,
+      "edgeFrames": 2560,
+      "gainDb": -1,
+      "fadeOutFrames": 4480
+    },
+    {
+      "id": "hydrophone-leaves-water",
+      "source": "https://freesound.org/people/Sadiquecat/sounds/828904/",
+      "download": "https://cdn.freesound.org/previews/828/828904_5287430-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "b4bb1cf5b85c1f346f9d2d97ba43917a173c5480fe65587d5575850c59343fea",
+      "mode": "once",
+      "startFrame": 541120,
+      "lengthFrames": 137600,
+      "edgeFrames": 2560,
+      "gainDb": -1,
+      "fadeOutFrames": 6400
+    },
+    {
+      "id": "sea-waves-underwater-loop",
+      "source": "https://freesound.org/people/felix.blume/sounds/705058/",
+      "download": "https://cdn.freesound.org/previews/705/705058_1661766-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "8e7ec5a27617122e0a2a262584fcc55713c59f1166bef2562a84c33730d04b73",
+      "mode": "loop",
+      "startFrame": 185600,
+      "lengthFrames": 236800,
+      "edgeFrames": 8640,
+      "gainDb": 5
+    },
+    {
+      "id": "droplet-heard-from-underwater",
+      "source": "https://freesound.org/people/Perplessio/sounds/129655/",
+      "download": "https://cdn.freesound.org/previews/129/129655_954159-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "f892dc24837d18286a45e1f389d673f3024c9694def98eaca05b12a6fce6ecd5",
+      "mode": "once",
+      "startFrame": 37760,
+      "lengthFrames": 30080,
+      "edgeFrames": 736,
+      "gainDb": 7,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3680
+    }
+  ]
+}
