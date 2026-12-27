@@ -1,0 +1,66 @@
+{
+  "recorderfamily-soprano-short": {
+    "frames": 16000,
+    "inputPeak": 0.010197,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6c8ab416599d923fb57191606e7027412a587d85b67ef9eb1622e18a7af592c6"
+  },
+  "recorderfamily-soprano-steady": {
+    "frames": 329600,
+    "inputPeak": 0.016284,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "31b831710ff1a958de098488155c7bdfe1d3ca7067d1d28d8c2475a4e2f01263"
+  },
+  "recorderfamily-tenor-short": {
+    "frames": 15360,
+    "inputPeak": 0.032448,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "10b2ff471cb5f178992d82931521bcf6f93e0a3fb5ea72520da6e83c1900c67d"
+  },
+  "recorderfamily-tenor-steady": {
+    "frames": 250560,
+    "inputPeak": 0.025254,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "28a5979b003859e7bd358007a8040f43db56cef2df189651f4deda36c9da13f3"
+  },
+  "recorderfamily-bass-short": {
+    "frames": 13760,
+    "inputPeak": 0.066259,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9452306f0b636a827c12aca119568ed6380fb0a78f879a47f4af9179a96ce382"
+  },
+  "recorderfamily-bass-steady": {
+    "frames": 211840,
+    "inputPeak": 0.059638,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d7398eccd7941e1351d5471bd11331b0d73d7bf7a25b1ca043b38118bee0fa63"
+  },
+  "recorderfamily-bass-low-short": {
+    "frames": 13120,
+    "inputPeak": 0.028748,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3e679032074dfad0b799319de422c8694e0e8debf69115d421afed9612179fd9"
+  },
+  "recorderfamily-bass-low-steady": {
+    "frames": 180800,
+    "inputPeak": 0.014613,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1f6a1560f51d1f199a32da55be24a491bf32eb2c9bdc740dff34d9c91be19393"
+  }
+}

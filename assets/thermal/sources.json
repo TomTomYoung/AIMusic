@@ -1,0 +1,48 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "paint-pots-mud-plops",
+      "source": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-fountainpaintpots.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-FountainPaintPot.mp3",
+      "license": "Public Domain (NPS Yellowstone Sound Library)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "2e43ade2392848a269bb05629742ccb8bf8d91503f51772215fa9f95ed7c7f33",
+      "mode": "once",
+      "startFrame": 329600,
+      "lengthFrames": 262400,
+      "edgeFrames": 2560,
+      "gainDb": -2,
+      "fadeOutFrames": 4480
+    },
+    {
+      "id": "norris-fumarole-steam-loop",
+      "source": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-fumaroles.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-NorrisPorcelainBasinFumerole.mp3",
+      "license": "Public Domain (NPS Yellowstone Sound Library)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, stereo",
+      "inputSha256": "23b3c8206423abe6c5a5007e85acca3a9cf3c1b619bd733e64f2fc039e5db7b5",
+      "mode": "loop",
+      "startFrame": 329600,
+      "lengthFrames": 256000,
+      "edgeFrames": 8000,
+      "gainDb": 0,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "dragons-mouth-steam-and-water",
+      "source": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-dragonsmouth.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-DragonsMouth.mp3",
+      "license": "Public Domain (NPS Yellowstone Sound Library)",
+      "inputFormat": "Original NPS gallery MP3, 48000 Hz, mono",
+      "inputSha256": "29589f6c45d563cb1aeb9e754a074b11b5852bbe12ef50ec07e6aa439cdb8744",
+      "mode": "once",
+      "startFrame": 822400,
+      "lengthFrames": 281600,
+      "edgeFrames": 2560,
+      "gainDb": 10,
+      "fadeOutFrames": 5760
+    }
+  ]
+}

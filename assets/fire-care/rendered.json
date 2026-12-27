@@ -1,0 +1,26 @@
+{
+  "flame-transfer-to-match": {
+    "frames": 18880,
+    "inputPeak": 0.290432,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9a7f85d398a2c08d5d4709417433731945bb330a04bb5f7acb1896981e4d0abd"
+  },
+  "firestarter-first-crackle": {
+    "frames": 64640,
+    "inputPeak": 0.043329,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a5e7bfc93dccc86365e52d0b84e7bd1488eb9d8d498ab73448b295e7bd2f4526"
+  },
+  "fire-extinguished-by-water-hiss": {
+    "frames": 76800,
+    "inputPeak": 0.20766,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "9bf0819c3efbc0ceae4ea3da117d85cc3d39b13b2bd207ee882f9bffcbeefdde"
+  }
+}

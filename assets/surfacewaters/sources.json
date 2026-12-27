@@ -1,0 +1,34 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "surfacewaters-olympic-surf-gulls",
+      "source": "https://www.nps.gov/subjects/sound/sounds-ocean.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-OceanOlympicNP.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 22050 Hz, mono",
+      "inputSha256": "372d12d439a03b5ca1e4eb87b0c7305e352f0a3492adecf99636cfc3813d92f4",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 209600,
+      "edgeFrames": 2112,
+      "gainDb": -2,
+      "fadeOutFrames": 4800
+    },
+    {
+      "id": "surfacewaters-muir-woods-stream-loop",
+      "source": "https://www.nps.gov/subjects/sound/sounds-stream.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-StreamMUWO.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 22050 Hz, stereo",
+      "inputSha256": "4d55ce7e299b7d2d9ab50aee2d28233f05662886cbb57e792aa210d39dd73744",
+      "mode": "loop",
+      "startFrame": 16640,
+      "lengthFrames": 57600,
+      "edgeFrames": 4640,
+      "gainDb": -3,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

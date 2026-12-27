@@ -1,0 +1,50 @@
+{
+  "parkbirds-poorwill": {
+    "frames": 37760,
+    "inputPeak": 0.955608,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "19c2e35ac880096050e8127a07b0131e382e3a4333b03af757155ec959adf12c"
+  },
+  "parkbirds-hermit-thrush": {
+    "frames": 199360,
+    "inputPeak": 0.361572,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b66c06a2949d4343f44a4c12cb26d73498eec1a7ddec39127348c12c3f72e602"
+  },
+  "parkbirds-osprey": {
+    "frames": 112000,
+    "inputPeak": 0.535205,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "dec967fe507c9cf8d70272f83584a71bd0d2340a2e64bf3175660d8528fb32ac"
+  },
+  "parkbirds-ptarmigan": {
+    "frames": 209920,
+    "inputPeak": 0.99171,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "558f8736e613e32cf51d869be9e858cce00db185ce68ecfb8c39781e73168bad"
+  },
+  "parkbirds-sandhill-crane": {
+    "frames": 199360,
+    "inputPeak": 0.205223,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "c92cdb7bac3c9508e30ac19338d5b2eb6d3e65429654b18c0a7585d4b88b4f8d"
+  },
+  "parkbirds-western-gull": {
+    "frames": 148480,
+    "inputPeak": 0.990234,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "bc58256d17795aa335efb8095d64b1582d77b510d046c7c8205c880aa2e5970d"
+  }
+}

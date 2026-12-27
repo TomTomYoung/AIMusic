@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
+<title>機械室の試聴 | AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a>　<a href="./rise.html">上昇音・打音素材</a>　<a href="./footsteps.html">足音素材</a>　<a href="./props.html">探索道具素材</a>　<a href="./ambience.html">環境音素材</a></nav></header>
+<main>
+<h1>機械室の試聴</h1>
+<p>起動、定常音、停止、手元の操作を独立した素材として試聴できます。給湯機、排水ポンプ、空気圧縮機は別の設備の録音で、一台の運転サイクルではありません。</p>
+<article>
+<div><h2>給湯機が立ち上がる</h2><p>実際の給湯機の起動。無音に近い状態から低いうなりが立ち上がる部分。</p></div>
+<audio controls preload="none" aria-label="給湯機が立ち上がる" src="./assets/equipment/heater-start.wav"></audio>
+<a href="./assets/equipment/heater-start.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>給湯機の運転音</h2><p>同じ給湯機の定常区間。起動とは切り離してループで再生。</p></div>
+<audio controls preload="none" loop aria-label="給湯機の運転音" src="./assets/equipment/heater-steady-loop.wav"></audio>
+<a href="./assets/equipment/heater-steady-loop.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>暖房機械室の配管まわり</h2><p>旧校舎のコンクリート造の暖房室で配管の近くを録音。ポンプ単体ではありません。</p></div>
+<audio controls preload="none" loop aria-label="暖房機械室の配管まわり" src="./assets/equipment/heating-room-pipes-loop.wav"></audio>
+<a href="./assets/equipment/heating-room-pipes-loop.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>バルブの取っ手がきしむ</h2><p>シャワーのバルブを回した録音。少量の水音が含まれます。</p></div>
+<audio controls preload="none" aria-label="バルブの取っ手がきしむ" src="./assets/equipment/shower-valve-handle.wav"></audio>
+<a href="./assets/equipment/shower-valve-handle.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>機器から空気が抜ける</h2><p>掘削設備で録った空気放出。温水配管のエア抜きではなく、演出用の素材です。</p></div>
+<audio controls preload="none" aria-label="機器から空気が抜ける" src="./assets/equipment/equipment-air-release.wav"></audio>
+<a href="./assets/equipment/equipment-air-release.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>排水ポンプの停止</h2><p>金属容器を排水するポンプを切る部分。古い録音のため水音と背景ノイズも残っています。</p></div>
+<audio controls preload="none" aria-label="排水ポンプの停止" src="./assets/equipment/drain-pump-click-off.wav"></audio>
+<a href="./assets/equipment/drain-pump-click-off.wav" download>WAV</a>
+</article>
+<article>
+<div><h2>空気圧縮機の停止と余韻</h2><p>モーターが止まり、空気音が弱くなる実録の抜粋。給湯機の停止音ではありません。</p></div>
+<audio controls preload="none" aria-label="空気圧縮機の停止と余韻" src="./assets/equipment/air-compressor-stop.wav"></audio>
+<a href="./assets/equipment/air-compressor-stop.wav" download>WAV</a>
+</article>
+<h2>音の重ね方を比べる作例</h2>
+<p>架空の機械室。同じ起動音・運転音・音量の上に、同じ短い空気音を置きます。違うのは鳴る位置だけで、実機の操作や異常を再現したものではありません。</p>
+<article>
+<div><h3>A：起動の終わりに空気音</h3><p>開始から1.15秒。低いうなりの立ち上がりに重なります。</p></div>
+<audio controls preload="none" aria-label="A：起動の終わりに空気音" src="./assets/equipment/equipment-scene-early.wav"></audio>
+<a href="./assets/equipment/equipment-scene-early.wav" download>WAV</a>
+</article>
+<article>
+<div><h3>B：一拍置いて空気音</h3><p>開始から2.35秒。落ち着いた運転音に後から重なります。</p></div>
+<audio controls preload="none" aria-label="B：一拍置いて空気音" src="./assets/equipment/equipment-scene-late.wav"></audio>
+<a href="./assets/equipment/equipment-scene-late.wav" download>WAV</a>
+</article>
+<p><a href="./assets/equipment/equipment-scenes.json" download>比較作例の再生成用JSON</a></p>
+<p class="fine">32 kHz・モノラル。<a href="./assets/equipment/CREDITS.md">録音の出典</a> · <a href="./assets/equipment/sources.json" download>再生成用JSON</a></p>
+</main>
+<script src="./src/bells-preview.js" defer></script>
+</body>
+</html>

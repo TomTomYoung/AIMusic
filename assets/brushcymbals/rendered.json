@@ -1,0 +1,34 @@
+{
+  "brush-cymbal-ride": {
+    "frames": 174720,
+    "inputPeak": 0.027559,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ffd45353d4dc8a24e36fdf9a86c64e3d46bd0d5a8dc76196078c6f0582e70d19"
+  },
+  "brush-cymbal-crash": {
+    "frames": 108160,
+    "inputPeak": 0.037104,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "5d02c8cdfb46e7d1bd38d746f79a73880ba9dc588d79b8112a50d905cfd6ef71"
+  },
+  "brush-cymbal-china": {
+    "frames": 139520,
+    "inputPeak": 0.030147,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "792cfcae7936e6a7f706420675cdb1d3fbd845c13e922a2303ea4094301cae53"
+  },
+  "brush-cymbal-splash": {
+    "frames": 69440,
+    "inputPeak": 0.0269,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f537d3137293ab9d8d72d5185dad3f03dbc7f66bb71b1b2c4b3438ddb8faff66"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "housefly-window-buzz": {
+    "frames": 40640,
+    "inputPeak": 0.216873,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "38fa008cc9d99a2c5560fa7a5c21c50e14267f9cb09f1aac845acd4f9625bd7c"
+  },
+  "single-bee-flight": {
+    "frames": 72000,
+    "inputPeak": 0.415296,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "46035634fad7348d6b8f883f625addffccddbb2f7031588555d811cf8982fe83"
+  },
+  "mosquito-bathroom-buzz": {
+    "frames": 97920,
+    "inputPeak": 0.072415,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0b78f25cfed4607bf086227d31f635ad54131719a9e5fcfbd588d5aad0f3628c"
+  }
+}

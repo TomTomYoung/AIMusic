@@ -1,0 +1,48 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "small-apartment-room-tone-loop",
+      "source": "https://freesound.org/people/artemditkovsky/sounds/860933/",
+      "download": "https://cdn.freesound.org/previews/860/860933_9079786-lq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public LQ preview MP3, 24000 Hz, stereo",
+      "inputSha256": "aaeae9bc84070ed0cb8ac68c00a81fae3c34e7334372768c0f411878861c9569",
+      "mode": "loop",
+      "startFrame": 761600,
+      "lengthFrames": 262400,
+      "edgeFrames": 9280,
+      "gainDb": 23,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "basement-stairs-room-tone-loop",
+      "source": "https://freesound.org/people/ReiyaManor/sounds/351792/",
+      "download": "https://cdn.freesound.org/previews/351/351792_6473351-lq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public LQ preview MP3, 24000 Hz, stereo",
+      "inputSha256": "e6390bba05c60aa9933cb2b44bc231290cf586eac3aae2cf5595e9634fd95b75",
+      "mode": "loop",
+      "startFrame": 3654400,
+      "lengthFrames": 281600,
+      "edgeFrames": 8000,
+      "gainDb": 20,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "large-cave-hall-drips-loop",
+      "source": "https://freesound.org/people/nomadas/sounds/609161/",
+      "download": "https://cdn.freesound.org/previews/609/609161_938246-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "61e2afed409f0db538dd38770cbf1dfe617e9908b5f4054454c781a2c29acf32",
+      "mode": "loop",
+      "startFrame": 308800,
+      "lengthFrames": 296000,
+      "edgeFrames": 9920,
+      "gainDb": 10,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

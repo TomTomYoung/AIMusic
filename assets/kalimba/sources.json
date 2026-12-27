@@ -1,0 +1,66 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "kalimba-kenya-csharp",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya/Mbira6_Normal_MainSpirit_C%234_k2_vl3_rr2.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya/Mbira6_Normal_MainSpirit_C%234_k2_vl3_rr2.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Versilian Community Sample Library WAV, 48000 Hz, stereo",
+      "inputSha256": "79643a37ffc158acb9995390c3c20aa8d0246375e074e2ea38661313e58b6a5f",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 75200,
+      "edgeFrames": 4,
+      "gainDb": 9,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 8640
+    },
+    {
+      "id": "kalimba-tanzania-csharp",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania/MBira3_pluck_Main_C%234_k5_50_100_rr2.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania/MBira3_pluck_Main_C%234_k5_50_100_rr2.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Versilian Community Sample Library WAV, 48000 Hz, stereo",
+      "inputSha256": "2d2be2152d784f8013ded81ff863f4d0c5775d546bc1d61723d0c04f25426e45",
+      "mode": "once",
+      "startFrame": 2400,
+      "lengthFrames": 75200,
+      "edgeFrames": 32,
+      "gainDb": -3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 8640
+    },
+    {
+      "id": "kalimba-kenya-dsharp",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya/Mbira6_Normal_MainSpirit_D%234_k13_vl3_rr2.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya/Mbira6_Normal_MainSpirit_D%234_k13_vl3_rr2.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Versilian Community Sample Library WAV, 48000 Hz, stereo",
+      "inputSha256": "25cee2aabafa43a0acac052a93f95e43b61f12686c0b0f47176f80a06e10deee",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 50560,
+      "edgeFrames": 4,
+      "gainDb": 5,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 6080
+    },
+    {
+      "id": "kalimba-tanzania-dsharp",
+      "source": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania/MBira3_pluck_Main_D%234_k20_50_100_rr2.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania/MBira3_pluck_Main_D%234_k20_50_100_rr2.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Versilian Community Sample Library WAV, 48000 Hz, stereo",
+      "inputSha256": "1436da47f7a0416302c0cc423328dd08303cd850df2a4b6457de6440a270ba06",
+      "mode": "once",
+      "startFrame": 2800,
+      "lengthFrames": 50560,
+      "edgeFrames": 32,
+      "gainDb": -4,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 6080
+    }
+  ]
+}

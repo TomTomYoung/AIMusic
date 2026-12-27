@@ -1,0 +1,26 @@
+{
+  "single-pebble": {
+    "frames": 27520,
+    "inputPeak": 0.644637,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "b26c74a1e0be8d755c0d4f0810c66c8d0fc75d16897051710ac1fe75267f3a81"
+  },
+  "several-pebbles": {
+    "frames": 51840,
+    "inputPeak": 0.435083,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1951decb6fbf97752f4c2230041d0418ca8ae7635bbce6e76c0e3c858eeee5a4"
+  },
+  "pour-into-tank": {
+    "frames": 116800,
+    "inputPeak": 0.547743,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "fab2aa2d3405fdcfd09c0ef2f373b10dcb9ddf8d30053186725c8167f39fb4d0"
+  }
+}

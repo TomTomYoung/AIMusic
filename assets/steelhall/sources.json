@@ -1,0 +1,20 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "steel-door-stairwell-loop",
+      "source": "https://freesound.org/people/9voltplasma/sounds/801116/",
+      "download": "https://cdn.freesound.org/previews/801/801116_14554953-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "9voltplasma",
+      "inputFormat": "mp3 44100 Hz mono",
+      "inputSha256": "da46fab8c1ae266ff97c61f2c7d0a67b282dc936807533769a45566367145520",
+      "mode": "loop",
+      "startFrame": 73600,
+      "lengthFrames": 192000,
+      "edgeFrames": 19200,
+      "gainDb": -19
+    }
+  ]
+}
