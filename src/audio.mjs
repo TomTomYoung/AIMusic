@@ -1,7 +1,8 @@
 import { validateProject, audibleTracks, scoreSeconds, PPQ, number, check, INSTRUMENTS } from './core.mjs';
 import { RECORDED_INSTRUMENTS, loadRecordedSamples, selectTake } from './recorded-samples.mjs';
-export const RENDER_VERSION = 'pcm-synth/2';
-export const RELEASE = Object.freeze({pluck:.12,bell:.45,flute:.06,pulse:.035,pad:.3,bass:.07,kick:.12,snare:.12,hat:.05,...Object.fromEntries(Object.keys(RECORDED_INSTRUMENTS).map(id => [id, .22]))});
+import {bandVoices,makeBandVoice} from './band-voices.mjs';
+export const RENDER_VERSION = 'pcm-synth/3';
+export const RELEASE = Object.freeze({pluck:.12,bell:.45,flute:.06,pulse:.035,pad:.3,bass:.07,kick:.12,snare:.12,hat:.05,...Object.fromEntries(Object.entries(bandVoices).map(([id,p])=>[id,p.release])),...Object.fromEntries(Object.keys(RECORDED_INSTRUMENTS).map(id => [id, .22]))});
 const TAU=Math.PI*2;
 export const frequency = pitch => 440*2**((pitch-69)/12);
 function seed(text) { let h=2166136261; for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619); return h>>>0||1; }
@@ -65,13 +66,15 @@ export function renderPCM(project,{sampleRate=22050,mode='tail'}={}, recordings=
       continue;
     }
     let rng=seed(`${p.id}:${t.id}:${n.id}`),previousNoise=0;
+    const band=Object.hasOwn(bandVoices,t.instrument)?makeBandVoice(t.instrument,f,n.velocity,sampleRate,rng):null;
     for(let i=0;i<length;i++){
       const time=i/sampleRate,phase=time*f,attack=t.instrument==='pad'?.045:.004;
       const env=Math.min(1,time/attack)*Math.max(0,Math.min(1,(gate+release-time)/release));
       if(env===0)continue;
       const s=h=>f*h<sampleRate*.48?Math.sin(TAU*phase*h):0;
       let v;
-      switch(t.instrument){
+      if(band)v=band(time);
+      else switch(t.instrument){
         case 'pulse': {const ph=phase%1,dt=f/sampleRate;v=((ph<.5?1:-1)+blep(ph,dt)-blep((ph+.5)%1,dt))*.6;break;}
         case 'pluck': v=(s(1)+.35*s(2)+.15*s(3)+.08*s(4))/1.58*Math.exp(-time*4);break;
         case 'bell': v=(s(1)+.4*s(2.76)*Math.exp(-time*4)+.2*s(4.07)*Math.exp(-time*8))/.95*Math.exp(-time*2.4);break;
