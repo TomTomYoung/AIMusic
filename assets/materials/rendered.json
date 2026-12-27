@@ -1,0 +1,113 @@
+{
+  "leather-belt": {
+    "frames": 33920,
+    "inputPeak": 1.035694,
+    "sourceBoundary": [],
+    "wavSha256": "45064ab4ded34f769da0c07070ad62ccbced7e56aa13a1ca3772b9baf4ba231d"
+  },
+  "leather-stretch": {
+    "frames": 73920,
+    "inputPeak": 0.247638,
+    "sourceBoundary": [],
+    "wavSha256": "80ed61b3da25bfced77d4afab3c369391114c304a300ac92dc54fe071ea8ddac"
+  },
+  "leather-release": {
+    "frames": 42240,
+    "inputPeak": 0.586394,
+    "sourceBoundary": [],
+    "wavSha256": "a499d05a27b4a2ae6bf28db73d6ad95de8b4b7486bd23655be351970a9d62901"
+  },
+  "bones-fall": {
+    "frames": 56960,
+    "inputPeak": 1.445929,
+    "sourceBoundary": [],
+    "wavSha256": "6ee12abb643864f5a29bec667227a506fecb4d0ae60f12c67165e014f2d42d54"
+  },
+  "bones-rattle": {
+    "frames": 46080,
+    "inputPeak": 0.220401,
+    "sourceBoundary": [],
+    "wavSha256": "3860b1bf4b0b25c8af9a41a742a0f820e0ee768015c4239a8fe4dec1af0471bc"
+  },
+  "board-rip": {
+    "frames": 26560,
+    "inputPeak": 0.94768,
+    "sourceBoundary": [],
+    "wavSha256": "36f7abe5c0b2f8b575075de5c02fbdc53fbaedb7f71a80597ec30cbdc460af4f"
+  },
+  "board-snap": {
+    "frames": 19840,
+    "inputPeak": 0.71019,
+    "sourceBoundary": [],
+    "wavSha256": "cb822aafe47fefd56ad0073e977e34ee7eab44a415a6aedd1cb0893c72f3ee7d"
+  },
+  "board-crack": {
+    "frames": 29440,
+    "inputPeak": 0.430218,
+    "sourceBoundary": [],
+    "wavSha256": "bff754f26d2b397740a6948d81c68ed87e62f6664f8984ceef7386fcfadb35fe"
+  },
+  "board-split": {
+    "frames": 93760,
+    "inputPeak": 0.693149,
+    "sourceBoundary": [],
+    "wavSha256": "a663abe193e95a74da442b491746ff8f70251cb17cdb7e711d423d9a608c9d4b"
+  },
+  "board-drop": {
+    "frames": 39360,
+    "inputPeak": 0.580987,
+    "sourceBoundary": [],
+    "wavSha256": "b6410ae7bfc255b183538848ed10cf0ab25568ee8d8ff6f519a9e4f64abeece5"
+  },
+  "stone-small": {
+    "frames": 45760,
+    "inputPeak": 0.544057,
+    "sourceBoundary": [],
+    "wavSha256": "c5ad4efca6823fe4eea03ca07f09be038a4631169cc6550f42917070ee9f292c"
+  },
+  "stone-grind": {
+    "frames": 79040,
+    "inputPeak": 0.359764,
+    "sourceBoundary": [],
+    "wavSha256": "2a7d0a5a769d9a18d2e1f01813a6ba306ba6e55dc43234c32a2d09a3a21c0ba2"
+  },
+  "stone-drag": {
+    "frames": 45120,
+    "inputPeak": 0.829581,
+    "sourceBoundary": [],
+    "wavSha256": "f275274cf08cc3b64d3d36a17f1a188d54aa164d2874174b3cb64df82c166c9c"
+  },
+  "stone-tumble": {
+    "frames": 55040,
+    "inputPeak": 0.854946,
+    "sourceBoundary": [],
+    "wavSha256": "7dfff9cf16331e5f8a3fdc9dfc8f92b68a6cae1091e5d6dcc49b7150cfc953d1"
+  },
+  "stone-fall": {
+    "frames": 120000,
+    "inputPeak": 1.143509,
+    "sourceBoundary": [],
+    "wavSha256": "46c61c1537a41a272a71822b084ab9beb945b0fb097a37029f6f862f04465239"
+  },
+  "stone-pile": {
+    "frames": 119360,
+    "inputPeak": 1.212537,
+    "sourceBoundary": [],
+    "wavSha256": "c72556ad166e3dedc2229c6bf0b9641fd39d10a74d724702b1aa9719a8a8764e"
+  },
+  "fire-crackle": {
+    "frames": 11520,
+    "inputPeak": 0.132939,
+    "sourceBoundary": [],
+    "wavSha256": "0d7a8652da180fa79e8ed77c4bb5c829a023646684d0b6bf7c1f8350de111abc"
+  },
+  "torch-bed": {
+    "frames": 240000,
+    "inputPeak": 0.258481,
+    "sourceBoundary": [
+      -3,
+      -4
+    ],
+    "wavSha256": "67f5023fb6a9c789e7a335ab895f904d6cc0b118a0a9ba2f6cecc73bf745bd67"
+  }
+}

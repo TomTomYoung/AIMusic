@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<title>弦の奏法と材質の音｜AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+<link rel="stylesheet" href="./src/strings.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./movement.html">足音と衣擦れ</a>　<a href="./ambience.html">環境音</a></nav></header>
+<main>
+<h1>弦の奏法と材質の音</h1>
+<p>録音した一音と、それを重ねたり音程を動かしたりした作例を聴き比べられます。再生前に音量を下げてください。</p>
+<section class="studio" aria-labelledby="studio-title">
+<h2 id="studio-title">奏法を試す</h2>
+<div class="fields">
+<label>奏法<select id="mode"><option value="strum">ストローク</option><option value="slide">滑音</option></select></label>
+<label>音色<select id="voice"></select></label>
+<label data-mode="strum">コード<select id="chord"></select></label>
+<label data-mode="strum">弾く向き<select id="direction"><option value="down">低音から高音へ</option><option value="up">高音から低音へ</option></select></label>
+<label data-mode="strum">弦の間隔 <output for="step" id="stepValue"></output><input id="step" type="range" min="6" max="180" step="1" value="29"></label>
+<label data-mode="slide" hidden>音程の変化 <output for="interval" id="intervalValue"></output><input id="interval" type="range" min="-12" max="12" step="1" value="7"></label>
+<label data-mode="slide" hidden>移動時間 <output for="travel" id="travelValue"></output><input id="travel" type="range" min="100" max="1400" step="10" value="670"></label>
+</div>
+<div class="actions"><button id="preview" type="button" disabled>作って再生</button><button id="stop" type="button">停止</button>
+<a id="takeWav" hidden>WAV保存</a><a id="takeJson" hidden>設定を保存</a></div>
+<p id="message" role="status">音源の情報を読み込んでいます。</p>
+</section>
+<details>
+<summary>録音の出典と再生成用データ</summary>
+<p>ナイロン弦とスチール弦はMeta、エレキとベースはKaroryfer、擦弦はVersilian Studiosの実録です。指弾きとピック弾きのベースは楽器と収音位置も違います。リュートと自然倍音は合成、滑音は持続音の再生速度を連続的に変えた作例です。</p>
+<a href="./assets/strings/CREDITS.md" download>出典・加工条件</a>
+<a href="./assets/strings/sources.json" download="string-sources.json">楽器の録音データ</a>
+<a href="./assets/materials/sources.json" download="material-sources.json">材質の録音データ</a>
+<a href="./assets/strings/techniques.json" download>奏法の設定</a>
+</details>
+<div class="tools">
+<div class="filters">
+<select id="group" aria-label="素材の分類"><option value="">すべての分類</option></select>
+<input id="search" type="search" aria-label="素材を検索" placeholder="例　ベース 指弾き、石、E2">
+<button id="sequence" type="button" disabled>連続試聴</button>
+</div>
+<div class="state"><output id="count"></output><span id="now" aria-live="polite"></span></div>
+</div>
+<div id="list"></div>
+<template id="entry">
+<article><div><h3></h3><p></p><small></small></div>
+<audio controls preload="none"></audio><a download>WAV保存</a></article>
+</template>
+<noscript>試聴にはJavaScriptを有効にしてください。</noscript>
+</main>
+<script type="module" src="./src/strings-room.mjs"></script>
+</body>
+</html>

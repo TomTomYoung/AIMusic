@@ -1,0 +1,668 @@
+{
+  "nylon-40-soft": {
+    "frames": 84800,
+    "inputPeak": 0.145706,
+    "sourceBoundary": [],
+    "wavSha256": "bc327716d46df1a5f4d6ff92dc86455b72067c994d8d937e94ff93f0989affed"
+  },
+  "nylon-40-medium": {
+    "frames": 84800,
+    "inputPeak": 0.086547,
+    "sourceBoundary": [],
+    "wavSha256": "d11d44fad905f1fcbb42f15029fb201891fd197cf504878e47c7532fb2ad441b"
+  },
+  "nylon-40-strong": {
+    "frames": 84800,
+    "inputPeak": 0.227413,
+    "sourceBoundary": [],
+    "wavSha256": "d5b87648de0d9eefa81dfa39de5e4e34ccb324536ff7b9de6db16dc3e14264a4"
+  },
+  "nylon-47-soft": {
+    "frames": 84800,
+    "inputPeak": 0.071036,
+    "sourceBoundary": [],
+    "wavSha256": "7924f49c1542c4a62c08b50431cfb1ec31b60142efcc080fa091e9578f25084a"
+  },
+  "nylon-47-medium": {
+    "frames": 84800,
+    "inputPeak": 0.088585,
+    "sourceBoundary": [],
+    "wavSha256": "57346c1410f4583fde604df2f525908914c3580dba2c51edc7b3434b003acba1"
+  },
+  "nylon-47-strong": {
+    "frames": 84800,
+    "inputPeak": 0.103459,
+    "sourceBoundary": [],
+    "wavSha256": "e4a117227af9f9cc18824831458371babf2fda0db8de1f663b417d286903ccd1"
+  },
+  "nylon-52-soft": {
+    "frames": 84800,
+    "inputPeak": 0.183303,
+    "sourceBoundary": [],
+    "wavSha256": "e2b3bf6516de69182a4e8d885c99e02432e882321b2bf2a7c104ba7779652da2"
+  },
+  "nylon-52-medium": {
+    "frames": 84800,
+    "inputPeak": 0.129091,
+    "sourceBoundary": [],
+    "wavSha256": "250e22effd74fad1fec6e770ae374d7ec9640158414fa2b22ca037df5349383b"
+  },
+  "nylon-52-strong": {
+    "frames": 84800,
+    "inputPeak": 0.158619,
+    "sourceBoundary": [],
+    "wavSha256": "9cd51a1c5f4504acd5b4da57b8728cbd75522572db1634e168caacb757614f47"
+  },
+  "nylon-55-soft": {
+    "frames": 84800,
+    "inputPeak": 0.259857,
+    "sourceBoundary": [],
+    "wavSha256": "585a2d05c5e232ebc62d641ff329f4c004011ad992fc8baa1bd132b453a4901d"
+  },
+  "nylon-55-medium": {
+    "frames": 84800,
+    "inputPeak": 0.153392,
+    "sourceBoundary": [],
+    "wavSha256": "9c385dad929f4a510c22f229f5fb9cceaab374a0ebf3045326f11c4e867dd498"
+  },
+  "nylon-55-strong": {
+    "frames": 84800,
+    "inputPeak": 0.15296,
+    "sourceBoundary": [],
+    "wavSha256": "8c47dc0f8641f308990659a0c38fe42e379ee507129f430485bc3723550d10d6"
+  },
+  "nylon-59-soft": {
+    "frames": 84800,
+    "inputPeak": 0.054694,
+    "sourceBoundary": [],
+    "wavSha256": "7a62a48a2dd95df555eb09fefcc975ca090bdea0b06b51888020915d0cdac932"
+  },
+  "nylon-59-medium": {
+    "frames": 84800,
+    "inputPeak": 0.03777,
+    "sourceBoundary": [],
+    "wavSha256": "7ccd30ddefe3d38d228374c1330edeb6f8b3f9ae38cd121cc3830fa19ca89748"
+  },
+  "nylon-59-strong": {
+    "frames": 84800,
+    "inputPeak": 0.099704,
+    "sourceBoundary": [],
+    "wavSha256": "d509bbc555a2c34d38c7cb4143a9c411573f8302c51018b88c02cba5f818dbff"
+  },
+  "nylon-64-soft": {
+    "frames": 84800,
+    "inputPeak": 0.071762,
+    "sourceBoundary": [],
+    "wavSha256": "0ba5b4159815a8d8b2ea6c7ac0cd841cd9f617cadca787ed67f13e30db736301"
+  },
+  "nylon-64-medium": {
+    "frames": 84800,
+    "inputPeak": 0.043031,
+    "sourceBoundary": [],
+    "wavSha256": "ee7386b3d65bb3df294ccbd151bd3694952374a9dd7006017671a829445f8230"
+  },
+  "nylon-64-strong": {
+    "frames": 84800,
+    "inputPeak": 0.133693,
+    "sourceBoundary": [],
+    "wavSha256": "a8c8502735f18cd661eb0f88b03a91a05d4e6c7010482dfd5f213247dd5bb49d"
+  },
+  "nylon-69-soft": {
+    "frames": 84800,
+    "inputPeak": 0.054905,
+    "sourceBoundary": [],
+    "wavSha256": "ee365a8c164b0447554c877baf8482aa212adc71efd5d0554813745213c6955b"
+  },
+  "nylon-69-medium": {
+    "frames": 84800,
+    "inputPeak": 0.053517,
+    "sourceBoundary": [],
+    "wavSha256": "3305af4398fdcca95f3a43793f49f9a3ec4d186aed997d18b1d46c615156251e"
+  },
+  "nylon-69-strong": {
+    "frames": 84800,
+    "inputPeak": 0.157964,
+    "sourceBoundary": [],
+    "wavSha256": "0fea38eee4f3582fdc2f4c732b4a8209db3ad7e922cd3fbbd1b880633a837415"
+  },
+  "steel-40-soft": {
+    "frames": 84800,
+    "inputPeak": 0.165053,
+    "sourceBoundary": [],
+    "wavSha256": "c401045ac9c0291d48d4c5264e2746de50f8e3b92b3472e0e615a4b8ab559fa9"
+  },
+  "steel-40-medium": {
+    "frames": 84800,
+    "inputPeak": 0.131863,
+    "sourceBoundary": [],
+    "wavSha256": "b7878dde2272a865b30cf1421e6309517e685e7c222b72b010070ae9f7c30529"
+  },
+  "steel-40-strong": {
+    "frames": 84800,
+    "inputPeak": 0.314991,
+    "sourceBoundary": [],
+    "wavSha256": "96080643bd9e81747234421f8a6bfdee67d6bcd45f9e805d1f16dd3349ca3f1d"
+  },
+  "steel-47-soft": {
+    "frames": 84800,
+    "inputPeak": 0.124225,
+    "sourceBoundary": [],
+    "wavSha256": "47169551aac6518fbf6f3f7c888ce16b733eab14628c4ea06c7d131c7d2400b1"
+  },
+  "steel-47-medium": {
+    "frames": 84800,
+    "inputPeak": 0.14764,
+    "sourceBoundary": [],
+    "wavSha256": "90735fde045b961b2ca90aa25cfcbc188208d4c5d851bebe37c55d93fa0be288"
+  },
+  "steel-47-strong": {
+    "frames": 84800,
+    "inputPeak": 0.26998,
+    "sourceBoundary": [],
+    "wavSha256": "ba36423552a92a2cbe30a844e82fa0f17ed57148063d6b251140663fe8f24d4d"
+  },
+  "steel-52-soft": {
+    "frames": 84800,
+    "inputPeak": 0.131023,
+    "sourceBoundary": [],
+    "wavSha256": "88ac3734c60dedbcd9c1b8466497dd4d6ed20d0600e93c858461e044fe28ee93"
+  },
+  "steel-52-medium": {
+    "frames": 84800,
+    "inputPeak": 0.159092,
+    "sourceBoundary": [],
+    "wavSha256": "f77a37c6b53dd99de4fc3a9c8e1dbff9c4f1e057b1c66955afe4faf21b942a32"
+  },
+  "steel-52-strong": {
+    "frames": 84800,
+    "inputPeak": 0.264703,
+    "sourceBoundary": [],
+    "wavSha256": "e5836729858ac08d759acc894b14621225fd961935631f7f46cbf47fc98c2810"
+  },
+  "steel-55-soft": {
+    "frames": 84800,
+    "inputPeak": 0.371937,
+    "sourceBoundary": [],
+    "wavSha256": "35292a4ff73e5955ca1fa71609f6dc9e60023be87fa93ee68fa1fce837db4660"
+  },
+  "steel-55-medium": {
+    "frames": 84800,
+    "inputPeak": 0.254401,
+    "sourceBoundary": [],
+    "wavSha256": "70852cc9949739ebadc8c3b6db3c99d69435f86930ec036d65b97d750ef5a871"
+  },
+  "steel-55-strong": {
+    "frames": 84800,
+    "inputPeak": 0.440238,
+    "sourceBoundary": [],
+    "wavSha256": "a215288187e45f998a3ed96b961d2d7b0d1a2ac6c3826bc646e8ba0d0d117a11"
+  },
+  "steel-59-soft": {
+    "frames": 84800,
+    "inputPeak": 0.149523,
+    "sourceBoundary": [],
+    "wavSha256": "440915f227c9d05826c4eae73c35b4ea4694deef8a1ffb33038fabb27c8f984f"
+  },
+  "steel-59-medium": {
+    "frames": 84800,
+    "inputPeak": 0.122977,
+    "sourceBoundary": [],
+    "wavSha256": "915023b3c825b600526f9ba88d2b867cfc4d7684951499fb5a07f48f8f341e1e"
+  },
+  "steel-59-strong": {
+    "frames": 84800,
+    "inputPeak": 0.273678,
+    "sourceBoundary": [],
+    "wavSha256": "f9afe0f8f24dbbca7cf97532b106b6bde6b4d8132f6557109a7de65691743e60"
+  },
+  "steel-64-soft": {
+    "frames": 84800,
+    "inputPeak": 0.156638,
+    "sourceBoundary": [],
+    "wavSha256": "ec6314a144f269173f8542d909bc91fd11e0a241486ba9a039ca690992be7e2f"
+  },
+  "steel-64-medium": {
+    "frames": 84800,
+    "inputPeak": 0.121665,
+    "sourceBoundary": [],
+    "wavSha256": "ab76ec1f7497cd525d96a0a9b019ead43ebda6bfdab1b52de82931900b683aa8"
+  },
+  "steel-64-strong": {
+    "frames": 84800,
+    "inputPeak": 0.239113,
+    "sourceBoundary": [],
+    "wavSha256": "cab2be0600b37d576324d29f588c8c91c9e98f0b6418d4e24f51823370d9981e"
+  },
+  "steel-69-soft": {
+    "frames": 84800,
+    "inputPeak": 0.079467,
+    "sourceBoundary": [],
+    "wavSha256": "b628ad2a8e2f5b9eb36757ccc5b25c51c0ffc701c5738cbcc43fd8a899421b50"
+  },
+  "steel-69-medium": {
+    "frames": 84800,
+    "inputPeak": 0.101654,
+    "sourceBoundary": [],
+    "wavSha256": "969c32e0114f72e6dec2e762509f522223557fc92d9beb4d942d13ec452be5b4"
+  },
+  "steel-69-strong": {
+    "frames": 84800,
+    "inputPeak": 0.181494,
+    "sourceBoundary": [],
+    "wavSha256": "3556370e72c66139a35aa53e64ecff0cb59fd1f2fc37d5dd143ed2442afd9576"
+  },
+  "electric-e2-soft": {
+    "frames": 84800,
+    "inputPeak": 0.12101,
+    "sourceBoundary": [],
+    "wavSha256": "30fac70fbbd9301b9e71bf8222cdf2d102c18f166c01aedf22c8db4b8b88eedc"
+  },
+  "electric-e2-strong": {
+    "frames": 84800,
+    "inputPeak": 0.808645,
+    "sourceBoundary": [],
+    "wavSha256": "9a726720ca087a736c8715e6dbbab0a17ff0f4941d82908011b174d34e78415b"
+  },
+  "electric-a2-soft": {
+    "frames": 84800,
+    "inputPeak": 0.186219,
+    "sourceBoundary": [],
+    "wavSha256": "6a842937f420627e7f0cb2a8af75e464ba05d5bbda6c1ca510fe14d21870ef89"
+  },
+  "electric-a2-strong": {
+    "frames": 84800,
+    "inputPeak": 1.002763,
+    "sourceBoundary": [],
+    "wavSha256": "f81820f0700d993d019b4b6d2748c68a27901e7d8d18a89e07740d65ff63d4ad"
+  },
+  "electric-eb3-soft": {
+    "frames": 84800,
+    "inputPeak": 0.183944,
+    "sourceBoundary": [],
+    "wavSha256": "93b9659cf74350f1da51a9c1e2bd0fd6577644a6d15cedf30eb2ffbe12c5d824"
+  },
+  "electric-eb3-strong": {
+    "frames": 84800,
+    "inputPeak": 0.956668,
+    "sourceBoundary": [],
+    "wavSha256": "ad3fed99b994c0a219ec67762f5771af522a22c625c192b2e14c4148a6c83a94"
+  },
+  "electric-gb3-soft": {
+    "frames": 84800,
+    "inputPeak": 0.197021,
+    "sourceBoundary": [],
+    "wavSha256": "3a1ab18ad61d7e9e9797784214394bde6d8ca76c663427bb4fe68d3af8580bb5"
+  },
+  "electric-gb3-strong": {
+    "frames": 84800,
+    "inputPeak": 0.968164,
+    "sourceBoundary": [],
+    "wavSha256": "476f313086b6f8a0dfe18a398cfe7f3df50782bd2bd2081529f553f3899c7d15"
+  },
+  "electric-c4-soft": {
+    "frames": 84800,
+    "inputPeak": 0.212165,
+    "sourceBoundary": [],
+    "wavSha256": "3409f24b9c4bd21cd30562c92e4184cef8b82d74a380dadedeeb1c111ed067ab"
+  },
+  "electric-c4-strong": {
+    "frames": 84800,
+    "inputPeak": 0.854212,
+    "sourceBoundary": [],
+    "wavSha256": "15877690f33db227f853c882e378c8aaf68854743a42999fc55b34e3a2d553db"
+  },
+  "electric-eb4-soft": {
+    "frames": 84800,
+    "inputPeak": 0.206357,
+    "sourceBoundary": [],
+    "wavSha256": "1d6a1f8168624973a0e85a7742bfdc4ea2a430522a850b5d96a1ad3f96cc2ef8"
+  },
+  "electric-eb4-strong": {
+    "frames": 84800,
+    "inputPeak": 1.023992,
+    "sourceBoundary": [],
+    "wavSha256": "d088cd74aea6bac25f801de8302dbb70963002742e88d3052135aba01be1418c"
+  },
+  "electric-a4-soft": {
+    "frames": 84800,
+    "inputPeak": 0.152779,
+    "sourceBoundary": [],
+    "wavSha256": "703d6a8510e513e4686775870858f3746a3c08dfb676a1bbc431f3a5ed925b02"
+  },
+  "electric-a4-strong": {
+    "frames": 84800,
+    "inputPeak": 1.018311,
+    "sourceBoundary": [],
+    "wavSha256": "f672b4c19e10bf0378a3f460d14a424ad61ff10a556da98c52c11d91de86f7bc"
+  },
+  "electric-release-e2": {
+    "frames": 4789,
+    "inputPeak": 0.142863,
+    "sourceBoundary": [],
+    "wavSha256": "84867113361b3e9fbca42db478c5279bfb44c9616e5bb0f685a90d95fde05fb2"
+  },
+  "electric-release-a2": {
+    "frames": 4442,
+    "inputPeak": 0.127174,
+    "sourceBoundary": [],
+    "wavSha256": "2df57b914bf1a41a824725cda6d11e3bced4ef1810f333cee6ca29dca5c6700f"
+  },
+  "electric-release-c4": {
+    "frames": 4000,
+    "inputPeak": 0.12089,
+    "sourceBoundary": [],
+    "wavSha256": "5065de91d6d290ec2b2eb38b02f6a5db7b365d8454557964f87a6051d008b654"
+  },
+  "electric-mute-1": {
+    "frames": 4264,
+    "inputPeak": 0.920873,
+    "sourceBoundary": [],
+    "wavSha256": "a0123e5a1eeaf65d5696cd6f81611273fd946b08d81e65c1beec7246b0a0b308"
+  },
+  "electric-mute-3": {
+    "frames": 4000,
+    "inputPeak": 1.013229,
+    "sourceBoundary": [],
+    "wavSha256": "82183c116edb64b0f40401a12002509020e81b44cda15acab32711d45ad59170"
+  },
+  "electric-mute-6": {
+    "frames": 4000,
+    "inputPeak": 0.626189,
+    "sourceBoundary": [],
+    "wavSha256": "896311bf7c1f11960de109ecea7d73e243a4615fc24807d4089a2940605f7dd0"
+  },
+  "bass-finger-b1-soft": {
+    "frames": 72000,
+    "inputPeak": 0.314682,
+    "sourceBoundary": [],
+    "wavSha256": "5c3c40f9b6d0da780e951229ef1b9d6760cb4a8fd171ce1270d344b97a954667"
+  },
+  "bass-finger-b1-strong": {
+    "frames": 72000,
+    "inputPeak": 0.92899,
+    "sourceBoundary": [],
+    "wavSha256": "4d2571afe3f9a7a920855ff56fe8a46b6a16ebaa52afafaa1a8eebf101d08945"
+  },
+  "bass-picked-b1-soft": {
+    "frames": 72000,
+    "inputPeak": 0.392856,
+    "sourceBoundary": [],
+    "wavSha256": "132495863bc382a7ec0d01dae496fcaf52e890fa612d40e696f6ad92a7f7d30f"
+  },
+  "bass-picked-b1-strong": {
+    "frames": 72000,
+    "inputPeak": 0.598298,
+    "sourceBoundary": [],
+    "wavSha256": "c2db642aa1ccae2c46d2c4e576c6dec4f7360166899d2beb011eb8342a06b47c"
+  },
+  "bass-ghost-b1": {
+    "frames": 35200,
+    "inputPeak": 0.545276,
+    "sourceBoundary": [],
+    "wavSha256": "427eee8666066409b311555949c6c6d8ce3985ec13b14f0011e8352d600930ea"
+  },
+  "bass-staccato-b1": {
+    "frames": 35200,
+    "inputPeak": 0.905154,
+    "sourceBoundary": [],
+    "wavSha256": "e56d841c08ef02fdf5882dd56348ea4f236817d7924185f788c1440d9e713c99"
+  },
+  "bass-finger-e2-soft": {
+    "frames": 72000,
+    "inputPeak": 0.276492,
+    "sourceBoundary": [],
+    "wavSha256": "8a8458e38ca61d0fc8c51a843a1d649855114589f44004ae477ab091e3170b2d"
+  },
+  "bass-finger-e2-strong": {
+    "frames": 72000,
+    "inputPeak": 0.897888,
+    "sourceBoundary": [],
+    "wavSha256": "ae597728843ff59b687687c39b04d39034b7dfbd5ad798edb1c6406b308ec50a"
+  },
+  "bass-picked-e2-soft": {
+    "frames": 72000,
+    "inputPeak": 0.378122,
+    "sourceBoundary": [],
+    "wavSha256": "69e0c696d7c712e352c68d7192b948e08b32bb5a4fa45d26656206b824a57403"
+  },
+  "bass-picked-e2-strong": {
+    "frames": 72000,
+    "inputPeak": 0.645833,
+    "sourceBoundary": [],
+    "wavSha256": "f64d27c65d22f5f9be551d03b28084f584e083fab8493b98938fde5e2a4154b6"
+  },
+  "bass-ghost-e2": {
+    "frames": 11568,
+    "inputPeak": 0.434295,
+    "sourceBoundary": [],
+    "wavSha256": "5f36a2d486b22d8885fa163ae71a829d496c15b750276fba362494ca9d2d0a16"
+  },
+  "bass-staccato-e2": {
+    "frames": 35200,
+    "inputPeak": 0.858434,
+    "sourceBoundary": [],
+    "wavSha256": "ce6c8b21548fd3ab3181a08accd29ce97efd89fc9de05f0b8a269879132311e2"
+  },
+  "bass-finger-a2-soft": {
+    "frames": 72000,
+    "inputPeak": 0.269285,
+    "sourceBoundary": [],
+    "wavSha256": "a9f1718068daab9b0f5aaa4e73cbada1cc05bf9172587214e75c8d62eacd898e"
+  },
+  "bass-finger-a2-strong": {
+    "frames": 72000,
+    "inputPeak": 0.828898,
+    "sourceBoundary": [],
+    "wavSha256": "7518da83cb11edb892e0c0441389ca72bd10b3bb916a07cd50d36ddab70b6076"
+  },
+  "bass-picked-a2-soft": {
+    "frames": 72000,
+    "inputPeak": 0.362749,
+    "sourceBoundary": [],
+    "wavSha256": "0e15c0842440d84a32d42a032c9d0e3428187c9899fd33fa4a035631153b5e73"
+  },
+  "bass-picked-a2-strong": {
+    "frames": 72000,
+    "inputPeak": 0.570003,
+    "sourceBoundary": [],
+    "wavSha256": "c807d0b7a56674eb398088718cb3a83da00f70f30de1bc2d43c18f10027bdc70"
+  },
+  "bass-ghost-a2": {
+    "frames": 5404,
+    "inputPeak": 0.44529,
+    "sourceBoundary": [],
+    "wavSha256": "0a8dec61692cf5262064919ee5e1489f7a6b328fd5d4935a24b28b07a2ac0a64"
+  },
+  "bass-staccato-a2": {
+    "frames": 35200,
+    "inputPeak": 0.823272,
+    "sourceBoundary": [],
+    "wavSha256": "b8dd65c33904118891974e5c23d7df7723114f1afce79e1acc28cf59666b57c1"
+  },
+  "bass-finger-d3-soft": {
+    "frames": 72000,
+    "inputPeak": 0.276696,
+    "sourceBoundary": [],
+    "wavSha256": "b17e924ecfeef9e05eb569fa1bfa8eaa890298076e9ca6cab73e6d263b9ddae9"
+  },
+  "bass-finger-d3-strong": {
+    "frames": 72000,
+    "inputPeak": 0.791247,
+    "sourceBoundary": [],
+    "wavSha256": "264439f576a4166a07cfd9662b96cfca78c33004a574cdba6d54dbe2b1512f12"
+  },
+  "bass-picked-d3-soft": {
+    "frames": 72000,
+    "inputPeak": 0.382401,
+    "sourceBoundary": [],
+    "wavSha256": "65e1a4c2738773fdb89415a99dc2d7909680170849975cf51ad23809e678253a"
+  },
+  "bass-picked-d3-strong": {
+    "frames": 72000,
+    "inputPeak": 0.619273,
+    "sourceBoundary": [],
+    "wavSha256": "b23cbaf72fc09ff04f26984e67518050448121f82d7b1e4c84f61f22f116d9e8"
+  },
+  "bass-ghost-d3": {
+    "frames": 5361,
+    "inputPeak": 0.41843,
+    "sourceBoundary": [],
+    "wavSha256": "1258c76b0584c792ced2e273289cb4aa9a971e6ae5f5f4901f162c73718fbed3"
+  },
+  "bass-staccato-d3": {
+    "frames": 35200,
+    "inputPeak": 0.856341,
+    "sourceBoundary": [],
+    "wavSha256": "5fa5859e09d236b3b6e57c9bc4f18b22790160ef58961da5a0226b7e909e18d9"
+  },
+  "bass-finger-g3-soft": {
+    "frames": 72000,
+    "inputPeak": 0.237206,
+    "sourceBoundary": [],
+    "wavSha256": "6efd3f5cf5c793a32adf0820ff1cf28c5f86f698a2a2dc6e023906a76d983ebd"
+  },
+  "bass-finger-g3-strong": {
+    "frames": 72000,
+    "inputPeak": 0.843606,
+    "sourceBoundary": [],
+    "wavSha256": "b76a5614be87df4c1c8e910416928f66cbf88922e4ea726a53c112f191cd33aa"
+  },
+  "bass-picked-g3-soft": {
+    "frames": 72000,
+    "inputPeak": 0.405025,
+    "sourceBoundary": [],
+    "wavSha256": "331ebf1f1c2c39a198994647da89a79b0cb97541e9c967ed025c62acd910dc53"
+  },
+  "bass-picked-g3-strong": {
+    "frames": 72000,
+    "inputPeak": 0.611488,
+    "sourceBoundary": [],
+    "wavSha256": "959ecdfd79831c13d45faf6d44693c2a87eaef6fae58cef9ff10fa5d698aa03d"
+  },
+  "bass-ghost-g3": {
+    "frames": 4505,
+    "inputPeak": 0.37777,
+    "sourceBoundary": [],
+    "wavSha256": "66ff7c2a06af37c9695bd0b80ed086223187afb5d6b3d36fc4334b168ce7c06e"
+  },
+  "bass-staccato-g3": {
+    "frames": 35200,
+    "inputPeak": 0.872671,
+    "sourceBoundary": [],
+    "wavSha256": "ab97a554a7127ff08d05e3a8913eeb64926caf3bf6e8d1b216b460a33e7bc5bd"
+  },
+  "bass-finger-c4-soft": {
+    "frames": 72000,
+    "inputPeak": 0.175089,
+    "sourceBoundary": [],
+    "wavSha256": "363d6e5b52df5df857b4b59d38e0764b0e50b3bd9489559c48c8bf1de6f56b0e"
+  },
+  "bass-finger-c4-strong": {
+    "frames": 72000,
+    "inputPeak": 0.585606,
+    "sourceBoundary": [],
+    "wavSha256": "bd2b22a63932a186ab09e8c880142fa5bd9d1ae3e06ae2987981cc87bf92a7f3"
+  },
+  "bass-picked-c4-soft": {
+    "frames": 72000,
+    "inputPeak": 0.406791,
+    "sourceBoundary": [],
+    "wavSha256": "a3bc1d5ddccb53a50ed697ac8bdc6171d68d5cca2f1f7976c9ec7fae53c460fd"
+  },
+  "bass-picked-c4-strong": {
+    "frames": 72000,
+    "inputPeak": 0.572202,
+    "sourceBoundary": [],
+    "wavSha256": "f5a18423e757934359a9a8cfd776be2075b6512292d495b37a7a63a9d79cfd72"
+  },
+  "bass-ghost-c4": {
+    "frames": 4000,
+    "inputPeak": 0.38837,
+    "sourceBoundary": [],
+    "wavSha256": "a639a0a1b281e84da784220590d57a0ab750b4b2a37b452f2c2afc959de92375"
+  },
+  "bass-staccato-c4": {
+    "frames": 35200,
+    "inputPeak": 0.721634,
+    "sourceBoundary": [],
+    "wavSha256": "6fdd960fdf105157a94832b452f5052dbb7bc921ac3aa6245d70eb3333b49839"
+  },
+  "bass-release-e2": {
+    "frames": 7249,
+    "inputPeak": 0.549775,
+    "sourceBoundary": [],
+    "wavSha256": "c91fe61ad853227ecf455986e9cdebcdf52761ec67d214800a8b25c738cf4861"
+  },
+  "bass-release-a2": {
+    "frames": 6450,
+    "inputPeak": 0.412766,
+    "sourceBoundary": [],
+    "wavSha256": "e3ab0d45f8d6aa29840c03fd65ace06c61f7bae3282eeb9aa95a29efb6232a8b"
+  },
+  "bass-release-d3": {
+    "frames": 6008,
+    "inputPeak": 0.467158,
+    "sourceBoundary": [],
+    "wavSha256": "e0bff785ab1f50bcbd533bc54c471c16235068cd753112b0c0cf4e6ce2c43457"
+  },
+  "bass-dead-a": {
+    "frames": 4000,
+    "inputPeak": 0.41106,
+    "sourceBoundary": [],
+    "wavSha256": "3b9684a8b32dbcd9902b9367424fc390e8f7e487cbcd0d36ef355f6037edcd96"
+  },
+  "bass-dead-g": {
+    "frames": 4936,
+    "inputPeak": 0.656757,
+    "sourceBoundary": [],
+    "wavSha256": "9dfa6da7ef25ef2210265a55fc3c2928cbb6e450132b1b5da0684178db324e98"
+  },
+  "bass-dead-strum": {
+    "frames": 12183,
+    "inputPeak": 0.257025,
+    "sourceBoundary": [],
+    "wavSha256": "066f93196f4fda97d6b7e72faaaf2b699fb23b623dbf4266776e63456e247831"
+  },
+  "bass-dead-slap": {
+    "frames": 4411,
+    "inputPeak": 0.666718,
+    "sourceBoundary": [],
+    "wavSha256": "eab51dd86f407c3c0f5b5c27e34979c4898499193e4ef48a32d668a9f1cf7f5b"
+  },
+  "bass-palm": {
+    "frames": 3751,
+    "inputPeak": 0.210768,
+    "sourceBoundary": [],
+    "wavSha256": "7bc96f421d1bed2e85f0c407edde3a9d1cd81e95f1d41920de7ca382eabc36d6"
+  },
+  "bass-fingering": {
+    "frames": 29433,
+    "inputPeak": 0.001029,
+    "sourceBoundary": [],
+    "wavSha256": "e4592208b0fe6218bcac6f00d351ef6f9eaa0db34fa03caef9487d7077517209"
+  },
+  "bow-violin": {
+    "frames": 105600,
+    "inputPeak": 0.266892,
+    "sourceBoundary": [],
+    "wavSha256": "82f974845ba59548c4ab63ca7f656ed6c8f7760ec8238bfba6ff95594a0cd857"
+  },
+  "bow-viola": {
+    "frames": 105600,
+    "inputPeak": 0.040882,
+    "sourceBoundary": [],
+    "wavSha256": "705894c801bdf7417a4ce9909862bb9e2dc3c0f89aada2c3b5c1c01981d33c77"
+  },
+  "bow-cello": {
+    "frames": 105600,
+    "inputPeak": 0.075624,
+    "sourceBoundary": [],
+    "wavSha256": "ba0abe22ea4f2678564c7fd807fb1c97c9765804b2c18e74edae2c696b7eed83"
+  },
+  "bow-contrabass": {
+    "frames": 105600,
+    "inputPeak": 0.065544,
+    "sourceBoundary": [],
+    "wavSha256": "87f125477b26272fe2b18767ec4a549e64e5437d411e4734c2d1b9845ad8aaf9"
+  }
+}

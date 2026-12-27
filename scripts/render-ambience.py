@@ -19,7 +19,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def read_input(source, cache):
+def read_input(source, cache, *, stop_after=None):
     explicit = source.get('inputExtension')
     if explicit not in (None, '.flac'):
         raise ValueError('Unsupported source extension')
@@ -45,8 +45,9 @@ def read_input(source, cache):
     if input_gain:
         chain.append(f'volume={input_gain}dB:precision=float')
     filters = ['-af', ','.join(chain)] if chain else []
+    duration = [] if stop_after is None else ['-t', str(stop_after)]
     samples = array.array('f', subprocess.check_output([
-        'ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', *filters, '-ac', '1',
+        'ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', *duration, *filters, '-ac', '1',
         '-ar', str(RATE), '-c:a', 'pcm_f32le', '-f', 'f32le', 'pipe:1']))
     if sys.byteorder != 'little':
         samples.byteswap()
