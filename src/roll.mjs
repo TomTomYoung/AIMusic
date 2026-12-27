@@ -50,7 +50,7 @@ export function paintRoll(canvas, g, track, noteId, drag, seconds) {
     ctx.fillRect(0,at,left-2,row-1);
     ctx.fillStyle = (black && !active.has(pitch) && !drum) ? '#95abc1' : '#122132';
     ctx.font = (base ? 'bold ' : '')+'11px monospace';
-    ctx.fillText(drum ? (pitch===drum ? drumNames[drum] : '') : pitchName(pitch),5,at+row/2);
+    ctx.fillText(drum ? (pitch===drum ? (drumNames[drum] ?? pitchName(drum)) : '') : pitchName(pitch),5,at+row/2);
   }
   const beats = p.beatsPerBar;
   for (let tick=start; tick<start+span; tick+=snap) {

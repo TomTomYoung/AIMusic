@@ -1,3 +1,4 @@
+import { RECORDED_INSTRUMENTS } from './recorded-samples.mjs';
 import { createAgent } from './agent.mjs';
 import { save } from './download.mjs';
 import { blankProject,newTrack,validateProject,totalTicks,PPQ,INSTRUMENTS,MusicError } from './core.mjs';
@@ -157,6 +158,21 @@ async function play(section = false) {
 function checkAudio(){if(context.state!=='running')throw new MusicError('AUDIO_SUSPENDED','ブラウザが再生を許可していません。再生ボタンをもう一度押してください');}
 const clock=seconds=>`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
 
+function updateInstrumentHint() {
+  const id = $('instrument').value;
+  const {drum} = INSTRUMENTS[id];
+  const samples = RECORDED_INSTRUMENTS[id];
+  const hint = $('instrumentHint');
+  if (drum) {
+    hint.textContent = '固定の打楽器です。' + pitchName(drum) + '（MIDI ' + drum + '）の行で鳴らせます。';
+  } else if (samples) {
+    const roots = [...new Set(samples.takes.map(take => take.root))];
+    hint.textContent = '原速の鍵盤　' + roots.map(n => pitchName(n) + '（' + n + '）').join('、');
+  } else {
+    hint.textContent = '';
+  }
+}
+
 function refresh(){
   const p=agent.getProject(),s=agent.getState();if(!p.tracks.some(t=>t.id===trackId)){trackId=p.tracks[0]?.id??null;noteId=null;}
   $('title').value=p.title;$('tempo').value=p.tempo;$('meter').value=p.beatsPerBar;$('bars').value=p.bars;$('master').value=p.master;
@@ -171,6 +187,7 @@ function refresh(){
   const t=track();$('rollTitle').textContent=t?.name??'トラックを追加してください';$('noteCount').textContent=`${t?.notes.length??0} NOTES`;
   for(const[k,v]of Object.entries({trackName:t?.name??'',instrument:t?.instrument??'pluck',volume:t?.volume??.55,pan:t?.pan??0}))$(k).value=v;
   for(const k of['applyTrack','removeTrack'])$(k).disabled=!t;
+  updateInstrumentHint();
   updateView();updateInspector();drawRoll();
 }
 function updateInspector(){
@@ -324,7 +341,18 @@ for(const type of['pointercancel','lostpointercapture'])canvas.addEventListener(
 canvas.addEventListener('contextmenu',e=>{e.preventDefault();const p=point(e);if(p.x<left || p.y<top)return;const n=hit(p);if(n)attempt(()=>batch([{type:'notes.remove',trackId,noteIds:[n.id]}]));});
 async function attempt(f){try{await f();}catch(e){if(e.code!=='RENDER_CANCELLED')fail(e);}}
 const bind=(name,f)=>$(name).addEventListener('click',()=>attempt(f));
-for(const[k,v]of Object.entries(INSTRUMENTS))$('instrument').add(new Option(v.name,k));
+const instrumentGroups = new Map();
+for (const [id, instrument] of Object.entries(INSTRUMENTS)) {
+  const family = instrument.family ?? (RECORDED_INSTRUMENTS[id] ? '鐘・鍵盤・リズムの実録' : '合成音');
+  if (!instrumentGroups.has(family)) {
+    const group = document.createElement('optgroup');
+    group.label = family;
+    $('instrument').append(group);
+    instrumentGroups.set(family, group);
+  }
+  instrumentGroups.get(family).append(new Option(instrument.name, id));
+}
+$('instrument').onchange = updateInstrumentHint;
 bind('play',()=>play());bind('listen',()=>play(true));bind('stop',()=>{stop();cancelRender();status('停止しました。');});$('monitor').oninput=()=>{if(gain)gain.gain.value=Number($('monitor').value);};$('loop').onchange=()=>{stop();};
 bind('applyScore',()=>batch([{type:'project.update',changes:{title:$('title').value,tempo:Number($('tempo').value),beatsPerBar:Number($('meter').value),bars:Number($('bars').value),master:Number($('master').value)}}]));
 bind('addTrack',()=>{const t=newTrack(uid('track'),`トラック ${agent.getProject().tracks.length+1}`);batch([{type:'track.add',track:t}]);trackId=t.id;noteId=null;refresh();});

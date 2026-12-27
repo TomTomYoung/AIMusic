@@ -1,3 +1,5 @@
+import { ORCHESTRA } from './orchestra.mjs';
+
 // Keyboard roots for original-speed playback. The two unpitched field recordings
 // use the nearest key to the strongest sustained partial; the tube uses its source label.
 export const BELL_SAMPLES = Object.freeze({
@@ -32,7 +34,8 @@ export const RECORDED_INSTRUMENTS = Object.freeze({
   recordedHatClosed: {name: 'ハイハット・閉（実録）', drum: 42, takes: [take('hat-closed', 42)]},
   recordedKick: {name: 'キック（実録）', drum: 36, takes: [take('acoustic-kick', 36)]},
   recordedSnare: {name: 'スネア（実録）', drum: 38, takes: [take('acoustic-snare', 38)]},
-  recordedHatOpen: {name: 'ハイハット・開（実録）', drum: 46, takes: [take('hat-open', 46)]}
+  recordedHatOpen: {name: 'ハイハット・開（実録）', drum: 46, takes: [take('hat-open', 46)]},
+  ...ORCHESTRA
 });
 
 export function selectTake(instrument, note) {
