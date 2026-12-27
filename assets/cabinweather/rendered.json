@@ -1,0 +1,24 @@
+{
+  "log-cabin-stove-loop": {
+    "frames": 192000,
+    "inputPeak": 0.374868,
+    "firstSample": -1007,
+    "lastSample": -961,
+    "sourceBoundary": [
+      -961,
+      -1007
+    ],
+    "wavSha256": "0f134cd916c34200eef60ae88862f6ce7ca13dd6fc43eb2f6c4fb37908a0455e"
+  },
+  "roof-wind-loop": {
+    "frames": 192000,
+    "inputPeak": 0.129594,
+    "firstSample": -440,
+    "lastSample": -449,
+    "sourceBoundary": [
+      -449,
+      -440
+    ],
+    "wavSha256": "e6ce11360bc87aa3a22a8f0159f2c8ec8bbf9fcb64468ebdd64ecad1152afeb9"
+  }
+}

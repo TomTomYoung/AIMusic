@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'">
+<title>FMとリング変調を聴き比べる | AIMusic</title>
+<link rel="stylesheet" href="./src/bells.css">
+</head>
+<body>
+<header><strong>AIMusic</strong><nav><a href="./index.html">作曲室</a>　<a href="./se-lab.html">効果音工房</a>　<a href="./bells.html">鐘の実録試聴　</a><a href="./rise.html">上昇する元音</a>　<a href="./ambience.html">環境音素材</a>　<a href="./primitives.html">合成の元素材</a></nav></header>
+<main>
+<h1>FMとリング変調を聴き比べる</h1>
+<p>合成音です。440 Hzの搬送波と173 Hzの変調波を使い、長さ（1.2秒）と平均音量を揃えました。FMは正弦波で位相を振る実装です。人工残響は加えていません。</p>
+<article><div><h2>正弦波</h2><p>440 Hzの搬送波だけ。比べるための基準です。</p></div><audio controls preload="none" aria-label="正弦波" src="./assets/modulation/carrier-sine.wav"></audio><a href="./assets/modulation/carrier-sine.wav" download>WAV</a></article>
+<article><div><h2>FM・浅め</h2><p>173 Hzで位相を振り、440 Hzの近くに側帯波を加えます。</p></div><audio controls preload="none" aria-label="FM・浅め" src="./assets/modulation/fm-shallow.wav"></audio><a href="./assets/modulation/fm-shallow.wav" download>WAV</a></article>
+<article><div><h2>FM・深め</h2><p>同じ2周波数で位相の振れ幅だけを増やし、遠い側帯波も強くします。</p></div><audio controls preload="none" aria-label="FM・深め" src="./assets/modulation/fm-deep.wav"></audio><a href="./assets/modulation/fm-deep.wav" download>WAV</a></article>
+<article><div><h2>リング変調</h2><p>二つの正弦波をそのまま掛け合わせ、差の267 Hzと和の613 Hzを残します。</p></div><audio controls preload="none" aria-label="リング変調" src="./assets/modulation/ring-bipolar.wav"></audio><a href="./assets/modulation/ring-bipolar.wav" download>WAV</a></article>
+<article><div><h2>AM・搬送波あり</h2><p>267 Hzと613 Hzが出ますが、リング変調と違って440 Hzの搬送波も残ります。</p></div><audio controls preload="none" aria-label="AM・搬送波あり" src="./assets/modulation/am-with-carrier.wav"></audio><a href="./assets/modulation/am-with-carrier.wav" download>WAV</a></article>
+<p><a href="./assets/modulation/recipes.json" download>周波数・変調の深さなどの設定を保存</a></p>
+</main><script src="./src/bells-preview.js" defer></script>
+</body></html>

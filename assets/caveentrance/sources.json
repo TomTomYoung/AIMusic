@@ -1,0 +1,38 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "bowers-cave-outside-wind",
+      "source": "https://freesound.org/people/ChristmasKrumble666/sounds/691001/",
+      "download": "https://cdn.freesound.org/previews/691/691001_5820974-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "ChristmasKrumble666",
+      "inputFormat": "mp3 48000 Hz stereo",
+      "inputSha256": "94c1af1a01793910eb83751c82f02dcb43b1c91cfdbfa1f4617bbb04ac325df0",
+      "mode": "once",
+      "startFrame": 320000,
+      "lengthFrames": 256000,
+      "edgeFrames": 3200,
+      "fadeOutFrames": 9600,
+      "gainDb": 0,
+      "monoMix": "stereo-average"
+    },
+    {
+      "id": "small-cave-water-drips",
+      "source": "https://freesound.org/people/mentos987/sounds/818888/",
+      "download": "https://cdn.freesound.org/previews/818/818888_15684938-hq.mp3",
+      "license": "CC0-1.0",
+      "author": "mentos987",
+      "inputFormat": "mp3 48000 Hz stereo",
+      "inputSha256": "32c870200a863234c0c5732a4b48b119337144eb7b0b8dc3b045646323c1d904",
+      "mode": "once",
+      "startFrame": 640000,
+      "lengthFrames": 256000,
+      "edgeFrames": 3200,
+      "fadeOutFrames": 9600,
+      "gainDb": 14,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

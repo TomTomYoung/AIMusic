@@ -1,0 +1,50 @@
+{
+  "didgeridoo-drone": {
+    "frames": 312960,
+    "inputPeak": 0.093322,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "7e5eb05daaafb82d0c3db40b844ff13edf461a6571dff9d76b497c7d968d3de7"
+  },
+  "didgeridoo-phrase": {
+    "frames": 369920,
+    "inputPeak": 0.165706,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "86a6b735c9f74fb5bfc9c886661134c6617e52495f1a2c9a1da3536b397c7808"
+  },
+  "didgeridoo-short": {
+    "frames": 11520,
+    "inputPeak": 0.122615,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3382ca019f54b6d92389eeda01b3d01d6242add528115fc34715ee90010f2830"
+  },
+  "didgeridoo-bark": {
+    "frames": 14400,
+    "inputPeak": 0.362984,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "d6484d5c076164f982d3b6a76f5d7474bb3d5c529f2780e00ef3a7aa059767b3"
+  },
+  "didgeridoo-bark-down": {
+    "frames": 66880,
+    "inputPeak": 0.112729,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "fcc5030475c6accd3fd588ac8975ca898da223df6c9c00ce299bebe5f9625a14"
+  },
+  "didgeridoo-tap": {
+    "frames": 8000,
+    "inputPeak": 0.048486,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "2f63a65082a66e55c6521b9c44edf8ba4ce1c9bae8dfe1ca74323e2cb09b9fde"
+  }
+}

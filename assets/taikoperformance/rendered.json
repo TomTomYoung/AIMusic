@@ -1,0 +1,18 @@
+{
+  "festival-early": {
+    "frames": 85760,
+    "inputPeak": 0.98851,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3a44ce4a13fd4d365e8cef42643f24aacc86b92ada7b56315120ee734b372f4c"
+  },
+  "festival-late": {
+    "frames": 120000,
+    "inputPeak": 0.923314,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "834ff90db33906c35b51274935a1619a48b993d9b09da0feba08a560befae18a"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "elastic-band-short-pluck": {
+    "frames": 14720,
+    "inputPeak": 0.428558,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "bad64762347feff8618c42b0f90cfa19dcd47b1a0174b3acba62999cf78a3524"
+  },
+  "elastic-pluck-bottle-resonance": {
+    "frames": 13440,
+    "inputPeak": 0.608638,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f0161b8a14e655a2ab4558037686e9304376515f0ef6844cbb3669a817ee6055"
+  },
+  "rubber-ball-single-bounce": {
+    "frames": 20480,
+    "inputPeak": 0.260794,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0096c230d5be7ecb6c7bbe5e4504c976ac1aefd5ea6dfe56ba7fa41200d23d44"
+  },
+  "rubber-ball-floor-roll": {
+    "frames": 71040,
+    "inputPeak": 0.311655,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "19ed93097b83d43f93c9f10d363d7b1e9b53c87c9a0684f03ae539a93cb75b2f"
+  }
+}

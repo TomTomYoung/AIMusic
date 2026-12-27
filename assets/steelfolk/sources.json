@@ -1,0 +1,90 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "steel-e2",
+      "source": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank/blob/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_040__E2_1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_040__E2_1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Discord SFZ GM WAV, 44100 Hz, mono",
+      "inputSha256": "3d80eb25aa8cbe8d1d2b5971d42a63df279c5429437df6267422ceef1c75b50f",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 147200,
+      "edgeFrames": 32,
+      "gainDb": -3,
+      "fadeOutFrames": 6720
+    },
+    {
+      "id": "steel-g2",
+      "source": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank/blob/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_043__G2_1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_043__G2_1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Discord SFZ GM WAV, 44100 Hz, mono",
+      "inputSha256": "574f9b934a6965cfbb9eee1db6918a7bc47ea8577c321ac98ff20872e8da42ed",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 63680,
+      "edgeFrames": 32,
+      "gainDb": -3,
+      "fadeOutFrames": 6720
+    },
+    {
+      "id": "steel-e3",
+      "source": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank/blob/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_052__E3_1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_052__E3_1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Discord SFZ GM WAV, 44100 Hz, mono",
+      "inputSha256": "e2ee2b611260e25bd6dacf00dbe5b3b8c7e5f69cc2cc252461af98025dd284fe",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 116480,
+      "edgeFrames": 32,
+      "gainDb": -3,
+      "fadeOutFrames": 6720
+    },
+    {
+      "id": "steel-g3",
+      "source": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank/blob/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_055__G3_1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_055__G3_1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Discord SFZ GM WAV, 44100 Hz, mono",
+      "inputSha256": "694679709136628e7b807a8059a10e4264af8123bf5fc819e9761c4e0e563f29",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 73280,
+      "edgeFrames": 32,
+      "gainDb": -3,
+      "fadeOutFrames": 6720
+    },
+    {
+      "id": "steel-e4",
+      "source": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank/blob/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_064__E4_1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_064__E4_1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Discord SFZ GM WAV, 44100 Hz, mono",
+      "inputSha256": "1ce5ce765892d3f557cd3c47c7fbba9ac866765d10fe342cb03e00b8be0ee412",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 63680,
+      "edgeFrames": 32,
+      "gainDb": -3,
+      "fadeOutFrames": 6720
+    },
+    {
+      "id": "steel-d5",
+      "source": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank/blob/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_074__D5_1.wav",
+      "download": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20(steel)/MartinGM2_074__D5_1.wav",
+      "license": "CC0-1.0",
+      "inputFormat": "Original Discord SFZ GM WAV, 44100 Hz, mono",
+      "inputSha256": "272f34deb22bc1ddc17f01c65b34016a6bc519bacf912aa57aecad827ff2f0da",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 29600,
+      "edgeFrames": 32,
+      "gainDb": -3,
+      "fadeOutFrames": 4144
+    }
+  ]
+}

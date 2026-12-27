@@ -1,0 +1,81 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "sheet-metal-flex-pop",
+      "source": "https://freesound.org/people/ingudios/sounds/119483/",
+      "download": "https://cdn.freesound.org/previews/119/119483_1819253-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "b6e8ce3b15be798c12c385d2fb81ba32fd22a9af08e1a563c922ffc397ce6294",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 17280,
+      "edgeFrames": 128,
+      "gainDb": 8,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 2208
+    },
+    {
+      "id": "sheet-metal-flex-ring",
+      "source": "https://freesound.org/people/ingudios/sounds/119490/",
+      "download": "https://cdn.freesound.org/previews/119/119490_1819253-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "987fddc3511dd9ab2bb294c51fff0cc65a77eb6a2a66a412ff421d897a5c3eab",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 28160,
+      "edgeFrames": 96,
+      "gainDb": -1,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3680
+    },
+    {
+      "id": "plastic-container-lid-opens",
+      "source": "https://freesound.org/people/Mendenhall02/sounds/522722/",
+      "download": "https://cdn.freesound.org/previews/522/522722_10058132-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "48313697c9ada17176304d077314f6f5c68054f89c29372fd1aa88215ab56caa",
+      "mode": "once",
+      "startFrame": 3840,
+      "lengthFrames": 14080,
+      "edgeFrames": 288,
+      "gainDb": 0,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 2048
+    },
+    {
+      "id": "plastic-container-lid-closes",
+      "source": "https://freesound.org/people/Mendenhall02/sounds/522722/",
+      "download": "https://cdn.freesound.org/previews/522/522722_10058132-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "48313697c9ada17176304d077314f6f5c68054f89c29372fd1aa88215ab56caa",
+      "mode": "once",
+      "startFrame": 50560,
+      "lengthFrames": 17280,
+      "edgeFrames": 448,
+      "gainDb": -2,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 2400
+    },
+    {
+      "id": "concrete-piece-contacts-asphalt",
+      "source": "https://freesound.org/people/loganzsound/sounds/843339/",
+      "download": "https://cdn.freesound.org/previews/843/843339_16682330-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "62c99bed763b6c8cc7c5d75480dbf63ef35b628c7c4cc255dfbf4f71c150802f",
+      "mode": "once",
+      "startFrame": 1664,
+      "lengthFrames": 18240,
+      "edgeFrames": 384,
+      "gainDb": 3,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 3008
+    }
+  ]
+}

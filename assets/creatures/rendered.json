@@ -1,0 +1,34 @@
+{
+  "crab-pincer-clack": {
+    "frames": 10560,
+    "inputPeak": 0.252637,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "64b77edf08a3fa4e7333977b34cbeaaed37fdf31ba59cb7df0b7ba4403739489"
+  },
+  "seashell-pieces-contacts": {
+    "frames": 21120,
+    "inputPeak": 0.421679,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "ec324e924bc14d4378f770a06aa8d93cd72cc7167682b52dd544fd6bf9e7398b"
+  },
+  "bat-style-wing-foley": {
+    "frames": 47040,
+    "inputPeak": 0.084643,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "0b61ad98c58a9185499d3d6c64f805d51a29a5b7ecd348c5ca2427985ad72c28"
+  },
+  "insect-leg-taps-foley": {
+    "frames": 56640,
+    "inputPeak": 0.099983,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "954fc9cc1afa1683237dfaf4cb4bc5cbe273f8b4ce19cabc0d235bfc9444093c"
+  }
+}

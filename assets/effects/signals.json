@@ -1,0 +1,467 @@
+{
+  "model": "aimusic-gesture/1",
+  "sampleRate": 32000,
+  "harmonics": [1, 0.2, 0.07],
+  "presets": [
+    {
+      "id": "skill-registered",
+      "name": "技能一覧に登録",
+      "family": "習得・成長",
+      "description": "技能の閃きに続く短い一音。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 20, "releaseMs": 82, "fromHz": 1319, "toHz": 1319, "level": 0.16}
+      ]
+    },
+    {
+      "id": "level-up",
+      "name": "レベルアップ",
+      "family": "習得・成長",
+      "description": "三音で駆け上がり、高いドで着地します。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 25, "releaseMs": 77, "fromHz": 523, "toHz": 523, "level": 0.18},
+        {"offsetMs": 78, "attackMs": 7, "holdMs": 25, "releaseMs": 77, "fromHz": 659, "toHz": 659, "level": 0.18},
+        {"offsetMs": 156, "attackMs": 7, "holdMs": 25, "releaseMs": 77, "fromHz": 784, "toHz": 784, "level": 0.18},
+        {"offsetMs": 250, "attackMs": 7, "holdMs": 105, "releaseMs": 241, "fromHz": 1047, "toHz": 1047, "level": 0.19}
+      ]
+    },
+    {
+      "id": "reward",
+      "name": "報酬獲得",
+      "family": "習得・成長",
+      "description": "跳ねる二音に、少し遅れて和音が続きます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 25, "releaseMs": 77, "fromHz": 988, "toHz": 988, "level": 0.18},
+        {"offsetMs": 116, "attackMs": 7, "holdMs": 25, "releaseMs": 77, "fromHz": 1175, "toHz": 1175, "level": 0.18},
+        {"offsetMs": 246, "attackMs": 7, "holdMs": 75, "releaseMs": 180, "fromHz": 988, "toHz": 988, "level": 0.13},
+        {"offsetMs": 246, "attackMs": 7, "holdMs": 75, "releaseMs": 207, "fromHz": 1480, "toHz": 1480, "level": 0.14}
+      ]
+    },
+    {
+      "id": "obtain",
+      "name": "取得",
+      "family": "所持品・探索",
+      "description": "短い音が五度上に跳ねます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 12, "releaseMs": 50, "fromHz": 740, "toHz": 740, "level": 0.18},
+        {"offsetMs": 61, "attackMs": 7, "holdMs": 31, "releaseMs": 113, "fromHz": 1109, "toHz": 1109, "level": 0.18}
+      ]
+    },
+    {
+      "id": "consume",
+      "name": "消費",
+      "family": "所持品・探索",
+      "description": "丸く沈む一音です。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 11, "holdMs": 5, "releaseMs": 179, "fromHz": 659, "toHz": 294, "level": 0.21}
+      ]
+    },
+    {
+      "id": "equip",
+      "name": "装備",
+      "family": "所持品・探索",
+      "description": "低い二音が重なって止まります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 9, "releaseMs": 49, "fromHz": 330, "toHz": 330, "level": 0.21},
+        {"offsetMs": 44, "attackMs": 7, "holdMs": 44, "releaseMs": 62, "fromHz": 494, "toHz": 494, "level": 0.2}
+      ]
+    },
+    {
+      "id": "unequip",
+      "name": "装備解除",
+      "family": "所持品・探索",
+      "description": "軽い短音から下の音へ抜けます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 15, "releaseMs": 44, "fromHz": 494, "toHz": 494, "level": 0.18},
+        {"offsetMs": 80, "attackMs": 12, "holdMs": 10, "releaseMs": 103, "fromHz": 330, "toHz": 293, "level": 0.16}
+      ]
+    },
+    {
+      "id": "purchase",
+      "name": "購入",
+      "family": "所持品・探索",
+      "description": "短い同音二つの後、上の音で確定します。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 12, "releaseMs": 38, "fromHz": 784, "toHz": 784, "level": 0.14},
+        {"offsetMs": 60, "attackMs": 7, "holdMs": 12, "releaseMs": 38, "fromHz": 784, "toHz": 784, "level": 0.14},
+        {"offsetMs": 135, "attackMs": 7, "holdMs": 38, "releaseMs": 108, "fromHz": 1047, "toHz": 1047, "level": 0.18}
+      ]
+    },
+    {
+      "id": "sell",
+      "name": "売却",
+      "family": "所持品・探索",
+      "description": "高い音から階段状に下がります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 15, "releaseMs": 61, "fromHz": 1175, "toHz": 1175, "level": 0.18},
+        {"offsetMs": 82, "attackMs": 7, "holdMs": 15, "releaseMs": 55, "fromHz": 988, "toHz": 988, "level": 0.18},
+        {"offsetMs": 166, "attackMs": 7, "holdMs": 39, "releaseMs": 109, "fromHz": 740, "toHz": 740, "level": 0.18}
+      ]
+    },
+    {
+      "id": "key-found",
+      "name": "鍵の発見",
+      "family": "所持品・探索",
+      "description": "遠い音程を行き来する三音です。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 12, "releaseMs": 65, "fromHz": 1319, "toHz": 1319, "level": 0.14},
+        {"offsetMs": 70, "attackMs": 7, "holdMs": 12, "releaseMs": 62, "fromHz": 659, "toHz": 659, "level": 0.18},
+        {"offsetMs": 141, "attackMs": 7, "holdMs": 15, "releaseMs": 136, "fromHz": 1568, "toHz": 1568, "level": 0.14}
+      ]
+    },
+    {
+      "id": "treasure",
+      "name": "宝物の発見",
+      "family": "所持品・探索",
+      "description": "低い一音に続いて、和音が下から開きます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 31, "releaseMs": 92, "fromHz": 392, "toHz": 392, "level": 0.2},
+        {"offsetMs": 128, "attackMs": 7, "holdMs": 123, "releaseMs": 232, "fromHz": 784, "toHz": 784, "level": 0.15},
+        {"offsetMs": 172, "attackMs": 7, "holdMs": 85, "releaseMs": 226, "fromHz": 988, "toHz": 988, "level": 0.15},
+        {"offsetMs": 214, "attackMs": 7, "holdMs": 64, "releaseMs": 238, "fromHz": 1175, "toHz": 1175, "level": 0.16}
+      ]
+    },
+    {
+      "id": "money",
+      "name": "通貨獲得",
+      "family": "所持品・探索",
+      "description": "細く高い二音が近い間隔で鳴ります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 9, "releaseMs": 101, "fromHz": 1760, "toHz": 1760, "level": 0.12},
+        {"offsetMs": 38, "attackMs": 7, "holdMs": 12, "releaseMs": 145, "fromHz": 2217, "toHz": 2217, "level": 0.12}
+      ]
+    },
+    {
+      "id": "map-entry",
+      "name": "地図記入",
+      "family": "所持品・探索",
+      "description": "ペン先のように短く三回、最後だけ上がります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 0, "releaseMs": 41, "fromHz": 587, "toHz": 587, "level": 0.16},
+        {"offsetMs": 68, "attackMs": 7, "holdMs": 0, "releaseMs": 45, "fromHz": 587, "toHz": 587, "level": 0.14},
+        {"offsetMs": 163, "attackMs": 10, "holdMs": 8, "releaseMs": 76, "fromHz": 659, "toHz": 880, "level": 0.16}
+      ]
+    },
+    {
+      "id": "door-open",
+      "name": "扉の解放",
+      "family": "所持品・探索",
+      "description": "ほどける低音に、開いた五度を重ねます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 17, "holdMs": 17, "releaseMs": 151, "fromHz": 196, "toHz": 247, "level": 0.2},
+        {"offsetMs": 122, "attackMs": 7, "holdMs": 70, "releaseMs": 164, "fromHz": 294, "toHz": 294, "level": 0.18},
+        {"offsetMs": 133, "attackMs": 7, "holdMs": 66, "releaseMs": 172, "fromHz": 440, "toHz": 440, "level": 0.14}
+      ]
+    },
+    {
+      "id": "accept-quest",
+      "name": "依頼受注",
+      "family": "所持品・探索",
+      "description": "短く問いかける上行二音。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 43, "releaseMs": 68, "fromHz": 440, "toHz": 440, "level": 0.18},
+        {"offsetMs": 120, "attackMs": 7, "holdMs": 65, "releaseMs": 101, "fromHz": 587, "toHz": 587, "level": 0.18}
+      ]
+    },
+    {
+      "id": "complete-quest",
+      "name": "依頼達成",
+      "family": "所持品・探索",
+      "description": "受注音の続きを奏で、最後に主音へ戻ります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 43, "releaseMs": 68, "fromHz": 440, "toHz": 440, "level": 0.18},
+        {"offsetMs": 120, "attackMs": 7, "holdMs": 65, "releaseMs": 101, "fromHz": 587, "toHz": 587, "level": 0.18},
+        {"offsetMs": 256, "attackMs": 7, "holdMs": 33, "releaseMs": 84, "fromHz": 740, "toHz": 740, "level": 0.18},
+        {"offsetMs": 346, "attackMs": 7, "holdMs": 93, "releaseMs": 220, "fromHz": 880, "toHz": 880, "level": 0.18}
+      ]
+    },
+    {
+      "id": "enemy-found",
+      "name": "敵発見",
+      "family": "警告・局面転換",
+      "description": "素早くせり上がる高音と鋭い反復です。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 6, "holdMs": 15, "releaseMs": 84, "fromHz": 740, "toHz": 1397, "level": 0.19},
+        {"offsetMs": 111, "attackMs": 7, "holdMs": 29, "releaseMs": 51, "fromHz": 1397, "toHz": 1397, "level": 0.15}
+      ]
+    },
+    {
+      "id": "battle-start",
+      "name": "戦闘開始",
+      "family": "警告・局面転換",
+      "description": "低い二連打から五度の二音へ移ります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 30, "releaseMs": 57, "fromHz": 196, "toHz": 196, "level": 0.21},
+        {"offsetMs": 95, "attackMs": 7, "holdMs": 30, "releaseMs": 57, "fromHz": 196, "toHz": 196, "level": 0.21},
+        {"offsetMs": 209, "attackMs": 7, "holdMs": 121, "releaseMs": 165, "fromHz": 294, "toHz": 294, "level": 0.17},
+        {"offsetMs": 209, "attackMs": 7, "holdMs": 121, "releaseMs": 165, "fromHz": 440, "toHz": 440, "level": 0.14}
+      ]
+    },
+    {
+      "id": "turn-start",
+      "name": "ターン開始",
+      "family": "警告・局面転換",
+      "description": "繰り返しに使える控えめな中音です。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 13, "holdMs": 19, "releaseMs": 72, "fromHz": 698, "toHz": 698, "level": 0.14}
+      ]
+    },
+    {
+      "id": "low-hp",
+      "name": "残りHP低下",
+      "family": "警告・局面転換",
+      "description": "心拍のように間を詰めた低い二音。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 14, "holdMs": 26, "releaseMs": 111, "fromHz": 220, "toHz": 174, "level": 0.23},
+        {"offsetMs": 152, "attackMs": 16, "holdMs": 9, "releaseMs": 132, "fromHz": 196, "toHz": 147, "level": 0.19}
+      ]
+    },
+    {
+      "id": "low-fuel",
+      "name": "松明の燃料低下",
+      "family": "警告・局面転換",
+      "description": "間を空けた高い同音が二度鳴ります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 40, "releaseMs": 86, "fromHz": 988, "toHz": 988, "level": 0.16},
+        {"offsetMs": 239, "attackMs": 7, "holdMs": 40, "releaseMs": 94, "fromHz": 988, "toHz": 988, "level": 0.16}
+      ]
+    },
+    {
+      "id": "lights-out",
+      "name": "最後の灯りの消失",
+      "family": "警告・局面転換",
+      "description": "高い音がしぼみ、低音だけが残ります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 9, "holdMs": 17, "releaseMs": 413, "fromHz": 880, "toHz": 220, "level": 0.14},
+        {"offsetMs": 89, "attackMs": 83, "holdMs": 84, "releaseMs": 570, "fromHz": 196, "toHz": 110, "level": 0.22}
+      ]
+    },
+    {
+      "id": "reinforcements",
+      "name": "増援",
+      "family": "警告・局面転換",
+      "description": "同じ短音を三つ重ね、最後に不安定な高さへ上がります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 19, "releaseMs": 44, "fromHz": 311, "toHz": 311, "level": 0.18},
+        {"offsetMs": 79, "attackMs": 7, "holdMs": 19, "releaseMs": 44, "fromHz": 311, "toHz": 311, "level": 0.18},
+        {"offsetMs": 158, "attackMs": 7, "holdMs": 19, "releaseMs": 44, "fromHz": 311, "toHz": 311, "level": 0.18},
+        {"offsetMs": 241, "attackMs": 7, "holdMs": 77, "releaseMs": 119, "fromHz": 440, "toHz": 440, "level": 0.19}
+      ]
+    },
+    {
+      "id": "retreat",
+      "name": "撤退",
+      "family": "警告・局面転換",
+      "description": "駆け下りた最後の音をさらに下げます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 25, "releaseMs": 77, "fromHz": 784, "toHz": 784, "level": 0.18},
+        {"offsetMs": 86, "attackMs": 7, "holdMs": 25, "releaseMs": 77, "fromHz": 587, "toHz": 587, "level": 0.18},
+        {"offsetMs": 169, "attackMs": 7, "holdMs": 25, "releaseMs": 77, "fromHz": 494, "toHz": 494, "level": 0.18},
+        {"offsetMs": 243, "attackMs": 8, "holdMs": 37, "releaseMs": 161, "fromHz": 392, "toHz": 262, "level": 0.19}
+      ]
+    },
+    {
+      "id": "victory",
+      "name": "勝利",
+      "family": "警告・局面転換",
+      "description": "同音を刻んだあとに、長三度と五度を上ります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 46, "releaseMs": 76, "fromHz": 523, "toHz": 523, "level": 0.18},
+        {"offsetMs": 127, "attackMs": 7, "holdMs": 17, "releaseMs": 48, "fromHz": 523, "toHz": 523, "level": 0.18},
+        {"offsetMs": 205, "attackMs": 7, "holdMs": 49, "releaseMs": 89, "fromHz": 659, "toHz": 659, "level": 0.18},
+        {"offsetMs": 340, "attackMs": 7, "holdMs": 213, "releaseMs": 278, "fromHz": 784, "toHz": 784, "level": 0.18}
+      ]
+    },
+    {
+      "id": "defeat",
+      "name": "敗北",
+      "family": "警告・局面転換",
+      "description": "低い短調の三音がゆっくり落ちます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 66, "releaseMs": 179, "fromHz": 392, "toHz": 392, "level": 0.18},
+        {"offsetMs": 216, "attackMs": 7, "holdMs": 84, "releaseMs": 206, "fromHz": 311, "toHz": 311, "level": 0.18},
+        {"offsetMs": 448, "attackMs": 35, "holdMs": 127, "releaseMs": 441, "fromHz": 262, "toHz": 247, "level": 0.22}
+      ]
+    },
+    {
+      "id": "return-home",
+      "name": "帰還",
+      "family": "警告・局面転換",
+      "description": "離れた二音のあと、静かな和音で迎えます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 29, "holdMs": 56, "releaseMs": 170, "fromHz": 330, "toHz": 330, "level": 0.17},
+        {"offsetMs": 174, "attackMs": 29, "holdMs": 53, "releaseMs": 142, "fromHz": 392, "toHz": 392, "level": 0.17},
+        {"offsetMs": 375, "attackMs": 41, "holdMs": 148, "releaseMs": 280, "fromHz": 262, "toHz": 262, "level": 0.17},
+        {"offsetMs": 375, "attackMs": 46, "holdMs": 126, "releaseMs": 280, "fromHz": 523, "toHz": 523, "level": 0.13}
+      ]
+    },
+    {
+      "id": "begin-cast",
+      "name": "詠唱開始",
+      "family": "戦況・状態変化",
+      "description": "ゆっくり立ち上がる二音を途中で切ります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 125, "holdMs": 86, "releaseMs": 97, "fromHz": 370, "toHz": 494, "level": 0.16},
+        {"offsetMs": 81, "attackMs": 102, "holdMs": 85, "releaseMs": 76, "fromHz": 554, "toHz": 740, "level": 0.14}
+      ]
+    },
+    {
+      "id": "charge-ready",
+      "name": "溜め完了",
+      "family": "戦況・状態変化",
+      "description": "上がり切った後に明るい和音を保ちます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 11, "holdMs": 49, "releaseMs": 132, "fromHz": 494, "toHz": 988, "level": 0.17},
+        {"offsetMs": 142, "attackMs": 7, "holdMs": 109, "releaseMs": 120, "fromHz": 988, "toHz": 988, "level": 0.18},
+        {"offsetMs": 142, "attackMs": 7, "holdMs": 109, "releaseMs": 120, "fromHz": 1480, "toHz": 1480, "level": 0.12}
+      ]
+    },
+    {
+      "id": "interrupted",
+      "name": "詠唱中断",
+      "family": "戦況・状態変化",
+      "description": "上昇が途中で折れ、低い短音で止まります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 38, "holdMs": 55, "releaseMs": 28, "fromHz": 370, "toHz": 466, "level": 0.18},
+        {"offsetMs": 116, "attackMs": 5, "holdMs": 26, "releaseMs": 41, "fromHz": 247, "toHz": 131, "level": 0.21}
+      ]
+    },
+    {
+      "id": "misfire",
+      "name": "不発",
+      "family": "戦況・状態変化",
+      "description": "短くしぼむ二音。二つ目は小さく鳴ります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 6, "holdMs": 7, "releaseMs": 66, "fromHz": 262, "toHz": 185, "level": 0.19},
+        {"offsetMs": 101, "attackMs": 5, "holdMs": 0, "releaseMs": 84, "fromHz": 196, "toHz": 131, "level": 0.13}
+      ]
+    },
+    {
+      "id": "buff",
+      "name": "強化",
+      "family": "戦況・状態変化",
+      "description": "低音から音域を広げて上向きに終わります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 19, "holdMs": 35, "releaseMs": 152, "fromHz": 330, "toHz": 494, "level": 0.19},
+        {"offsetMs": 77, "attackMs": 23, "holdMs": 62, "releaseMs": 166, "fromHz": 494, "toHz": 740, "level": 0.17}
+      ]
+    },
+    {
+      "id": "debuff",
+      "name": "弱体",
+      "family": "戦況・状態変化",
+      "description": "少しずつ間隔の開く下降音です。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 24, "releaseMs": 104, "fromHz": 554, "toHz": 554, "level": 0.17},
+        {"offsetMs": 93, "attackMs": 7, "holdMs": 24, "releaseMs": 119, "fromHz": 440, "toHz": 440, "level": 0.17},
+        {"offsetMs": 241, "attackMs": 18, "holdMs": 28, "releaseMs": 152, "fromHz": 330, "toHz": 294, "level": 0.18}
+      ]
+    },
+    {
+      "id": "poison-on",
+      "name": "毒の付与",
+      "family": "戦況・状態変化",
+      "description": "狭い音程が不規則に揺れ、下がります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 13, "holdMs": 21, "releaseMs": 80, "fromHz": 415, "toHz": 494, "level": 0.17},
+        {"offsetMs": 86, "attackMs": 13, "holdMs": 11, "releaseMs": 81, "fromHz": 466, "toHz": 392, "level": 0.17},
+        {"offsetMs": 194, "attackMs": 9, "holdMs": 13, "releaseMs": 163, "fromHz": 415, "toHz": 233, "level": 0.17}
+      ]
+    },
+    {
+      "id": "poison-off",
+      "name": "解毒",
+      "family": "戦況・状態変化",
+      "description": "毒の揺れが澄んだ高い音に変わります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 13, "holdMs": 21, "releaseMs": 80, "fromHz": 415, "toHz": 494, "level": 0.17},
+        {"offsetMs": 93, "attackMs": 13, "holdMs": 8, "releaseMs": 73, "fromHz": 466, "toHz": 494, "level": 0.15},
+        {"offsetMs": 166, "attackMs": 7, "holdMs": 49, "releaseMs": 171, "fromHz": 988, "toHz": 988, "level": 0.16}
+      ]
+    },
+    {
+      "id": "bleed-on",
+      "name": "出血の付与",
+      "family": "戦況・状態変化",
+      "description": "二段に分かれた落下音です。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 5, "holdMs": 4, "releaseMs": 96, "fromHz": 622, "toHz": 330, "level": 0.19},
+        {"offsetMs": 173, "attackMs": 6, "holdMs": 5, "releaseMs": 122, "fromHz": 415, "toHz": 185, "level": 0.2}
+      ]
+    },
+    {
+      "id": "bleed-off",
+      "name": "止血",
+      "family": "戦況・状態変化",
+      "description": "落下が止まり、同じ高さで二度刻みます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 5, "holdMs": 4, "releaseMs": 96, "fromHz": 622, "toHz": 330, "level": 0.19},
+        {"offsetMs": 111, "attackMs": 7, "holdMs": 21, "releaseMs": 61, "fromHz": 659, "toHz": 659, "level": 0.15},
+        {"offsetMs": 202, "attackMs": 7, "holdMs": 29, "releaseMs": 93, "fromHz": 659, "toHz": 659, "level": 0.17}
+      ]
+    },
+    {
+      "id": "blind-on",
+      "name": "暗闇の付与",
+      "family": "戦況・状態変化",
+      "description": "近い二音が低く沈んで濁ります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 33, "holdMs": 56, "releaseMs": 277, "fromHz": 294, "toHz": 147, "level": 0.16},
+        {"offsetMs": 8, "attackMs": 32, "holdMs": 49, "releaseMs": 282, "fromHz": 311, "toHz": 156, "level": 0.16}
+      ]
+    },
+    {
+      "id": "blind-off",
+      "name": "暗闇の解除",
+      "family": "戦況・状態変化",
+      "description": "近接した低音から高い音が抜けます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 29, "releaseMs": 127, "fromHz": 147, "toHz": 147, "level": 0.18},
+        {"offsetMs": 0, "attackMs": 7, "holdMs": 30, "releaseMs": 120, "fromHz": 156, "toHz": 156, "level": 0.15},
+        {"offsetMs": 113, "attackMs": 17, "holdMs": 46, "releaseMs": 194, "fromHz": 587, "toHz": 1175, "level": 0.17}
+      ]
+    },
+    {
+      "id": "sleep-on",
+      "name": "眠りの付与",
+      "family": "戦況・状態変化",
+      "description": "下がるにつれ間隔が長くなり、小さく消えます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 35, "holdMs": 35, "releaseMs": 161, "fromHz": 659, "toHz": 659, "level": 0.17},
+        {"offsetMs": 189, "attackMs": 34, "holdMs": 43, "releaseMs": 205, "fromHz": 494, "toHz": 494, "level": 0.14},
+        {"offsetMs": 463, "attackMs": 61, "holdMs": 64, "releaseMs": 318, "fromHz": 330, "toHz": 330, "level": 0.12}
+      ]
+    },
+    {
+      "id": "sleep-off",
+      "name": "目覚め",
+      "family": "戦況・状態変化",
+      "description": "高く短い三音が次第に近づきます。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 24, "holdMs": 21, "releaseMs": 117, "fromHz": 330, "toHz": 330, "level": 0.13},
+        {"offsetMs": 157, "attackMs": 16, "holdMs": 20, "releaseMs": 89, "fromHz": 494, "toHz": 494, "level": 0.15},
+        {"offsetMs": 263, "attackMs": 7, "holdMs": 29, "releaseMs": 112, "fromHz": 659, "toHz": 659, "level": 0.17}
+      ]
+    },
+    {
+      "id": "knockout",
+      "name": "戦闘不能",
+      "family": "戦況・状態変化",
+      "description": "低く落ちてから鈍い一音で止まります。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 14, "holdMs": 43, "releaseMs": 193, "fromHz": 349, "toHz": 117, "level": 0.2},
+        {"offsetMs": 215, "attackMs": 7, "holdMs": 39, "releaseMs": 213, "fromHz": 131, "toHz": 131, "level": 0.23}
+      ]
+    },
+    {
+      "id": "stand-up",
+      "name": "起き上がり",
+      "family": "戦況・状態変化",
+      "description": "低音から二段階で元の高さに復帰します。",
+      "notes": [
+        {"offsetMs": 0, "attackMs": 18, "holdMs": 13, "releaseMs": 115, "fromHz": 131, "toHz": 262, "level": 0.21},
+        {"offsetMs": 114, "attackMs": 14, "holdMs": 27, "releaseMs": 124, "fromHz": 262, "toHz": 392, "level": 0.19},
+        {"offsetMs": 231, "attackMs": 7, "holdMs": 52, "releaseMs": 124, "fromHz": 392, "toHz": 392, "level": 0.16}
+      ]
+    }
+  ]
+}

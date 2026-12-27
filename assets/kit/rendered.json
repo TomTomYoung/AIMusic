@@ -1,0 +1,34 @@
+{
+  "bag-zipper-open": {
+    "frames": 18880,
+    "inputPeak": 0.059472,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "5164fd43814d353396ae996a0eaba20f445e70e1056462eae113005fe7c8d33f"
+  },
+  "bag-zipper-close": {
+    "frames": 40960,
+    "inputPeak": 0.523468,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "3b8c8f59c082ca792b938db746db672a45174e05a379d578314e39a6ab674492"
+  },
+  "tablets-rattle-inside-container": {
+    "frames": 62240,
+    "inputPeak": 0.343805,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "015cef47d95a7cf48cf96f6754ca004246e5700eeaa73e7062bb0e2d8111a591"
+  },
+  "hard-tablets-spill-tail": {
+    "frames": 22080,
+    "inputPeak": 0.594477,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "fed89d35ce194710a8d51f7195c837f1fc8f9eb0ddfd4942dde8b9156eca66a7"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "potato-board-chop",
+      "source": "https://freesound.org/people/BenParamoreAudio/sounds/839154/",
+      "download": "https://cdn.freesound.org/previews/839/839154_6676462-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, stereo",
+      "inputSha256": "88404ff0f84960640a4ad7b6d5e9db8608fdb576dc13d10f7863677a0c9427fd",
+      "mode": "once",
+      "startFrame": 384,
+      "lengthFrames": 9280,
+      "edgeFrames": 256,
+      "gainDb": -4,
+      "monoMix": "stereo-average",
+      "fadeOutFrames": 1600
+    },
+    {
+      "id": "pot-water-boil-loop",
+      "source": "https://freesound.org/people/Filmscore/sounds/823087/",
+      "download": "https://cdn.freesound.org/previews/823/823087_843915-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 48000 Hz, mono",
+      "inputSha256": "2fb2b424942c8e62a1a28ae2285faa600f6c23ce6a2f4cea5d6ed75a905cc2c5",
+      "mode": "loop",
+      "startFrame": 106560,
+      "lengthFrames": 174080,
+      "edgeFrames": 18560,
+      "gainDb": 5
+    },
+    {
+      "id": "frying-pan-sizzle-loop",
+      "source": "https://freesound.org/people/BenjaminNelan/sounds/353124/",
+      "download": "https://cdn.freesound.org/previews/353/353124_1196020-hq.mp3",
+      "license": "CC0-1.0",
+      "inputFormat": "Public HQ preview MP3, 44100 Hz, stereo",
+      "inputSha256": "f866753637f9a19124fea8fb0b9ee114cef066032e64f4684722c7a3d8ba7697",
+      "mode": "loop",
+      "startFrame": 195840,
+      "lengthFrames": 153600,
+      "edgeFrames": 20480,
+      "gainDb": 4,
+      "monoMix": "stereo-average"
+    }
+  ]
+}

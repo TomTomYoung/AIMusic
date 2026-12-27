@@ -1,0 +1,48 @@
+{
+  "model": "aimusic-ambience/1",
+  "sampleRate": 32000,
+  "sounds": [
+    {
+      "id": "glacier-bay-orcas",
+      "source": "https://www.nps.gov/subjects/sound/sounds-orca.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-KillerWhaleGLBA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "7518c0f9cce7f05a20bf841074133e76f2b06eb71b30dbcb31e8db680a045152",
+      "mode": "once",
+      "startFrame": 2560,
+      "lengthFrames": 248320,
+      "edgeFrames": 1280,
+      "gainDb": 4,
+      "fadeOutFrames": 4800
+    },
+    {
+      "id": "glacier-bay-humpback",
+      "source": "https://www.nps.gov/subjects/sound/sounds-humpback-whale.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-HumpbackGLBA.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "c37f52a54583a8c7012cdc6f38059811524484b670070f8693cc72bc2b03670a",
+      "mode": "once",
+      "startFrame": 0,
+      "lengthFrames": 236800,
+      "edgeFrames": 256,
+      "gainDb": -4,
+      "fadeOutFrames": 3840
+    },
+    {
+      "id": "spotted-bat-call",
+      "source": "https://www.nps.gov/subjects/sound/sounds-spotted-bat.htm",
+      "download": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-SpottedBatYOSE.mp3",
+      "license": "Public Domain (NPS Sound Gallery)",
+      "inputFormat": "Original NPS gallery MP3, 44100 Hz, mono",
+      "inputSha256": "36ae530a87f010e2687e6c259da2660ca679ce1b3f68e46e357b1ab1fac9fbee",
+      "mode": "once",
+      "startFrame": 1280,
+      "lengthFrames": 215360,
+      "edgeFrames": 800,
+      "gainDb": -4,
+      "fadeOutFrames": 4160
+    }
+  ]
+}

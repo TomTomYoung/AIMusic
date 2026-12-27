@@ -1,0 +1,26 @@
+{
+  "stone-on-stone-granular": {
+    "frames": 47360,
+    "inputPeak": 0.17027,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "a24aeb5ecd0e667f59cfa3385bf09b0c0a31318bd918f7d6672057412b4ae91c"
+  },
+  "stone-on-stone-low-resonance": {
+    "frames": 50560,
+    "inputPeak": 0.134709,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "818c1ea6e1e4bd331f67c9e1bc25c215672b15ace88c21b8db94cd4d51603fda"
+  },
+  "heavy-stone-sliding-on-concrete": {
+    "frames": 44160,
+    "inputPeak": 0.220239,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "861d7faffda51b486c4bf45f5080d457976088127b73108a4b1776ba8a1102ee"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "metal-pail-lift-handle": {
+    "frames": 34240,
+    "inputPeak": 0.15548,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "bbf345166c8581ea8c22cee2bec8c281822c33e24dfab06a600c6c327e349225"
+  },
+  "metal-pail-handle-swing": {
+    "frames": 107200,
+    "inputPeak": 0.337338,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e805df033f18f92d2e25b91cabfc3dc293a4149eec4f972be56a7531fee6d7a6"
+  },
+  "metal-pail-set-down": {
+    "frames": 33600,
+    "inputPeak": 0.357619,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "082fe9f62990ed2f72817794b902795782d9890cdfd7dbf893b4fe9ca73259f2"
+  },
+  "wooden-pail-inner-splash": {
+    "frames": 81600,
+    "inputPeak": 0.167291,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "6139f066b0314328a448151d98074a08445e87be189517315bd138ca84fcd8d9"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "tenorsax-lower-sustain": {
+    "frames": 234880,
+    "inputPeak": 0.026155,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "f98db3b0e904a0b10ac3cd25b30ad369864e8418d34875a0f7388b8377d0702a"
+  },
+  "tenorsax-lower-vibrato": {
+    "frames": 202240,
+    "inputPeak": 0.027966,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "18fe3d7f75aaae9a8a4f07573b115b8a402290d35135a6b9dfa7c71cccc679ec"
+  },
+  "tenorsax-lower-staccato": {
+    "frames": 16320,
+    "inputPeak": 0.104291,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "4b9bc50bdf82d1816e1601ab1f0c6ad237a5c085be57c2e8eff5e841ec4de82c"
+  },
+  "tenorsax-higher-sustain": {
+    "frames": 272000,
+    "inputPeak": 0.042748,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "2649e67ecef5b81dcf7feae1868ba5a2d44ebdd5cbe9ff4f64c3528a3ae144db"
+  },
+  "tenorsax-higher-vibrato": {
+    "frames": 178560,
+    "inputPeak": 0.077333,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "96906e50122a5d37336b499b0142b439a3c6c5a7aff17ef19db5865fc56fe6c6"
+  },
+  "tenorsax-higher-staccato": {
+    "frames": 16960,
+    "inputPeak": 0.096118,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "2715eeda59719b6f65ec9fc3598d0c4c63b3bec9133bc45afd0a62d8d1506753"
+  }
+}

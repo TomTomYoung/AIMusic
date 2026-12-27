@@ -1,0 +1,66 @@
+{
+  "whistlecalls-toy-short": {
+    "frames": 14720,
+    "inputPeak": 0.017181,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "db9d8d5f7f1cfa5491959e89e9b61f07c4091a77203b5622893cb8c9915c9a83"
+  },
+  "whistlecalls-toy-double": {
+    "frames": 67200,
+    "inputPeak": 0.018065,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "cf6688615726a94b9489adf8379428aba0be817f76f84d96d94eecf366501f0e"
+  },
+  "whistlecalls-toy-fall": {
+    "frames": 35200,
+    "inputPeak": 0.013816,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e8a50375284aa1129daeff577fc53cfddff79d88ad861f6210509f717f5db0af"
+  },
+  "whistlecalls-toy-sustain": {
+    "frames": 74880,
+    "inputPeak": 0.01995,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "88247bea54daa6f56516e08d7d124425b1bcca317eb5a8c5d5377a737ea2cc0f"
+  },
+  "whistlecalls-ball-short": {
+    "frames": 15360,
+    "inputPeak": 0.103826,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "2c0053c9532572c9f9983a68ca2a39942fd764b5dca16c1b58270e27a827b80f"
+  },
+  "whistlecalls-ball-long": {
+    "frames": 36160,
+    "inputPeak": 0.101217,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "e92cbf7b661ff2acd5596380f70ac2c73fc13ec0d43d7ea0cc4cb11d0bb72c35"
+  },
+  "whistlecalls-siren-short": {
+    "frames": 24640,
+    "inputPeak": 0.036766,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "47b18498a548f684d7a4976c6fe3c22ff277a4db5e325cf6783f1c0d522a2692"
+  },
+  "whistlecalls-siren-sweep": {
+    "frames": 227840,
+    "inputPeak": 0.011297,
+    "firstSample": 0,
+    "lastSample": 0,
+    "sourceBoundary": [],
+    "wavSha256": "1acc433ecf397ed5c4d7267b62ce08b801f6e9273c786e537b3b684e6b3ace88"
+  }
+}
