@@ -2,7 +2,7 @@
 <title>波形編集 ｜ AIMusic</title>
 <link rel="stylesheet" href="./src/wave.css">
 <main>
-<header><a href="./index.html">← AIMusic</a><h1>波形編集</h1><button id="open" class="primary">WAVを開く</button><input id="file" type="file" accept=".wav,audio/wav" hidden></header>
+<header><a href="./index.html">← AIMusic</a><h1>波形編集</h1><a href="#sync">絵と音を合わせる ↓</a><button id="open" class="primary">WAVを開く</button><input id="file" type="file" accept=".wav,audio/wav" hidden></header>
 <section>
 <div class="row"><strong id="source"></strong><span id="info"></span><button id="undo">元に戻す</button><button id="redo">やり直す</button><button id="reset">元の音に戻す</button></div>
 <p id="msg" role="status">波形をドラッグして、残したい範囲を選びます。WAVのドロップにも対応します。</p>
@@ -12,4 +12,15 @@
 <div class="row"><label>フェードイン ms<input id="fi" type="number" value="10" min="0"></label><label>フェードアウト ms<input id="fo" type="number" value="50" min="0"></label><button id="fade">選択に適用</button></div>
 <div class="row"><button id="export" class="primary">選択をWAV保存</button><span>16 bit PCM ／ 開いたファイルは変更しません。</span></div>
 </section>
-</main><script src="./src/wave.js"></script></html>
+<section id="sync">
+<div class="row"><h2>絵と音を合わせる</h2><button id="json">演出JSONを開く</button><input id="events" type="file" accept=".json" hidden><button id="audio">WAVを開く</button></div>
+<p>DotEditorの戦闘演出で保存した events.json を使います。音は上の波形全体です。範囲を限定する場合は「選択だけ残す」を押します。</p>
+<div class="row"><select aria-label="同期する命中" id="hits"></select><label>打音の位置 ms<input type="number" id="strike" min="0" step="any" value="80"></label><button id="auto">最大の山に合わせる</button></div>
+<canvas id="timeline" aria-label="命中と波形。波形上の打音をタップして位置を合わせます"></canvas>
+<div class="row"><output id="offset"></output><span id="audioName"></span></div>
+<div class="row"><canvas id="sprite" width="168" height="168"></canvas>
+<div><div class="row"><button id="preview" class="primary">▶ 同期再生</button><button id="halt">停止</button><button id="saveSync">同期JSON保存</button></div>
+<div class="row"><button id="picture">コマ絵を開く</button><input id="strip" type="file" hidden accept="image/png,image/webp"><label>列<input type="number" value="24" min="1" max="24" id="columns"></label><button id="clearStrip">絵を外す</button></div>
+<span>任意の24コマのシートを左上から横順で表示。1コマ40 ms。</span></div></div>
+<p id="syncMsg" role="status">練習用の命中は300 ms。波形をタップまたはドラッグして、音の山を黄色の線に重ねます。</p>
+</section></main><script src="./src/wave.js"></script><script src="./src/sync.js"></script></html>

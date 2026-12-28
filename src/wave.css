@@ -8,3 +8,5 @@ input[type=number]{width:107px;margin-left:6px;padding:6px}input[type=checkbox]{
 p,span{font-size:14px;color:#b8c9da}strong,p,output{overflow-wrap:anywhere}output{color:#ffce82}
 #info{margin-right:auto}#msg{min-height:1.6em}#msg.error{color:#ffae94}
 @media(max-width:600px){.row,header{gap:8px}input[type=number]{width:90px}button{padding:9px 11px}h1{font-size:18px}}
+#sprite{height:120px;width:120px;cursor:auto;image-rendering:pixelated}
+#sync .row>*{min-width:0;overflow-wrap:anywhere}#timeline{height:164px}#syncMsg{min-height:3em}
