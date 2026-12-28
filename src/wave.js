@@ -164,3 +164,33 @@ for(let i=0;i<48000;i++){
   if(t>=0)sample.getChannelData(0)[i]=.55*Math.sin(2800*t)*Math.exp(-11*t);
 }
 setSource(sample,'練習用の打音.wav');
+
+// Only an editor launched for a battle can return a selected region.
+(() => {
+  const embedded = window.BATTLE_EMBED === true && window.parent !== window;
+  const host = embedded ? window.parent : window.opener;
+  if (!embedded && (!host || !/^https?:$/.test(location.protocol) || !new URLSearchParams(location.search).has('battle'))) return;
+  const origin = embedded ? host.origin : location.origin;
+  const target = origin === 'null' ? '*' : origin;
+  const button = document.createElement('button');
+  button.id = 'battleReturn';
+  button.className = 'primary';
+  button.textContent = '選択を演出へ戻す';
+  button.disabled = true;
+  el('open').before(button);
+  button.onclick = async () => {
+    if (host.closed) return inform('演出スタジオが閉じています。WAV 保存を使ってください。', true);
+    stop();
+    const bytes = new Uint8Array(await encode(clip, edit.a, edit.b).arrayBuffer());
+    host.postMessage({type:'battle-wave', bytes}, target, [bytes.buffer]);
+  };
+  addEventListener('message', async e => {
+    if (e.source !== host || e.origin !== origin) return;
+    if (e.data?.type === 'battle-ok') inform('演出スタジオへ反映しました。');
+    if (e.data?.type !== 'battle-load' || !button.disabled) return;
+    const before = original;
+    await loadWave(new File([e.data.text], 'battle.wav', {type:'audio/wav'}));
+    if (original !== before) button.disabled = false;
+  });
+  host.postMessage({type:'battle-ready'}, target);
+})();
