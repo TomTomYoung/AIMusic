@@ -43,7 +43,13 @@ const guard = (fn) => {
     status(e.message, true);
   }
 };
-const key = 'aimusic.graph.v1',
+const embedded = window.BATTLE_EMBED === true && window.parent !== window;
+const host = embedded ? window.parent : window.opener;
+const hostOrigin = embedded ? host.origin : location.origin;
+const targetOrigin = hostOrigin === 'null' ? '*' : hostOrigin;
+const battle = embedded || (new URLSearchParams(location.search).has('battle') && host && /^https?:$/.test(location.protocol));
+
+const key = battle ? 'aimusic.graph.battle.v1' : 'aimusic.graph.v1',
   clone = structuredClone;
 const name = (n) => n.title || nodeTypes[n.type].label;
 const titleFor = (id) => name(indexGroups(graph).items.get(id));
@@ -1219,7 +1225,32 @@ window.addEventListener('pagehide', stop);
 examplesList();
 const chosen = new URLSearchParams(location.search).get('sample');
 const initial = examples.find((e) => e.id === chosen) || examples[0];
-if (!chosen && saved) {
+if (battle) {
+  openGraph(examples.find(e => e.id === 'S1').graph, 'S1');
+  const send = document.createElement('button');
+  send.id = 'battleReturn';
+  send.className = 'main';
+  send.textContent = '演出へ戻す';
+  send.disabled = true;
+  $('play').before(send);
+  send.onclick = () => guard(() => {
+    if (!host || host.closed) throw Error('演出スタジオが閉じています。JSON 保存を使ってください。');
+    const text = JSON.stringify(graph);
+    parseGraph(text);
+    host.postMessage({ type: 'battle-return', text }, targetOrigin);
+  });
+  window.addEventListener('message', e => {
+    if (e.source !== host || e.origin !== hostOrigin) return;
+    if (e.data?.type === 'battle-ok') status('演出スタジオへ反映しました。');
+    if (e.data?.type !== 'battle-load' || !send.disabled) return;
+    guard(() => {
+      openGraph(parseGraph(e.data.text));
+      send.disabled = false;
+      status('編集したら「演出へ戻す」を押してください。');
+    });
+  });
+  host.postMessage({ type: 'battle-ready' }, targetOrigin);
+} else if (!chosen && saved) {
   try {
     openGraph(parseGraph(saved));
   } catch {
